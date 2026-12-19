@@ -4,7 +4,7 @@ const { run } = require('../db');
 const { Resend } = require('resend');
 
 const resend = new Resend(process.env.RESEND_API_KEY);
-const ADMIN_NOTIFY_EMAIL = 'oben.rockman@gmail.com';
+const ADMIN_NOTIFY_EMAIL = process.env.ADMIN_EMAIL || 'oben.rockman@gmail.com';
 
 function escapeHtml(s) {
   return String(s || '')
@@ -17,10 +17,16 @@ function escapeHtml(s) {
 // L'échec d'un email ne doit jamais faire échouer la capture du lead déjà enregistrée en base
 async function sendMailSafe(options) {
   try {
-    await resend.emails.send({
+    // Le SDK Resend ne lève pas d'exception : il renvoie { data, error }
+    const { data, error } = await resend.emails.send({
       from: process.env.EMAIL_FROM || 'Webify <noreply@webify-app.com>',
       ...options
     });
+    if (error) {
+      console.error('⚠️  Resend a refusé l\'email (lead conservé quand même):', options.to, error.name || '', error.message);
+    } else {
+      console.log('📧 Email envoyé:', options.to, data && data.id);
+    }
   } catch (err) {
     console.error('⚠️  Envoi email échoué (lead conservé quand même):', err.message);
   }
@@ -120,21 +126,23 @@ router.post('/', async (req, res) => {
       [name, email, phone, business, source || 'direct']
     );
 
-    // Réponse immédiate — le lead est acquis, les emails sont best-effort
+    // Sur Vercel la fonction s'arrête dès que la réponse est envoyée :
+    // on envoie donc les emails AVANT de répondre (en parallèle, best-effort).
+    await Promise.all([
+      sendMailSafe({
+        to: email,
+        subject: '✓ Votre demande de devis a été reçue — Webify',
+        html: clientConfirmationEmail(name)
+      }),
+      // Toujours notifié, quel que soit le formulaire (leads, commandes, contact)
+      sendMailSafe({
+        to: ADMIN_NOTIFY_EMAIL,
+        subject: `🎉 Nouveau devis: ${name} (${business})`,
+        html: adminNotificationEmail({ name, email, phone, business, source: source || 'direct' })
+      })
+    ]);
+
     res.json({ success: true, message: 'Lead capturé' });
-
-    await sendMailSafe({
-      to: email,
-      subject: '✓ Votre demande de devis a été reçue — Webify',
-      html: clientConfirmationEmail(name)
-    });
-
-    // Toujours notifié, quel que soit le formulaire (leads, commandes, contact)
-    await sendMailSafe({
-      to: ADMIN_NOTIFY_EMAIL,
-      subject: `🎉 Nouveau devis: ${name} (${business})`,
-      html: adminNotificationEmail({ name, email, phone, business, source: source || 'direct' })
-    });
 
   } catch (err) {
     console.error('❌ Erreur capture lead:', err.message);

@@ -145,7 +145,7 @@
   <div class="login-card">
     <span class="logo-mark login-mark"><img src="/images/logo.svg" alt="Webify" /></span>
     <h1>Espace Admin</h1>
-    <p>Webify — Gestion des commandes</p>
+    <p>Webify — Commandes et devis</p>
     <form id="loginForm">
       <div class="lg"><label>Email</label><input type="email" id="loginEmail" required /></div>
       <div class="lg"><label>Mot de passe</label><input type="password" id="loginPassword" required /></div>
@@ -162,6 +162,7 @@
     <nav class="sidebar-nav">
       <a href="#" class="active" onclick="showSection('dashboard', event)"><i data-icon="layout-dashboard" data-size="17"></i> Dashboard</a>
       <a href="#" onclick="showSection('orders', event)"><i data-icon="package" data-size="17"></i> Commandes</a>
+      <a href="#" onclick="showSection('leads', event)"><i data-icon="send" data-size="17"></i> Devis <span id="leadsBadge" style="margin-left:auto;font-size:.72rem;background:rgba(255,255,255,.15);padding:1px 8px;border-radius:100px"></span></a>
       <a href="#" onclick="logout()"><i data-icon="log-out" data-size="17"></i> Déconnexion</a>
     </nav>
     <div class="sidebar-foot">Admin : <span id="adminEmail"></span></div>
@@ -170,6 +171,7 @@
   <nav class="mobile-tabbar">
     <a href="#" class="active" onclick="showSection('dashboard', event)"><i data-icon="layout-dashboard" data-size="19"></i> Dashboard</a>
     <a href="#" onclick="showSection('orders', event)"><i data-icon="package" data-size="19"></i> Commandes</a>
+    <a href="#" onclick="showSection('leads', event)"><i data-icon="send" data-size="19"></i> Devis</a>
     <a href="#" onclick="logout()"><i data-icon="log-out" data-size="19"></i> Déconnexion</a>
   </nav>
 
@@ -191,7 +193,10 @@
           <div class="stat-card"><div class="stat-label"><i data-icon="check-circle" data-size="14"></i> Payées</div><div class="stat-value" id="stat-paid">—</div></div>
           <div class="stat-card"><div class="stat-label"><i data-icon="rocket" data-size="14"></i> En ligne</div><div class="stat-value" id="stat-delivered">—</div></div>
           <div class="stat-card"><div class="stat-label"><i data-icon="trending-up" data-size="14"></i> Chiffre d'affaires</div><div class="stat-value" id="stat-revenue">—</div></div>
+          <div class="stat-card" style="cursor:pointer" onclick="showSection('leads')"><div class="stat-label"><i data-icon="send" data-size="14"></i> Demandes de devis</div><div class="stat-value" id="stat-leads">—</div></div>
         </div>
+        <h2 style="font-size:1.05rem;font-weight:700;margin-bottom:14px">Derniers devis</h2>
+        <div class="table-wrap" id="recentLeadsTable" style="margin-bottom:28px"></div>
         <h2 style="font-size:1.05rem;font-weight:700;margin-bottom:14px">Commandes récentes</h2>
         <div class="table-wrap" id="recentOrdersTable"></div>
       </section>
@@ -214,6 +219,20 @@
             <button class="btn btn-outline btn-sm" onclick="loadOrders()">Rafraîchir</button>
           </div>
           <div id="ordersTableBody"></div>
+        </div>
+      </section>
+
+      <section id="section-leads" style="display:none">
+        <div class="table-wrap">
+          <div class="filters">
+            <input type="text" id="leadSearch" placeholder="Rechercher nom, email, téléphone, secteur..." oninput="loadLeads()" />
+            <select id="leadSource" onchange="loadLeads()">
+              <option value="all">Toutes les sources</option>
+            </select>
+            <button class="btn btn-outline btn-sm" onclick="loadLeads()">Rafraîchir</button>
+            <span id="leadsCount" style="font-size:.82rem;color:var(--muted);margin-left:auto"></span>
+          </div>
+          <div id="leadsTableBody"></div>
         </div>
       </section>
 
@@ -272,6 +291,7 @@ function showApp() {
   document.getElementById('topbarDate').textContent = new Date().toLocaleDateString('fr-FR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
   loadStats();
   loadRecentOrders();
+  loadRecentLeads();
 }
 document.getElementById('loginForm').addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -298,8 +318,9 @@ function showSection(name, e) {
   document.getElementById(`section-${name}`).style.display = 'block';
   document.querySelectorAll('.sidebar-nav a, .mobile-tabbar a').forEach(a => a.classList.remove('active'));
   document.querySelectorAll(`.sidebar-nav a[onclick*="'${name}'"], .mobile-tabbar a[onclick*="'${name}'"]`).forEach(a => a.classList.add('active'));
-  document.getElementById('pageTitle').textContent = name === 'dashboard' ? 'Dashboard' : 'Commandes';
+  document.getElementById('pageTitle').textContent = { dashboard: 'Dashboard', orders: 'Commandes', leads: 'Demandes de devis' }[name];
   if (name === 'orders') loadOrders();
+  if (name === 'leads') loadLeads();
 }
 
 // STATS
@@ -311,6 +332,8 @@ async function loadStats() {
   document.getElementById('stat-paid').textContent = s.paid;
   document.getElementById('stat-delivered').textContent = s.delivered;
   document.getElementById('stat-revenue').textContent = fmtEur(s.revenue);
+  document.getElementById('stat-leads').textContent = s.leads ?? '—';
+  document.getElementById('leadsBadge').textContent = s.leads || '';
 }
 
 // TABLE
@@ -350,6 +373,62 @@ async function loadOrders() {
   if (search) params.set('search', search);
   if (status !== 'all') params.set('status', status);
   renderTable(await (await fetch(`/api/admin/orders?${params}`)).json(), 'ordersTableBody');
+}
+
+// DEVIS (LEADS)
+function renderLeads(leads, containerId) {
+  const el = document.getElementById(containerId);
+  if (!leads.length) {
+    el.innerHTML = '<p style="padding:32px;text-align:center;color:var(--muted)">Aucune demande de devis</p>';
+    return;
+  }
+  el.innerHTML = `
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th>Reçu le</th><th>Nom</th><th>Contact</th><th>Secteur</th><th>Source</th><th></th></tr></thead>
+      <tbody>
+        ${leads.map(l => `
+          <tr>
+            <td style="font-size:.82rem;white-space:nowrap">${fmt(l.created_at)}</td>
+            <td style="font-weight:600">${esc(l.name)}</td>
+            <td>
+              <div><a href="mailto:${esc(l.email)}" style="color:var(--purple)">${esc(l.email)}</a></div>
+              <div style="font-size:.8rem">${l.phone ? `<a href="tel:${esc(l.phone)}" style="color:var(--muted)">${esc(l.phone)}</a>` : '<span style="color:var(--muted)">—</span>'}</div>
+            </td>
+            <td>${esc(l.business)}</td>
+            <td><span class="status-badge status-review">${esc(l.source || 'direct')}</span></td>
+            <td style="white-space:nowrap">
+              ${l.phone ? `<a class="btn btn-outline btn-sm" href="tel:${esc(l.phone)}">Appeler</a>` : ''}
+              <a class="btn btn-outline btn-sm" href="mailto:${esc(l.email)}?subject=${encodeURIComponent('Votre devis Webify')}">Email</a>
+            </td>
+          </tr>`).join('')}
+      </tbody>
+    </table>
+    </div>`;
+}
+async function fetchLeads(params = '') {
+  const res = await fetch(`/api/admin/leads${params ? '?' + params : ''}`);
+  return res.ok ? res.json() : [];
+}
+async function loadRecentLeads() {
+  renderLeads((await fetchLeads()).slice(0, 5), 'recentLeadsTable');
+}
+async function loadLeads() {
+  const search = document.getElementById('leadSearch')?.value || '';
+  const sourceSel = document.getElementById('leadSource');
+  const source = sourceSel?.value || 'all';
+  const params = new URLSearchParams();
+  if (search) params.set('search', search);
+  if (source !== 'all') params.set('source', source);
+  const leads = await fetchLeads(params.toString());
+  // Remplit la liste des sources à partir des devis existants (une seule fois)
+  if (sourceSel && sourceSel.options.length === 1 && source === 'all' && !search) {
+    [...new Set(leads.map(l => l.source || 'direct'))].sort().forEach(src => {
+      const o = document.createElement('option'); o.value = src; o.textContent = src; sourceSel.appendChild(o);
+    });
+  }
+  document.getElementById('leadsCount').textContent = `${leads.length} demande${leads.length > 1 ? 's' : ''}`;
+  renderLeads(leads, 'leadsTableBody');
 }
 
 // MODAL
@@ -488,6 +567,7 @@ async function saveNotes(id) {
 function refreshAll() {
   loadStats();
   loadRecentOrders();
+  loadRecentLeads();
   if (document.getElementById('section-orders').style.display !== 'none') loadOrders();
 }
 

@@ -156,19 +156,39 @@ router.patch('/orders/:id/notes', requireAdmin, async (req, res) => {
   }
 });
 
+// GET /api/admin/leads — demandes de devis (formulaire contact + landing Ads)
+// Filtrage fait en JS : le mini-ORM db.js ne gère pas LIKE côté Supabase.
+router.get('/leads', requireAdmin, async (req, res) => {
+  try {
+    const { search, source } = req.query;
+    let leads = await all('SELECT * FROM leads ORDER BY created_at DESC');
+    if (source && source !== 'all') leads = leads.filter(l => (l.source || 'direct') === source);
+    if (search) {
+      const q = String(search).toLowerCase();
+      leads = leads.filter(l => [l.name, l.email, l.phone, l.business, l.source]
+        .some(v => String(v || '').toLowerCase().includes(q)));
+    }
+    res.json(leads);
+  } catch (err) {
+    console.error('❌ Admin leads:', err.message);
+    res.status(500).json({ error: 'Erreur serveur' });
+  }
+});
+
 router.get('/stats', requireAdmin, async (req, res) => {
   try {
-    const [total, inProgress, awaiting, paid, delivered, revenue] = await Promise.all([
+    const [total, inProgress, awaiting, paid, delivered, revenue, leads] = await Promise.all([
       get("SELECT COUNT(*) as c FROM orders"),
       get("SELECT COUNT(*) as c FROM orders WHERE status IN ('new','in_progress','review')"),
       get("SELECT COUNT(*) as c FROM orders WHERE status = 'awaiting_payment'"),
       get("SELECT COUNT(*) as c FROM orders WHERE payment_status = 'paid'"),
       get("SELECT COUNT(*) as c FROM orders WHERE status IN ('delivered','completed')"),
-      get("SELECT COALESCE(SUM(amount), 0) as r FROM orders WHERE payment_status = 'paid'")
+      get("SELECT COALESCE(SUM(amount), 0) as r FROM orders WHERE payment_status = 'paid'"),
+      get("SELECT COUNT(*) as c FROM leads").catch(() => ({ c: 0 }))
     ]);
     res.json({
       total: total.c, inProgress: inProgress.c, awaiting: awaiting.c,
-      paid: paid.c, delivered: delivered.c, revenue: revenue.r
+      paid: paid.c, delivered: delivered.c, revenue: revenue.r, leads: leads.c
     });
   } catch (err) {
     res.status(500).json({ error: 'Erreur serveur' });

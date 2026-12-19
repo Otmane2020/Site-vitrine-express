@@ -7,6 +7,20 @@ const { Resend } = require('resend');
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
+// Le SDK Resend ne lève pas d'exception : il renvoie { data, error }
+async function sendMailSafe(options) {
+  try {
+    const { data, error } = await resend.emails.send({
+      from: process.env.EMAIL_FROM || 'Webify <noreply@webify-app.com>',
+      ...options
+    });
+    if (error) console.error('⚠️  Resend a refusé l\'email:', options.to, error.name || '', error.message);
+    else console.log('📧 Email envoyé:', options.to, data && data.id);
+  } catch (err) {
+    console.error('⚠️  Envoi email échoué:', err.message);
+  }
+}
+
 function generateTrackingCode() {
   return 'WEB-' + Math.random().toString(36).substring(2, 8).toUpperCase();
 }
@@ -74,8 +88,7 @@ router.post('/', async (req, res) => {
       const adminUrl = `${process.env.BASE_URL || 'https://webify-app.com'}/admin`;
 
       // Email client
-      await resend.emails.send({
-        from: process.env.EMAIL_FROM || 'Webify <noreply@webify-app.com>',
+      await sendMailSafe({
         to: client_email,
         subject: `Votre commande Webify reçue — Suivi: ${tracking_code}`,
         html: `
@@ -89,9 +102,8 @@ router.post('/', async (req, res) => {
       });
 
       // Email admin — notification nouvelle commande
-      await resend.emails.send({
-        from: process.env.EMAIL_FROM || 'Webify <noreply@webify-app.com>',
-        to: 'oben.rockman@gmail.com',
+      await sendMailSafe({
+        to: process.env.ADMIN_EMAIL || 'oben.rockman@gmail.com',
         subject: `🆕 Nouvelle commande — ${business_name} (${tracking_code})`,
         html: `
           <h2>Nouvelle commande reçue</h2>
