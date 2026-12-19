@@ -5,12 +5,21 @@ const fs = require('fs');
 const bcrypt = require('bcryptjs');
 
 
-const USE_SUPABASE = !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
+// Priorité : Neon (DATABASE_URL, posée par l'intégration Vercel ↔ Neon),
+// puis Supabase, puis SQLite en local.
+const NEON_URL = process.env.DATABASE_URL || process.env.POSTGRES_URL || '';
+const USE_NEON = !!NEON_URL;
+const USE_SUPABASE = !USE_NEON && !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
 
 let supabase;
 let sqliteDb;
+let neonSql;
 
-if (USE_SUPABASE) {
+if (USE_NEON) {
+  const { neon } = require('@neondatabase/serverless');
+  neonSql = neon(NEON_URL);
+  console.log('🗄️  Mode: Neon PostgreSQL');
+} else if (USE_SUPABASE) {
   supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY);
   console.log('🗄️  Mode: Supabase PostgreSQL');
 } else {
@@ -20,6 +29,29 @@ if (USE_SUPABASE) {
   sqliteDb = new sqlite3.Database(DB_PATH);
   sqliteDb.run('PRAGMA journal_mode=WAL');
   console.log('🗄️  Mode: SQLite local');
+}
+
+// ── NEON HELPERS ──────────────────────────────────────────────────────────────
+
+// Convertit le SQL écrit pour SQLite (placeholders ?, datetime('now')) en SQL Postgres
+function toPg(sql) {
+  let i = 0;
+  return sql
+    .replace(/datetime\('now'\)/gi, 'now()')
+    .replace(/\?/g, () => `$${++i}`);
+}
+
+async function neonQuery(sql, params = []) {
+  return neonSql.query(toPg(sql), params);
+}
+
+// COUNT/SUM renvoient des bigint (chaînes) en Postgres : on les remet en nombres
+function numify(row) {
+  if (!row) return row;
+  for (const k of Object.keys(row)) {
+    if ((k === 'c' || k === 'r') && row[k] !== null && !isNaN(row[k])) row[k] = Number(row[k]);
+  }
+  return row;
 }
 
 // ── SUPABASE HELPERS ──────────────────────────────────────────────────────────
@@ -80,6 +112,11 @@ function parseSelect(sql, params) {
 async function run(sql, params = []) {
   const trimmed = sql.trim().toUpperCase();
 
+  if (USE_NEON) {
+    const rows = await neonQuery(sql, params);
+    return { changes: Array.isArray(rows) ? rows.length : 0 };
+  }
+
   if (!USE_SUPABASE) {
     return new Promise((resolve, reject) => {
       sqliteDb.run(sql, params, function (err) {
@@ -112,6 +149,10 @@ async function run(sql, params = []) {
 }
 
 async function get(sql, params = []) {
+  if (USE_NEON) {
+    const rows = await neonQuery(sql, params);
+    return numify(rows[0]) || null;
+  }
   if (!USE_SUPABASE) {
     return new Promise((resolve, reject) => {
       sqliteDb.get(sql, params, (err, row) => {
@@ -137,6 +178,9 @@ async function get(sql, params = []) {
 }
 
 async function all(sql, params = []) {
+  if (USE_NEON) {
+    return neonQuery(sql, params);
+  }
   if (!USE_SUPABASE) {
     return new Promise((resolve, reject) => {
       sqliteDb.all(sql, params, (err, rows) => {
@@ -160,7 +204,22 @@ async function all(sql, params = []) {
 
 // ── INIT ──────────────────────────────────────────────────────────────────────
 
+async function initNeon() {
+  const stmts = [
+    `CREATE TABLE IF NOT EXISTS orders (id TEXT PRIMARY KEY, client_name TEXT NOT NULL, client_email TEXT NOT NULL, client_phone TEXT, business_name TEXT NOT NULL, business_type TEXT, description TEXT NOT NULL, address TEXT, hours TEXT, socials TEXT, domain_choice TEXT, domain_name TEXT, domain_registrar TEXT, content_text TEXT, logo_choice TEXT, photos_choice TEXT, style TEXT, pages TEXT NOT NULL, colors TEXT, reference_urls TEXT, options TEXT, amount INTEGER NOT NULL, currency TEXT DEFAULT 'eur', status TEXT DEFAULT 'new', payment_status TEXT DEFAULT 'unpaid', stripe_session_id TEXT, stripe_payment_intent TEXT, payment_link TEXT, preview_url TEXT, tracking_code TEXT UNIQUE NOT NULL, notes TEXT, delivery_url TEXT, created_at TIMESTAMPTZ DEFAULT now(), paid_at TIMESTAMPTZ, delivered_at TIMESTAMPTZ, deadline TIMESTAMPTZ)`,
+    `CREATE TABLE IF NOT EXISTS order_events (id SERIAL PRIMARY KEY, order_id TEXT NOT NULL REFERENCES orders(id), status TEXT NOT NULL, message TEXT, created_at TIMESTAMPTZ DEFAULT now())`,
+    `CREATE TABLE IF NOT EXISTS leads (id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL, phone TEXT, business TEXT NOT NULL, source TEXT DEFAULT 'direct', created_at TIMESTAMPTZ DEFAULT now())`,
+    `CREATE TABLE IF NOT EXISTS admins (id SERIAL PRIMARY KEY, email TEXT UNIQUE NOT NULL, password TEXT NOT NULL, created_at TIMESTAMPTZ DEFAULT now())`
+  ];
+  for (const q of stmts) await neonSql.query(q);
+  console.log('✅ Connecté à Neon PostgreSQL');
+}
+
 async function initDb() {
+  if (USE_NEON) {
+    try { await initNeon(); } catch (err) { console.error('❌ Init Neon:', err.message); }
+    return;
+  }
   if (USE_SUPABASE) {
     // Tables déjà créées via migration Supabase
     console.log('✅ Connecté à Supabase PostgreSQL');
