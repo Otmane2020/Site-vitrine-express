@@ -1,6 +1,6 @@
 require('dotenv').config();
 const express = require('express');
-const session = require('express-session');
+const cookieSession = require('cookie-session');
 const path = require('path');
 const fs = require('fs');
 const { initDb } = require('./src/db');
@@ -15,11 +15,16 @@ app.use('/webhook', express.raw({ type: 'application/json' }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-app.use(session({
-  secret: process.env.SESSION_SECRET || 'dev-secret-change-me',
-  resave: false,
-  saveUninitialized: false,
-  cookie: { secure: false, maxAge: 24 * 60 * 60 * 1000 }
+// Session dans un cookie signé : sur Vercel (serverless) une session en mémoire
+// se perd d'une requête à l'autre, ce qui déconnectait l'admin.
+app.set('trust proxy', 1);
+app.use(cookieSession({
+  name: 'webify_admin',
+  keys: [process.env.SESSION_SECRET || 'dev-secret-change-me'],
+  maxAge: 24 * 60 * 60 * 1000,
+  httpOnly: true,
+  sameSite: 'lax',
+  secure: process.env.NODE_ENV === 'production'
 }));
 
 function escapeHtml(str) {
@@ -114,6 +119,20 @@ app.use(express.static(path.join(__dirname, 'public')));
 // Config publique (pixel Meta, etc.)
 app.get('/api/config', (req, res) => {
   res.json({ metaPixelId: process.env.META_PIXEL_ID || null });
+});
+
+// Ping de santé : appelé toutes les 5 min par un cron Neon (fonction "webifyping")
+// pour que la base Supabase ne se mette pas en veille.
+app.get('/api/health', async (req, res) => {
+  const { get } = require('./src/db');
+  const t0 = Date.now();
+  try {
+    const row = await get('SELECT COUNT(*) as c FROM leads');
+    res.json({ ok: true, db: 'up', leads: row ? row.c : null, ms: Date.now() - t0 });
+  } catch (err) {
+    console.error('❌ Health DB:', err.message);
+    res.status(503).json({ ok: false, db: 'down', error: err.message, ms: Date.now() - t0 });
+  }
 });
 
 // Routes

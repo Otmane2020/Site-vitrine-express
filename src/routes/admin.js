@@ -12,6 +12,14 @@ function requireAdmin(req, res, next) {
 router.post('/login', async (req, res) => {
   const { email, password } = req.body;
   try {
+    // Identifiants définis dans les variables Vercel ADMIN_EMAIL / ADMIN_PASSWORD
+    const envEmail = (process.env.ADMIN_EMAIL || '').trim().toLowerCase();
+    const envPass = process.env.ADMIN_PASSWORD || '';
+    if (envEmail && envPass && String(email || '').trim().toLowerCase() === envEmail && password === envPass) {
+      req.session.admin = { id: 0, email: process.env.ADMIN_EMAIL.trim() };
+      return res.json({ success: true, email: req.session.admin.email });
+    }
+
     const admin = await get('SELECT * FROM admins WHERE email = ?', [email]);
     if (!admin || !bcrypt.compareSync(password, admin.password)) {
       return res.status(401).json({ error: 'Identifiants invalides' });
@@ -24,7 +32,7 @@ router.post('/login', async (req, res) => {
 });
 
 router.post('/logout', (req, res) => {
-  req.session.destroy();
+  req.session = null;
   res.json({ success: true });
 });
 
