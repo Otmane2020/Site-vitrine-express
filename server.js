@@ -126,12 +126,15 @@ app.get('/api/config', (req, res) => {
 app.get('/api/health', async (req, res) => {
   const { get } = require('./src/db');
   const t0 = Date.now();
+  // Identifiant du projet Supabase utilisé (pas un secret : c'est le sous-domaine public)
+  let supabase_project = null;
+  try { supabase_project = new URL(process.env.SUPABASE_URL).hostname; } catch { supabase_project = process.env.SUPABASE_URL ? 'URL invalide' : 'non définie'; }
   try {
     const row = await get('SELECT COUNT(*) as c FROM leads');
-    res.json({ ok: true, db: 'up', leads: row ? row.c : null, ms: Date.now() - t0 });
+    res.json({ ok: true, db: 'up', supabase_project, leads: row ? row.c : null, ms: Date.now() - t0 });
   } catch (err) {
     console.error('❌ Health DB:', err.message);
-    res.status(503).json({ ok: false, db: 'down', error: err.message, ms: Date.now() - t0 });
+    res.status(503).json({ ok: false, db: 'down', supabase_project, error: err.message, ms: Date.now() - t0 });
   }
 });
 
