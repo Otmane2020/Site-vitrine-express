@@ -115,7 +115,7 @@ a { color: inherit; }
 .work:hover .work-frame { transform: translateY(-4px); box-shadow: 0 24px 48px -24px rgba(11,11,12,.25); }
 .work-bar { display: flex; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--line); background: #F3F3EF; }
 .work-bar i { width: 9px; height: 9px; border-radius: 50%; background: #D9D9D3; }
-.work-frame img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.work-frame img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
 .work figcaption { display: flex; justify-content: space-between; gap: 12px; margin-top: 14px; font-size: 15px; }
 .work figcaption strong { font-weight: 600; }
 .work figcaption span { color: var(--muted); }
