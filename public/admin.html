@@ -195,6 +195,21 @@
           <div class="stat-card"><div class="stat-label"><i data-icon="trending-up" data-size="14"></i> Chiffre d'affaires</div><div class="stat-value" id="stat-revenue">—</div></div>
           <div class="stat-card" style="cursor:pointer" onclick="showSection('leads')"><div class="stat-label"><i data-icon="send" data-size="14"></i> Demandes de devis</div><div class="stat-value" id="stat-leads">—</div></div>
         </div>
+        <h2 style="font-size:1.05rem;font-weight:700;margin-bottom:14px">Visites du site</h2>
+        <div class="stats-grid" style="margin-bottom:16px">
+          <div class="stat-card"><div class="stat-label">Aujourd'hui</div><div class="stat-value" id="v-today">—</div><div style="font-size:.78rem;color:var(--muted)" id="v-today-u"></div></div>
+          <div class="stat-card"><div class="stat-label">7 derniers jours</div><div class="stat-value" id="v-week">—</div><div style="font-size:.78rem;color:var(--muted)" id="v-week-u"></div></div>
+          <div class="stat-card"><div class="stat-label">30 derniers jours</div><div class="stat-value" id="v-month">—</div><div style="font-size:.78rem;color:var(--muted)" id="v-month-u"></div></div>
+          <div class="stat-card"><div class="stat-label">Total depuis le début</div><div class="stat-value" id="v-total">—</div><div style="font-size:.78rem;color:var(--muted)">pages vues</div></div>
+        </div>
+        <div class="table-wrap" style="padding:18px;margin-bottom:16px">
+          <div style="font-size:.85rem;font-weight:600;margin-bottom:10px">Visiteurs par jour (14 jours)</div>
+          <div id="visitsChart" style="display:flex;align-items:flex-end;gap:6px;height:140px"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:28px">
+          <div class="table-wrap" style="padding:18px"><div style="font-size:.85rem;font-weight:600;margin-bottom:10px">Pages les plus vues (30 j)</div><div id="visitsPages"></div></div>
+          <div class="table-wrap" style="padding:18px"><div style="font-size:.85rem;font-weight:600;margin-bottom:10px">D'où viennent les visiteurs (30 j)</div><div id="visitsSources"></div></div>
+        </div>
         <h2 style="font-size:1.05rem;font-weight:700;margin-bottom:14px">Derniers devis</h2>
         <div class="table-wrap" id="recentLeadsTable" style="margin-bottom:28px"></div>
         <h2 style="font-size:1.05rem;font-weight:700;margin-bottom:14px">Commandes récentes</h2>
@@ -292,6 +307,7 @@ function showApp() {
   loadStats();
   loadRecentOrders();
   loadRecentLeads();
+  loadVisits();
 }
 document.getElementById('loginForm').addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -373,6 +389,34 @@ async function loadOrders() {
   if (search) params.set('search', search);
   if (status !== 'all') params.set('status', status);
   renderTable(await (await fetch(`/api/admin/orders?${params}`)).json(), 'ordersTableBody');
+}
+
+// VISITES
+async function loadVisits() {
+  let v;
+  try { v = await (await fetch('/api/admin/visits')).json(); } catch { return; }
+  const s = v.summary;
+  if (!s) { document.getElementById('visitsChart').innerHTML = '<span style="color:var(--muted);font-size:.85rem">Statistiques indisponibles</span>'; return; }
+  const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  set('v-today', s.today_visitors); set('v-today-u', `${s.today} pages vues`);
+  set('v-week', s.week_visitors); set('v-week-u', `${s.week} pages vues`);
+  set('v-month', s.month_visitors); set('v-month-u', `${s.month} pages vues`);
+  set('v-total', s.total);
+  // valeurs affichées : visiteurs uniques en gros, pages vues en dessous
+  const max = Math.max(1, ...v.daily.map(d => d.visitors));
+  document.getElementById('visitsChart').innerHTML = v.daily.map(d => {
+    const h = Math.round((d.visitors / max) * 110);
+    const label = d.day.slice(8, 10) + '/' + d.day.slice(5, 7);
+    return `<div title="${label} : ${d.visitors} visiteurs, ${d.views} pages vues" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+      <span style="font-size:.68rem;color:var(--muted)">${d.visitors || ''}</span>
+      <div style="width:100%;max-width:28px;height:${Math.max(h, 2)}px;background:var(--purple);border-radius:4px 4px 0 0;opacity:${d.visitors ? 1 : .25}"></div>
+      <span style="font-size:.66rem;color:var(--muted)">${label}</span></div>`;
+  }).join('');
+  const list = (rows, key, val, unit) => rows.length
+    ? rows.map(r => `<div style="display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--border, #eee);font-size:.85rem"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r[key])}</span><strong>${r[val]} ${unit}</strong></div>`).join('')
+    : '<span style="color:var(--muted);font-size:.85rem">Pas encore de données</span>';
+  document.getElementById('visitsPages').innerHTML = list(v.pages, 'path', 'views', 'vues');
+  document.getElementById('visitsSources').innerHTML = list(v.sources, 'source', 'visitors', 'visiteurs');
 }
 
 // DEVIS (LEADS)
@@ -568,6 +612,7 @@ function refreshAll() {
   loadStats();
   loadRecentOrders();
   loadRecentLeads();
+  loadVisits();
   if (document.getElementById('section-orders').style.display !== 'none') loadOrders();
 }
 

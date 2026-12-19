@@ -121,6 +121,42 @@ app.get('/api/config', (req, res) => {
   res.json({ metaPixelId: process.env.META_PIXEL_ID || null });
 });
 
+// Balise de suivi des visites (public/js/track.js) → table page_views
+const BOT_RE = /bot|crawl|spider|slurp|preview|monitor|headless|lighthouse|vercel|curl|wget|python|axios|node-fetch/i;
+function sourceFrom(referrer, utm) {
+  if (utm) return String(utm).toLowerCase().slice(0, 60);
+  if (!referrer) return 'direct';
+  try {
+    const host = new URL(referrer).hostname.replace(/^www\./, '');
+    if (host.endsWith('webify-app.com')) return 'interne';
+    if (/google\./.test(host)) return 'google';
+    if (/facebook|fb\.|instagram|l\.messenger/.test(host)) return 'facebook/instagram';
+    if (/bing\./.test(host)) return 'bing';
+    if (/linkedin/.test(host)) return 'linkedin';
+    if (/chatgpt|openai|perplexity|claude|gemini/.test(host)) return 'IA (' + host + ')';
+    return host.slice(0, 60);
+  } catch { return 'direct'; }
+}
+app.post('/api/track', express.text({ type: '*/*' }), async (req, res) => {
+  res.status(204).end();
+  try {
+    const ua = req.get('user-agent') || '';
+    if (BOT_RE.test(ua)) return;
+    const b = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
+    const path = String(b.path || '/').slice(0, 300);
+    if (path.startsWith('/admin')) return;
+    const { run } = require('./src/db');
+    await run(
+      'INSERT INTO page_views (path, referrer, source, visitor_id, session_id, country, device) VALUES (?, ?, ?, ?, ?, ?, ?)',
+      [path, String(b.referrer || '').slice(0, 500), sourceFrom(b.referrer, b.utm_source),
+       String(b.visitor_id || '').slice(0, 64), String(b.session_id || '').slice(0, 64),
+       req.get('x-vercel-ip-country') || null, b.device === 'mobile' ? 'mobile' : 'desktop']
+    );
+  } catch (err) {
+    console.error('⚠️  Track:', err.message);
+  }
+});
+
 // Ping de santé : appelé toutes les 5 min par un cron Neon (fonction "webifyping")
 // pour que la base Supabase ne se mette pas en veille.
 app.get('/api/health', async (req, res) => {

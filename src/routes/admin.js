@@ -183,6 +183,36 @@ router.get('/leads', requireAdmin, async (req, res) => {
   }
 });
 
+// GET /api/admin/visits — statistiques de visites (balise public/js/track.js, Postgres/Neon)
+router.get('/visits', requireAdmin, async (req, res) => {
+  try {
+    const [summary, daily, pages, sources] = await Promise.all([
+      get(`SELECT
+        COUNT(*) FILTER (WHERE created_at >= date_trunc('day', now())) AS today,
+        COUNT(DISTINCT visitor_id) FILTER (WHERE created_at >= date_trunc('day', now())) AS today_visitors,
+        COUNT(*) FILTER (WHERE created_at >= now() - interval '7 days') AS week,
+        COUNT(DISTINCT visitor_id) FILTER (WHERE created_at >= now() - interval '7 days') AS week_visitors,
+        COUNT(*) FILTER (WHERE created_at >= now() - interval '30 days') AS month,
+        COUNT(DISTINCT visitor_id) FILTER (WHERE created_at >= now() - interval '30 days') AS month_visitors,
+        COUNT(*) AS total
+        FROM page_views`),
+      all(`SELECT to_char(d, 'YYYY-MM-DD') AS day,
+          COALESCE((SELECT COUNT(*) FROM page_views p WHERE p.created_at >= d AND p.created_at < d + interval '1 day'), 0) AS views,
+          COALESCE((SELECT COUNT(DISTINCT visitor_id) FROM page_views p WHERE p.created_at >= d AND p.created_at < d + interval '1 day'), 0) AS visitors
+        FROM generate_series(date_trunc('day', now()) - interval '13 days', date_trunc('day', now()), interval '1 day') AS d
+        ORDER BY d`),
+      all(`SELECT path, COUNT(*) AS views FROM page_views WHERE created_at >= now() - interval '30 days' GROUP BY path ORDER BY views DESC LIMIT 8`),
+      all(`SELECT source, COUNT(DISTINCT visitor_id) AS visitors FROM page_views WHERE created_at >= now() - interval '30 days' AND source <> 'interne' GROUP BY source ORDER BY visitors DESC LIMIT 8`)
+    ]);
+    // COUNT() renvoie des bigint (chaînes) : on convertit les nombres
+    const num = o => Object.fromEntries(Object.entries(o || {}).map(([k, v]) => [k, typeof v === 'string' && /^\d+$/.test(v) ? Number(v) : v]));
+    res.json({ summary: num(summary), daily: daily.map(num), pages: pages.map(num), sources: sources.map(num) });
+  } catch (err) {
+    console.error('❌ Admin visits:', err.message);
+    res.json({ summary: null, daily: [], pages: [], sources: [], error: 'Statistiques indisponibles' });
+  }
+});
+
 router.get('/stats', requireAdmin, async (req, res) => {
   try {
     const [total, inProgress, awaiting, paid, delivered, revenue, leads] = await Promise.all([
