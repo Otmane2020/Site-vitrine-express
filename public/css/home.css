@@ -120,7 +120,7 @@ a { color: inherit; }
 .float span { color: var(--muted); font-size: 12px; }
 .float .ic { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; }
 .float .ic svg { width: 18px; height: 18px; }
-.f1 { top: 42%; left: -64px; } .f1 .ic { background: rgba(251,191,36,.15); color: var(--gold); }
+.f1 { top: -66px; left: 28px; } .f1 .ic { background: rgba(251,191,36,.15); color: var(--gold); }
 .f2 { bottom: -18px; right: -36px; animation-delay: -3s; } .f2 .ic { background: rgba(52,211,153,.15); color: var(--green); }
 @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 
