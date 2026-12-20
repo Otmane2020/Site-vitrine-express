@@ -272,6 +272,8 @@ const articles = [
   ...geoArticles
 ];
 
+const BLOG_REDIRECTS = require('../blog-redirects');
+
 router.get('/', async (req, res) => {
   const rankiSummaries = await listRankiArticles();
   const staticSummaries = articles.map(a => ({
@@ -288,10 +290,12 @@ router.get('/', async (req, res) => {
   const rankiSlugs = new Set(rankiSummaries.map(a => a.slug));
   const merged = [...rankiSummaries, ...staticSummaries.filter(a => !rankiSlugs.has(a.slug))];
   merged.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-  res.json(merged);
+  // Les articles regroupés (doublons) ne sont plus listés
+  res.json(merged.filter(a => !BLOG_REDIRECTS[a.slug]));
 });
 
 router.get('/:slug', async (req, res) => {
+  if (BLOG_REDIRECTS[req.params.slug]) req.params.slug = BLOG_REDIRECTS[req.params.slug];
   const rankiArticle = await getRankiArticleBySlug(req.params.slug);
   if (rankiArticle) return res.json(rankiArticle);
 
@@ -321,7 +325,7 @@ async function listAllArticleSlugs() {
   const rankiSummaries = await listRankiArticles();
   const staticSlugs = articles.map(a => a.slug);
   const rankiSlugs = rankiSummaries.map(a => a.slug);
-  return [...new Set([...rankiSlugs, ...staticSlugs])];
+  return [...new Set([...rankiSlugs, ...staticSlugs])].filter(slug => !BLOG_REDIRECTS[slug]);
 }
 
 module.exports = router;

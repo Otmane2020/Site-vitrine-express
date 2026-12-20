@@ -36,7 +36,11 @@ function escapeHtml(str) {
 // SSR meta tags + Article JSON-LD for individual blog posts (the /blog list
 // page stays client-rendered — only single-article pages need per-URL
 // metadata for crawlers that don't execute JS).
+const BLOG_REDIRECTS = require('./src/blog-redirects');
 app.get('/blog/:slug', async (req, res, next) => {
+  // Articles regroupés : redirection permanente vers l'article principal
+  const target = BLOG_REDIRECTS[req.params.slug];
+  if (target) return res.redirect(301, `/blog/${target}`);
   const article = await blogRoutes.findArticleBySlug(req.params.slug);
   if (!article) return next(); // falls through to the /blog* SPA handler below (client shows "not found")
 
@@ -78,7 +82,16 @@ app.get('/sitemap.xml', async (req, res) => {
   const slugs = await blogRoutes.listAllArticleSlugs();
   const staticUrls = [
     { loc: `${SITE_URL}/`, changefreq: 'weekly', priority: '1.0' },
+    { loc: `${SITE_URL}/standard-telephonique-ia`, changefreq: 'monthly', priority: '0.9' },
+    { loc: `${SITE_URL}/agent-ia-whatsapp`, changefreq: 'monthly', priority: '0.9' },
+    { loc: `${SITE_URL}/automatisation-taches-repetitives`, changefreq: 'monthly', priority: '0.9' },
+    { loc: `${SITE_URL}/prise-de-rendez-vous-automatique`, changefreq: 'monthly', priority: '0.9' },
+    { loc: `${SITE_URL}/ia-artisans-btp`, changefreq: 'monthly', priority: '0.8' },
+    { loc: `${SITE_URL}/ia-sante-bien-etre`, changefreq: 'monthly', priority: '0.8' },
+    { loc: `${SITE_URL}/ia-restaurants`, changefreq: 'monthly', priority: '0.8' },
+    { loc: `${SITE_URL}/ia-immobilier`, changefreq: 'monthly', priority: '0.8' },
     { loc: `${SITE_URL}/contact.html`, changefreq: 'monthly', priority: '0.6' },
+    { loc: `${SITE_URL}/mentions-legales`, changefreq: 'yearly', priority: '0.2' },
     { loc: `${SITE_URL}/blog`, changefreq: 'weekly', priority: '0.7' }
   ];
   const articleUrls = slugs.map(slug => ({
@@ -110,6 +123,15 @@ app.get('/llms.txt', async (req, res) => {
 
 ## Pages principales
 - ${SITE_URL}/ — présentation, offres, FAQ
+- ${SITE_URL}/standard-telephonique-ia
+- ${SITE_URL}/agent-ia-whatsapp
+- ${SITE_URL}/automatisation-taches-repetitives
+- ${SITE_URL}/prise-de-rendez-vous-automatique
+- ${SITE_URL}/ia-artisans-btp
+- ${SITE_URL}/ia-sante-bien-etre
+- ${SITE_URL}/ia-restaurants
+- ${SITE_URL}/ia-immobilier
+- ${SITE_URL}/mentions-legales — mentions légales (Evolvia)
 - ${SITE_URL}/contact.html — contact et devis
 - ${SITE_URL}/blog — articles et guides
 
@@ -118,7 +140,8 @@ ${articleLines}
 `);
 });
 
-app.use(express.static(path.join(__dirname, 'public')));
+// extensions: ['html'] → adresses propres (/standard-telephonique-ia sert standard-telephonique-ia.html)
+app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'] }));
 
 // Config publique (pixel Meta, etc.)
 app.get('/api/config', (req, res) => {
