@@ -47,6 +47,15 @@
     /* Container */
     .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
 
+    .guide-feature { display:flex; align-items:center; gap:24px; padding:24px; margin-top:18px; background:linear-gradient(120deg,#140f26,#39204e); color:#f6f4ff; border-radius:14px; text-decoration:none; overflow:hidden; }
+    .guide-feature img { width:96px; height:auto; flex-shrink:0; border-radius:5px; box-shadow:0 8px 24px #0006; }
+    .guide-feature span { color:#e0c1ff; font-weight:700; font-size:.85rem; }
+    .guide-feature h2 { font-size:clamp(1.2rem,3vw,1.75rem); line-height:1.25; margin:.3rem 0 .55rem; }
+    .guide-feature p { color:#d5cde3; margin:0 0 .65rem; }
+    .guide-feature strong { color:#e0c1ff; }
+    .guide-feature:hover strong { color:#fff; text-decoration:underline; }
+    @media(max-width:520px){ .guide-feature { gap:14px; padding:17px; } .guide-feature img { width:70px; } .guide-feature p { font-size:.88rem; } }
+
     /* Articles Grid */
     .articles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem; }
     .article-card { background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: transform 0.2s, box-shadow 0.2s; text-decoration: none; color: inherit; }
@@ -141,6 +150,10 @@
 
 <!-- Articles -->
 <div class="container" id="blog-container">
+  <a href="/guide-application-mobile-claude-code" class="guide-feature">
+    <img src="/images/guide-application-mobile-claude-code.jpg" width="425" height="600" alt="Couverture du guide Webify" loading="lazy" />
+    <div><span>Guide PDF gratuit · 21 pages</span><h2>Créer une application mobile avec Claude Code</h2><p>Un parcours complet : design, développement, données, tests et préparation des stores.</p><strong>Découvrir le guide →</strong></div>
+  </a>
   <div class="articles-grid" id="articles-list">
     <p style="grid-column: 1 / -1; text-align: center; color: #999;">Chargement des articles...</p>
   </div>

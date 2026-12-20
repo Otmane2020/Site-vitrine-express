@@ -92,7 +92,8 @@ app.get('/sitemap.xml', async (req, res) => {
     { loc: `${SITE_URL}/ia-immobilier`, changefreq: 'monthly', priority: '0.8' },
     { loc: `${SITE_URL}/contact.html`, changefreq: 'monthly', priority: '0.6' },
     { loc: `${SITE_URL}/mentions-legales`, changefreq: 'yearly', priority: '0.2' },
-    { loc: `${SITE_URL}/blog`, changefreq: 'weekly', priority: '0.7' }
+    { loc: `${SITE_URL}/blog`, changefreq: 'weekly', priority: '0.7' },
+    { loc: `${SITE_URL}/guide-application-mobile-claude-code`, changefreq: 'monthly', priority: '0.8' }
   ];
   const articleUrls = slugs.map(slug => ({
     loc: `${SITE_URL}/blog/${slug}`,
@@ -134,6 +135,7 @@ app.get('/llms.txt', async (req, res) => {
 - ${SITE_URL}/mentions-legales — mentions légales (Evolvia)
 - ${SITE_URL}/contact.html — contact et devis
 - ${SITE_URL}/blog — articles et guides
+- ${SITE_URL}/guide-application-mobile-claude-code — guide PDF pour créer une application mobile avec Claude Code
 
 ## Articles de blog
 ${articleLines}

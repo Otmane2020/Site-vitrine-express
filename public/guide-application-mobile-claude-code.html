@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Créer une application mobile avec Claude Code : guide PDF | Webify</title>
+  <meta name="description" content="Téléchargez le guide Webify de 21 pages pour concevoir, développer, tester et publier votre application mobile Android et iOS avec Claude Code, React Native et Expo.">
+  <link rel="canonical" href="https://webify-app.com/guide-application-mobile-claude-code">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Webify">
+  <meta property="og:title" content="Créer une application mobile avec Claude Code — Guide Webify">
+  <meta property="og:description" content="Un parcours pratique de l’idée aux stores, avec exemples et prompts à adapter. Guide PDF gratuit de 21 pages.">
+  <meta property="og:url" content="https://webify-app.com/guide-application-mobile-claude-code">
+  <meta property="og:image" content="https://webify-app.com/images/guide-application-mobile-claude-code.jpg">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Créer une application mobile avec Claude Code — Guide Webify">
+  <meta name="twitter:image" content="https://webify-app.com/images/guide-application-mobile-claude-code.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#140f26;--muted:#625b70;--paper:#f8f7fb;--line:#e7e2ef;--dark:#0b0813;--violet:#7c3aed;--pink:#ec4899;--grad:linear-gradient(120deg,#7c3aed,#a855f7 55%,#ec4899)}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Inter Tight",system-ui,sans-serif;line-height:1.6}
+    a{color:inherit}a:focus-visible{outline:3px solid #fbbf24;outline-offset:4px}
+    .wrap{max-width:1120px;width:calc(100% - 48px);margin:auto}
+    .top{background:var(--dark);color:#f6f4ff;border-bottom:1px solid #ffffff1a}
+    .top-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .logo{text-decoration:none;display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.28rem;white-space:nowrap}
+    .logo img{width:34px;height:34px}
+    nav{display:flex;align-items:center;gap:22px;font-weight:500}nav a{text-decoration:none;color:#d9d4e5}nav a:hover{color:white}
+    .hero{color:#f6f4ff;background:radial-gradient(ellipse at 85% 25%,#442064 0,transparent 52%),radial-gradient(ellipse at 10% 70%,#281844 0,transparent 50%),var(--dark);padding:64px 0 78px}
+    .breadcrumb{font-size:.86rem;color:#c8bed9;margin:0 0 32px}.breadcrumb a{text-underline-offset:3px}
+    .hero-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(220px,.7fr);align-items:center;gap:64px}
+    .eyebrow{margin:0 0 15px;color:#d8b5ff;font-size:.86rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+    h1{font-size:clamp(2.4rem,5vw,4.55rem);font-weight:800;line-height:1.03;letter-spacing:-.045em;margin:0 0 24px}
+    .gradient{color:#d7a5ff;background:linear-gradient(100deg,#c4a6ff,#eda9e6,#f6c27d);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+    .lead{color:#d1ccde;max-width:620px;font-size:1.2rem;line-height:1.65;margin:0 0 28px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 16px}
+    .btn{display:inline-flex;justify-content:center;align-items:center;gap:9px;text-decoration:none;font-size:1rem;font-weight:700;min-height:50px;padding:12px 22px;border-radius:100px}
+    .primary{background:var(--grad);color:white;box-shadow:0 9px 24px #7c3aed40}.primary:hover{filter:brightness(1.1)}
+    .secondary{border:1px solid #ffffff3a;color:#f6f4ff}.secondary:hover{background:#ffffff12}
+    .meta{color:#c2bbd1;font-size:.87rem;margin:0}
+    .cover{margin:0;text-align:center;min-width:0}
+    .cover img{width:min(100%,300px);height:auto;vertical-align:middle;display:block;margin:auto;border-radius:8px;border:1px solid #ffffff24;box-shadow:0 28px 60px #0009}
+    .cover figcaption{color:#bdb5cc;font-size:.84rem;margin-top:15px}
+    .section{padding:62px 0}.section h2{letter-spacing:-.025em;font-size:clamp(1.75rem,3vw,2.65rem);line-height:1.15;margin:0 0 16px}
+    .intro{max-width:740px;color:var(--muted);margin:0 0 30px}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .card{border:1px solid var(--line);background:white;border-radius:15px;padding:24px}
+    .card svg{width:27px;height:27px;color:var(--violet);margin-bottom:9px}
+    .card h3{font-size:1.1rem;margin:0 0 7px;line-height:1.3}
+    .card p{color:var(--muted);margin:0;font-size:.97rem}
+    .how{background:white;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:54px;align-items:start}
+    .steps{margin:0;padding-left:1.5rem}.steps li{padding-left:7px;margin:0 0 14px}.steps li::marker{color:var(--violet);font-weight:700}
+    .callout{background:#f4eeff;padding:28px;border:1px solid #e5d8fb;border-radius:18px}.callout h3{font-size:1.35rem;margin:0 0 12px}.callout p{margin:0 0 15px;color:#554865}
+    .contact{padding:44px 0 65px}.cta{padding:40px;background:radial-gradient(ellipse at 95% 40%,#4f246a 0,transparent 65%),var(--dark);border-radius:24px;color:white;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .cta h2{margin:0 0 7px;font-size:clamp(1.65rem,3vw,2.25rem);letter-spacing:-.03em;line-height:1.15}.cta p{margin:0;color:#cbc4d8;max-width:530px}.cta .btn{flex-shrink:0}
+    footer{background:#efedf5;padding:30px 0;color:#625b70;font-size:.9rem}.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.footer-inner a{color:#4f465d}
+    @media(max-width:760px){.wrap{width:calc(100% - 36px)}.top-inner{min-height:66px}.top .logo{font-size:1.15rem}.top .logo img{width:30px;height:30px}nav{gap:12px;font-size:.87rem}.hero{padding:32px 0 46px}.breadcrumb{margin-bottom:25px}.hero-grid{grid-template-columns:1fr;gap:32px}.lead{font-size:1.05rem}.cover img{width:min(100%,244px)}.grid{grid-template-columns:1fr}.section{padding:44px 0}.two{grid-template-columns:1fr;gap:25px}.cta{display:block;padding:25px}.cta .btn{margin-top:20px}.contact{padding:34px 0 46px}}
+    @media(max-width:420px){nav .home{display:none}.actions{display:grid}.btn{width:100%}.cover img{width:min(100%,228px)}}
+  </style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Créer une application mobile avec Claude Code","description":"Guide pratique Webify de 21 pages sur la création d’une application Android et iOS.","datePublished":"2026-12-20","dateModified":"2026-12-20","author":{"@type":"Organization","name":"Webify","url":"https://webify-app.com/"},"publisher":{"@type":"Organization","name":"Webify","logo":{"@type":"ImageObject","url":"https://webify-app.com/images/logo.svg"}},"mainEntityOfPage":"https://webify-app.com/guide-application-mobile-claude-code","image":"https://webify-app.com/images/guide-application-mobile-claude-code.jpg","inLanguage":"fr"}</script>
+</head>
+<body>
+<header class="top"><div class="wrap top-inner">
+  <a class="logo" href="/" aria-label="Webify, accueil"><img src="/images/logo.svg" alt="" width="34" height="34">Webify</a>
+  <nav aria-label="Navigation principale"><a class="home" href="/">Accueil</a><a href="/blog">Blog</a><a href="/contact.html?service=application">Contact</a></nav>
+</div></header>
+<main>
+  <section class="hero"><div class="wrap">
+    <p class="breadcrumb"><a href="/">Accueil</a> / <a href="/blog">Guides et ressources</a> / Application mobile</p>
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Guide pratique · Édition 2026</p>
+        <h1>Créer une application mobile <span class="gradient">avec Claude Code.</span></h1>
+        <p class="lead">De l’idée à une application Android et iOS prête à être soumise aux stores. Suivez une méthode pas à pas avec React Native, Expo, des exemples d’écrans et des prompts à adapter à votre projet.</p>
+        <div class="actions">
+          <a class="btn primary" href="/guides/webify-guide-application-mobile-claude-code.pdf" download>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Télécharger le PDF gratuit
+          </a>
+          <a class="btn secondary" href="/guides/webify-guide-application-mobile-claude-code.pdf" target="_blank" rel="noopener">Lire le guide en ligne</a>
+        </div>
+        <p class="meta">21 pages · En français · Téléchargement sans inscription</p>
+      </div>
+      <figure class="cover"><img src="/images/guide-application-mobile-claude-code.jpg" alt="Couverture du guide Webify : créer une application mobile avec Claude Code" width="425" height="600"><figcaption>Le guide complet de Webify</figcaption></figure>
+    </div>
+  </div></section>
+  <section class="section"><div class="wrap">
+    <h2>Ce que vous allez apprendre</h2>
+    <p class="intro">Un parcours adapté aux entrepreneurs, PME et porteurs de projet, à partir d’un exemple concret d’application de prise de rendez-vous.</p>
+    <div class="grid">
+      <article class="card"><h3>Définir le projet</h3><p>Identifier votre utilisateur cible, établir le cahier des charges et choisir les fonctions essentielles du MVP.</p></article>
+      <article class="card"><h3>Développer avec Claude Code</h3><p>Préparer un projet Expo, organiser le code et travailler étape par étape avec des prompts et un fichier de consignes.</p></article>
+      <article class="card"><h3>Créer un design professionnel</h3><p>Construire une identité visuelle : logo, couleurs, typographie, composants et parcours de navigation.</p></article>
+      <article class="card"><h3>Connecter les données</h3><p>Prévoir l’authentification, la base de données et les contrôles d’accès pour protéger les informations.</p></article>
+      <article class="card"><h3>Tester et corriger</h3><p>Vérifier les scénarios importants, repérer les bugs, gérer les erreurs et suivre les changements du projet.</p></article>
+      <article class="card"><h3>Préparer la publication</h3><p>Configurer les icônes, compiler les versions Android et iOS, préparer les fiches stores et la maintenance.</p></article>
+    </div>
+  </div></section>
+  <section class="section how"><div class="wrap two">
+    <div><h2>Une méthode en quatre temps</h2>
+      <ol class="steps"><li><strong>Concevoir</strong> le besoin, le périmètre et les premiers écrans.</li><li><strong>Construire</strong> le prototype puis ajouter les fonctionnalités et les données.</li><li><strong>Vérifier</strong> les parcours réels, la sécurité et les résultats des tests.</li><li><strong>Lancer</strong> les builds, la procédure de soumission et le suivi.</li></ol>
+    </div>
+    <aside class="callout"><h3>Un guide pensé pour être utilisé</h3><p>Retrouvez des exemples de commandes, des scénarios de test, des prompts à adapter, une checklist de livraison ainsi que des liens vers la documentation officielle.</p><p>L’assistance à la programmation ne remplace pas la validation humaine. Le guide suppose un accès autorisé aux outils utilisés.</p><a href="/guides/webify-guide-application-mobile-claude-code.pdf" class="btn primary" download>Télécharger le guide</a></aside>
+  </div></section>
+  <section class="contact"><div class="wrap"><div class="cta">
+    <div><h2>Vous avez un projet d’application ?</h2><p>Webify vous accompagne dans la conception et le développement d’une application adaptée à votre activité.</p></div>
+    <a class="btn primary" href="/contact.html?service=application">Parlons de votre projet</a>
+  </div></div></section>
+</main>
+<footer><div class="wrap footer-inner"><span>© 2026 Webify — Evolvia</span><div><a href="/blog">Blog</a> · <a href="/mentions-legales">Mentions légales</a> · <a href="/contact.html">Contact</a></div></div></footer>
+<script src="/js/track.js" defer></script>
+</body>
+</html>
