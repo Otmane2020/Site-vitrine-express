@@ -55,6 +55,26 @@
     }
     @media (max-height: 560px) and (max-width: 560px) { .guide-popup .guide-popup-cover { max-width: 72px; } .guide-popup .guide-popup-inner { gap: 10px; padding-top: 16px; padding-bottom: 16px; } }
     @media (prefers-reduced-motion: reduce) { .guide-popup[open] { animation: none; } }
+
+    /* Guides gratuits — accès permanent depuis l'accueil */
+    .home-guides { padding: 64px 0; background: var(--bg-2); border-block: 1px solid var(--line); scroll-margin-top: 92px; }
+    .home-guides .head { margin-bottom: 32px; }
+    .home-guides .head h2 { margin: 0; font-size: clamp(29px, 3.8vw, 42px); }
+    .home-guides .head p { margin-top: 10px; font-size: 17px; }
+    .home-guides-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .home-guide-card { display: grid; grid-template-columns: 116px minmax(0, 1fr); align-items: center; gap: 22px; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); }
+    .home-guide-cover { display: block; width: 100%; height: auto; aspect-ratio: 425 / 601; object-fit: contain; border-radius: 8px; box-shadow: 0 8px 22px #140f2624; }
+    .home-guide-meta { margin: 0 0 6px; color: var(--accent); font-size: 13px; font-weight: 700; }
+    .home-guide-card h3 { margin: 0; font-size: clamp(20px, 2.2vw, 25px); line-height: 1.18; letter-spacing: -.02em; }
+    .home-guide-desc { font-size: 15px; color: var(--muted); line-height: 1.5; margin: 9px 0 16px; }
+    .home-guide-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; }
+    .home-guide-actions .btn { padding: 13px 17px; font-size: 14px; min-height: 44px; white-space: normal; text-align: center; }
+    .home-guide-pdf { color: var(--accent); font-size: 14px; font-weight: 600; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; }
+    .home-guides a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    @media (min-width: 1101px) and (max-width: 1210px) { .hdr-nav { gap: 16px; margin-left: 0; } .hdr-in { gap: 20px; } }
+    @media (max-width: 900px) { .home-guides-grid { grid-template-columns: 1fr; max-width: 650px; margin: auto; } }
+    @media (max-width: 480px) { .home-guides { padding: 44px 0; } .home-guide-card { grid-template-columns: 85px minmax(0, 1fr); gap: 14px; padding: 16px; align-items: start; } .home-guide-actions { gap: 4px 12px; } .home-guide-card h3 { font-size: 20px; } .home-guide-desc { font-size: 14px; } }
+    @media (max-width: 350px) { .home-guide-card { grid-template-columns: 64px minmax(0, 1fr); gap: 12px; padding: 12px; } }
   </style>
 </head>
 <body>
@@ -69,6 +89,7 @@
       <a href="#calculateur">Calculateur</a>
       <a href="#realisations">Réalisations</a>
       <a href="#faq">FAQ</a>
+      <a href="#guides">Guides</a>
     </nav>
     <div class="hdr-right">
       <a class="btn btn-ghost btn-call" href="tel:+33759703778" aria-label="Appeler Webify"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Appeler</span></a>
@@ -85,8 +106,10 @@
   <a href="#calculateur">Calculateur</a>
   <a href="#realisations">Réalisations</a>
   <a href="#faq">FAQ</a>
+  <a href="#guides">Guides gratuits</a>
   <a href="/blog">Blog</a>
-  <a href="/guide-application-web-chatgpt">Guide site web ChatGPT</a> <a href="/guide-application-mobile-claude-code">Guide application mobile</a>
+  <a href="/guide-application-web-chatgpt">Guide site web ChatGPT</a>
+  <a href="/guide-application-mobile-claude-code">Guide application mobile</a>
   <a class="btn btn-ghost" href="tel:+33759703778"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Appeler maintenant</a>
   <a class="btn btn-primary" href="/contact.html?service=audit-ia">Réserver mon audit IA gratuit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
 </nav>
@@ -138,6 +161,43 @@
     <p class="tools-label">Connecté aux outils que vous utilisez déjà</p>
     <div class="marquee" aria-label="Outils compatibles"><span>WhatsApp</span><span>Gmail</span><span>Outlook</span><span>Google Agenda</span><span>Calendly</span><span>HubSpot</span><span>Pipedrive</span><span>Notion</span><span>Airtable</span><span>Google Sheets</span><span>Shopify</span><span>Stripe</span><span>Slack</span><span>Make</span><span>Zapier</span><span>n8n</span><span>OpenAI</span><span>Claude</span><span>Twilio</span><span>WhatsApp</span><span>Gmail</span><span>Outlook</span><span>Google Agenda</span><span>Calendly</span><span>HubSpot</span><span>Pipedrive</span><span>Notion</span><span>Airtable</span><span>Google Sheets</span><span>Shopify</span><span>Stripe</span><span>Slack</span><span>Make</span><span>Zapier</span><span>n8n</span><span>OpenAI</span><span>Claude</span><span>Twilio</span></div>
   </div>
+
+
+  <!-- GUIDES GRATUITS -->
+  <section class="home-guides" id="guides" aria-labelledby="home-guides-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="home-guides-title">Nos <span class="grad">guides gratuits.</span></h2>
+        <p>Apprenez à créer votre application avec l'IA, étape par étape.</p>
+      </div>
+      <div class="home-guides-grid">
+        <article class="home-guide-card">
+          <img class="home-guide-cover" src="/images/guide-application-web-chatgpt.jpg" alt="Couverture du guide ChatGPT" width="425" height="602" loading="lazy" />
+          <div>
+            <p class="home-guide-meta">Guide gratuit · 24 pages</p>
+            <h3>Créer une application web avec ChatGPT</h3>
+            <p class="home-guide-desc">GitHub, Supabase, Vercel : les étapes, le code et les prompts pour créer et publier un prototype personnel.</p>
+            <div class="home-guide-actions">
+              <a class="btn btn-primary" href="/guide-application-web-chatgpt">Lire le guide</a>
+              <a class="home-guide-pdf" href="/telecharger/guide-chatgpt" aria-label="Télécharger le PDF du guide ChatGPT">PDF gratuit</a>
+            </div>
+          </div>
+        </article>
+        <article class="home-guide-card">
+          <img class="home-guide-cover" src="/images/guide-application-mobile-claude-code.jpg" alt="Couverture du guide Claude Code" width="425" height="600" loading="lazy" />
+          <div>
+            <p class="home-guide-meta">Guide gratuit · 21 pages</p>
+            <h3>Créer une application mobile avec Claude Code</h3>
+            <p class="home-guide-desc">Du design au lancement sur Android et iOS : outils, bonnes pratiques et prompts à adapter.</p>
+            <div class="home-guide-actions">
+              <a class="btn btn-primary" href="/guide-application-mobile-claude-code">Lire le guide</a>
+              <a class="home-guide-pdf" href="/telecharger/guide-claude-code" aria-label="Télécharger le PDF du guide Claude Code">PDF gratuit</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
 
   <!-- DOULEURS -->
   <section class="sec">
@@ -543,22 +603,22 @@
 <script src="/js/track.js" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script src="/js/pixel.js" defer></script>
-<!-- Guide Webify : une invitation par session de navigation -->
+<!-- Guides Webify : invitation espacée, en alternance -->
 <dialog class="guide-popup" id="guide-popup" aria-labelledby="guide-popup-title" aria-describedby="guide-popup-desc">
   <div class="guide-popup-inner">
     <button class="guide-popup-close" type="button" aria-label="Fermer le guide" autofocus>
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
     </button>
-    <img class="guide-popup-cover" src="/images/guide-application-web-chatgpt.jpg" alt="Couverture du guide Webify ChatGPT" width="425" height="601" loading="lazy" />
+    <img class="guide-popup-cover" src="/images/guide-application-web-chatgpt.jpg" alt="Couverture du guide Webify ChatGPT" width="425" height="602" loading="lazy" />
     <div class="guide-popup-copy">
       <p class="guide-popup-kicker">Guide gratuit · 24 pages</p>
-      <h2 id="guide-popup-title">Créez votre site web <span>avec ChatGPT.</span></h2>
+      <h2 id="guide-popup-title">Créez votre application web <span>avec ChatGPT.</span></h2>
       <p class="guide-popup-desc" id="guide-popup-desc">Suivez le tutoriel étape par étape avec GitHub, Supabase et Vercel. Lisible directement sur votre téléphone, sans télécharger de fichier.</p>
       <a class="guide-popup-action" href="/guide-application-web-chatgpt">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h6a2 2 0 0 1 2 2v13a4 4 0 0 0-4-4H4zM20 6h-6a2 2 0 0 0-2 2v13a4 4 0 0 1 4-4h4z"/></svg>Lire le guide gratuit
       </a>
-      <a class="guide-popup-details" href="/telecharger/guide-chatgpt">Télécharger le PDF</a>
-      <a class="guide-popup-details" href="/guide-application-mobile-claude-code">Guide mobile avec Claude Code</a>
+      <a class="guide-popup-details guide-popup-pdf" href="/telecharger/guide-chatgpt">Télécharger le PDF</a>
+      <a class="guide-popup-details guide-popup-other" href="/guide-application-mobile-claude-code">Guide mobile avec Claude Code</a>
     </div>
   </div>
 </dialog>
@@ -566,11 +626,40 @@
 (function () {
   var popup = document.getElementById('guide-popup');
   if (!popup || typeof popup.showModal !== 'function') return;
-  var key = 'webify-guide-chatgpt-popup-2026-v2';
-  try { if (sessionStorage.getItem(key)) return; } catch (error) { /* Navigation privée : ne pas bloquer le site */ }
+  var key = 'webify-guides-popup-v3';
+  var sessionKey = key + '-seen';
+  var interval = 48 * 60 * 60 * 1000;
+  var sessionStore = null, persistentStore = null;
+  try { sessionStore = window.sessionStorage; sessionStore.getItem(sessionKey); } catch (error) { sessionStore = null; }
+  try { persistentStore = window.localStorage; persistentStore.getItem(key); } catch (error) { persistentStore = null; }
+  // If storage is unavailable, avoid a popup that would repeat on every page load.
+  if (!persistentStore) return;
+  var guides = [
+    { name: 'ChatGPT', cover: '/images/guide-application-web-chatgpt.jpg', kicker: 'Guide gratuit · 24 pages',
+      title: 'Créez votre application web ', highlight: 'avec ChatGPT.',
+      desc: 'Suivez le tutoriel étape par étape avec GitHub, Supabase et Vercel. Lisez directement sur votre téléphone ou téléchargez le PDF.',
+      url: '/guide-application-web-chatgpt', pdf: '/telecharger/guide-chatgpt', other: 'Guide mobile avec Claude Code' },
+    { name: 'Claude Code', cover: '/images/guide-application-mobile-claude-code.jpg', kicker: 'Guide gratuit · 21 pages',
+      title: 'Créez votre application mobile ', highlight: 'avec Claude Code.',
+      desc: 'Du design au lancement sur Android et iOS : découvrez les étapes, les outils et les prompts à adapter à votre projet.',
+      url: '/guide-application-mobile-claude-code', pdf: '/telecharger/guide-claude-code', other: 'Guide web avec ChatGPT' }
+  ];
+  function seenThisSession() {
+    try { return sessionStore && (sessionStore.getItem(sessionKey) || sessionStore.getItem('webify-guide-chatgpt-popup-2026-v2')); }
+    catch (error) { return false; }
+  }
+  function previous() {
+    try {
+      var value = JSON.parse(persistentStore.getItem(key) || 'null');
+      return value && typeof value.at === 'number' ? value : null;
+    } catch (error) { return null; }
+  }
+  function eligible(last) { return !seenThisSession() && (!last || Date.now() - last.at >= interval); }
+  if (!eligible(previous())) return;
   var tries = 0;
   function showGuide() {
-    if (popup.open || tries++ >= 15) return;
+    var last = previous();
+    if (popup.open || tries++ >= 15 || !eligible(last)) return;
     var active = document.activeElement;
     if (document.visibilityState !== 'visible' || document.querySelector('.mnav.open') ||
         (active && active.matches('input, textarea, select, [contenteditable="true"]')) ||
@@ -578,13 +667,38 @@
       window.setTimeout(showGuide, 1000);
       return;
     }
+    var index = last && last.guide === 0 ? 1 : 0;
+    var guide = guides[index];
+    var cover = popup.querySelector('.guide-popup-cover');
+    cover.src = guide.cover;
+    cover.alt = 'Couverture du guide Webify ' + guide.name;
+    popup.querySelector('.guide-popup-kicker').textContent = guide.kicker;
+    var title = popup.querySelector('#guide-popup-title');
+    var emphasis = document.createElement('span');
+    emphasis.textContent = guide.highlight;
+    title.replaceChildren(document.createTextNode(guide.title), emphasis);
+    popup.querySelector('#guide-popup-desc').textContent = guide.desc;
+    popup.querySelector('.guide-popup-action').href = guide.url;
+    popup.querySelector('.guide-popup-pdf').href = guide.pdf;
+    var other = popup.querySelector('.guide-popup-other');
+    other.href = guides[1-index].url;
+    other.textContent = guide.other;
+    try {
+      // Record the impression before opening to prevent repetition across visits.
+      persistentStore.setItem(key, JSON.stringify({ at: Date.now(), guide: index }));
+      if (sessionStore) sessionStore.setItem(sessionKey, '1');
+    } catch (error) {
+      // Persistent storage failure should not make the promotion intrusive.
+      return;
+    }
     popup.showModal();
-    try { sessionStorage.setItem(key, '1'); } catch (error) { /* Pas de stockage disponible */ }
   }
   popup.querySelector('.guide-popup-close').addEventListener('click', function () { popup.close(); });
   popup.addEventListener('click', function (event) { if (event.target === popup) popup.close(); });
-  popup.querySelector('.guide-popup-action').addEventListener('click', function () { popup.close(); });
-  window.setTimeout(showGuide, 4000);
+  popup.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () { popup.close(); });
+  });
+  window.setTimeout(showGuide, 8000);
 })();
 </script>
 </body>
