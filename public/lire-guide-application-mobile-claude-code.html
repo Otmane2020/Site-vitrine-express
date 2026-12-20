@@ -1,0 +1,453 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Créer une application mobile avec Claude Code | Webify</title><meta name="description" content="Du cadrage à la préparation des stores : méthode, design, données, code et tests pour Android et iOS."><link rel="canonical" href="https://webify-app.com/lire-guide-application-mobile-claude-code"><link rel="icon" href="/images/favicon.svg"><meta property="og:title" content="Créer une application mobile avec Claude Code"><meta property="og:description" content="Du cadrage à la préparation des stores : méthode, design, données, code et tests pour Android et iOS."><meta property="og:image" content="https://webify-app.com/images/guide-application-mobile-claude-code.jpg"><style>*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;background:#f7f5fb;color:#181226;font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,sans-serif}a{color:#6d28d9;overflow-wrap:anywhere}header{background:#100b1c;color:white;padding:12px 0}header a{color:white;text-decoration:none;font-weight:700}.wrap{width:min(100% - 32px,840px);margin:auto}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:8px}.brand img{width:30px;height:30px}main{padding:28px 0 55px}.hero{background:#140e25;color:white;padding:24px;border-radius:20px;margin-bottom:18px}.eyebrow{color:#7c3aed;font-size:.78rem;font-weight:800;letter-spacing:.04em}.hero .eyebrow{color:#e1c3ff}.hero h1{font-size:clamp(1.75rem,5vw,2.8rem);line-height:1.12;letter-spacing:-.035em;margin:8px 0 12px}.hero p{margin:12px 0;color:#ded5eb}.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;text-align:center;border-radius:11px;background:#7c3aed;color:white;text-decoration:none;font-weight:750;border:0;font:inherit;font-weight:700;cursor:pointer}.btn.alt{background:#fff;color:#5b21b6;border:1px solid #ded0f4}.sticky{position:sticky;top:0;z-index:2;background:#f7f5fb;padding:8px 0;display:flex;justify-content:space-between;align-items:center;gap:12px}.sticky a{font-weight:650;min-height:44px;display:flex;align-items:center}.note{font-size:.9rem;color:#514764;margin:12px 0 18px}.toc,.page{border:1px solid #e4deed;background:white;border-radius:16px;padding:22px;margin:0 0 18px}.toc summary{font-weight:750;cursor:pointer;color:#351965}.toc ol{margin:14px 0 0;padding-left:20px;list-style:none}.toc li{margin:8px 0}.page{scroll-margin-top:70px}.page-label{font-size:.8rem;color:#625b70;font-weight:650}.page h2{font-size:clamp(1.5rem,5vw,2.15rem);line-height:1.2;letter-spacing:-.025em;margin:6px 0 20px}.page h3{font-size:1.15rem;margin:22px 0 8px}.page p{margin:10px 0}.page pre{background:#171125;color:#f5edff;border-radius:10px;padding:15px;overflow:auto;max-width:100%;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}.page code{font:inherit;white-space:pre}.cover{display:block;max-width:min(100%,425px);height:auto;margin:12px auto 18px}.cover-text{white-space:pre-wrap}.copyrow{display:flex;justify-content:flex-end;margin-top:8px}.copyrow button{background:#f2eafd;color:#5424a2;border:0;border-radius:8px;font-size:.85rem;padding:7px 13px;cursor:pointer}footer{color:#625b70;padding:15px 0 30px;font-size:.9rem}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #e6a622;outline-offset:3px}@media(max-width:520px){.wrap{width:calc(100% - 24px)}main{padding:14px 0 32px}.hero,.toc,.page{padding:17px}.actions>.btn{width:100%}.sticky{gap:8px}.sticky a{font-size:.85rem}.page pre{margin-left:0;margin-right:0;font-size:12px}}</style></head><body><header><div class="wrap"><a class="brand" href="/"><img src="/images/logo.svg" alt="">Webify</a><a href="/blog">Tous les guides</a></div></header><main class="wrap"><section class="hero"><p class="eyebrow">Guide gratuit · 21 pages</p><h1>Créer une application mobile avec Claude Code</h1><p>Du cadrage à la préparation des stores : méthode, design, données, code et tests pour Android et iOS.</p><div class="actions"><a class="btn" href="#page-2">Lire maintenant</a><a class="btn alt" href="/telecharger/guide-claude-code">Télécharger le PDF</a></div></section><p class="note">Le guide complet est lisible ici, même si votre navigateur intégré ne permet pas le téléchargement. Pour enregistrer le PDF, vous pouvez ouvrir cette page dans votre navigateur habituel ou copier son adresse.</p><div class="actions"><button class="btn alt" id="copy-link" type="button">Copier le lien</button><a class="btn alt" href="/guides/webify-guide-application-mobile-claude-code.pdf">Ouvrir le PDF</a></div><nav class="sticky" aria-label="Navigation du guide"><a href="#sommaire">Sommaire</a><a href="/telecharger/guide-claude-code">Télécharger le PDF</a></nav><details class="toc" id="sommaire"><summary>Sommaire — 21 pages</summary><ol><li><a href="#page-1">1. Couverture</a></li><li><a href="#page-2">2. Votre feuille de route</a></li><li><a href="#page-3">3. Définir la première version</a></li><li><a href="#page-4">4. Choisir les bons outils</a></li><li><a href="#page-5">5. Préparer le poste de travail</a></li><li><a href="#page-6">6. Travailler avec l’IA</a></li><li><a href="#page-7">7. Créer un CLAUDE.md</a></li><li><a href="#page-8">8. Créer une identité visuelle</a></li><li><a href="#page-9">9. Concevoir les parcours</a></li><li><a href="#page-10">10. Construire un MVP local</a></li><li><a href="#page-11">11. Connecter une base de données</a></li><li><a href="#page-12">12. Sécuriser avant de lancer</a></li><li><a href="#page-13">13. Tester sur des appareils réels</a></li><li><a href="#page-14">14. Corriger sans tout casser</a></li><li><a href="#page-15">15. Configurer le nom et l’icône</a></li><li><a href="#page-16">16. Créer un build Android / iOS</a></li><li><a href="#page-17">17. Préparer les stores</a></li><li><a href="#page-18">18. Maintenir et améliorer</a></li><li><a href="#page-19">19. Prompts à copier et adapter</a></li><li><a href="#page-20">20. Le contrôle final</a></li><li><a href="#page-21">21. Allez plus loin avec Webify</a></li></ol></details><section class="page" id="page-1"><div class="page-label">Page 1 / 21</div><img class="cover" src="/images/guide-application-mobile-claude-code.jpg" alt="Créer une application mobile avec Claude Code" width="425" height="600"><details><summary>Texte de la couverture</summary><p class="cover-text">                                                                   GUIDE CLIENT • ÉDITION 2026   Webify
+
+
+
+
+
+DE L’IDÉE AU LANCEMENT
+Créer une
+application
+mobile avec
+Claude Code.
+
+
+
+Un guide concret, étape par étape, pour passer d’une idée à
+une application Android et iOS testée, sécurisée et prête à
+être soumise aux stores.
+
+
+
+  01                         02                        03
+ Concevoir            Construire           Lancer
+
+  Le besoin, les écrans et l’identité        Le code, les données et les tests         Les builds et les stores
+
+
+
+
+WEBIFY — EVOLVIA
+
+Agence IA, automatisation &amp; applications sur mesure
+
+webify-app.com
+
+Tél. +33 7 59 70 37 78
+WhatsApp +33 7 49 07 22 81
+5 rue Frantz Fanon, 93100 Montreuil, France
+
+SIREN 131 872 616 • RCS Bobigny
+
+
+
+
+
+Méthode guidée • React Native / Expo • Prompts prêts à adapter</p></details></section>
+<section class="page" id="page-2"><div class="page-label">Page 2 / 21</div><p class="eyebrow">PARCOURS</p>
+<h2>Votre feuille de route</h2>
+<p>La méthode Webify : avancer par petites étapes, valider chaque résultat et garder la maîtrise du projet.</p>
+<p><strong>03 • Cadrage</strong> Transformer votre idée en un cahier des charges simple et un MVP.</p>
+<p><strong>04–05 • Préparation</strong> Comprendre la stack, préparer l’environnement et initialiser le projet.</p>
+<p><strong>06–09 • Conception</strong> Piloter Claude Code, rédiger les consignes, créer la marque et réaliser les écrans.</p>
+<p><strong>10–12 • Fonctionnalités</strong> Construire une V1 locale, ajouter les données et sécuriser l’architecture.</p>
+<p><strong>13–15 • Qualité</strong> Tester, corriger, versionner et configurer l’identité native.</p>
+<p><strong>16–18 • Lancement</strong> Compiler, soumettre aux stores et maintenir l’application.</p>
+<p><strong>19–21 • Livraison</strong> Prompts réutilisables, checklist client, ressources officielles et contact Webify.</p>
+<p><strong>À QUI S’ADRESSE CE GUIDE ?</strong></p>
+<p>Entrepreneurs, petites entreprises et porteurs de projet, même sans expérience préalable en programmation. Le développement mobilise un ordinateur, du temps, des tests réels et des comptes autorisés pour les services utilisés.</p></section>
+<section class="page" id="page-3"><div class="page-label">Page 3 / 21</div><p class="eyebrow">ÉTAPE 01 · CADRAGE</p>
+<h2>Définir la première version</h2>
+<p>Le MVP (produit minimum viable) répond à un besoin précis. Ne commencez pas par les fonctionnalités.</p>
+<h3>Le brief à compléter</h3>
+<p><strong>Utilisateur</strong> Qui utilise l’application ? Quel problème rencontre-t-il au quotidien ?</p>
+<p><strong>Objectif</strong> Quel résultat concret doit-il obtenir en quelques actions ?</p>
+<p><strong>Fonctions indispensables</strong> Listez trois à cinq fonctions, puis reportez les autres.</p>
+<p><strong>Données &amp; rôles</strong> Quelles informations faut-il enregistrer ? Qui peut voir ou modifier quoi ?</p>
+<p><strong>Contraintes</strong> Android, iOS, budget, calendrier, accessibilité, intégrations et confidentialité.</p>
+<h3>Exemple fil rouge : Rendez-vous Pro</h3>
+<p>Une application fictive pour un prestataire qui permet à ses clients de consulter des créneaux et de réserver. V1 : catalogue de services, choix d’un créneau, confirmation et liste des réservations.</p>
+<p><strong>PROMPT 01 — CADRAGE</strong></p>
+<p>Agis comme un chef de produit mobile. Voici mon idée : [idée]. Identifie l’utilisateur cible, son problème, les parcours essentiels, les 5 fonctionnalités du MVP et les critères de validation. Propose les écrans et demande-moi les informations manquantes avant de coder.</p></section>
+<section class="page" id="page-4"><div class="page-label">Page 4 / 21</div><p class="eyebrow">ÉTAPE 02 · ARCHITECTURE</p>
+<h2>Choisir les bons outils</h2>
+<p>Un socle multiplateforme pour créer une seule base de code destinée à Android et iOS.</p>
+<p><strong>Claude Code</strong></p>
+<p><strong>Expo</strong></p>
+<p><strong>React Native</strong></p>
+<p><strong>Supabase</strong></p>
+<p>Assistant de développement</p>
+<p>Outils et environnement mobile</p>
+<p>Interface native iOS / Android</p>
+<p>Données et comptes (option)</p>
+<p><strong>Node.js LTS + npm</strong> Exécute les outils JavaScript et gère les dépendances.</p>
+<p><strong>TypeScript</strong> Ajoute des types pour repérer des erreurs avant l’exécution.</p>
+<p><strong>Expo Router</strong> Navigation par fichiers et organisation des écrans.</p>
+<p><strong>Git</strong> Historique, branches et restauration des versions.</p>
+<p><strong>Expo Go / dev build</strong> Aperçu rapide, puis builds de développement pour les modules natifs.</p>
+<p><strong>Expo Build / Submit</strong> Services de compilation cloud et transfert des fichiers vers les stores.</p>
+<p><strong>CHOIX DE WEBIFY</strong></p>
+<p>Pour une application métier classique, démarrer avec Expo + React Native est souvent plus simple qu’écrire deux applications natives distinctes. Si le projet requiert des modules très spécifiques, valider leur compatibilité avant de s’engager.</p></section>
+<section class="page" id="page-5"><div class="page-label">Page 5 / 21</div><p class="eyebrow">ÉTAPE 03 · INSTALLATION</p>
+<h2>Préparer le poste de travail</h2>
+<p>Installez Node.js LTS et Git depuis leurs sources officielles. Ouvrez ensuite un terminal dans un dossier de travail.</p>
+<h3>1. Vérifier l’environnement</h3>
+<p><strong>TERMINAL</strong></p>
+<pre tabindex="0"><code>node --version
+npm --version
+git --version</code></pre>
+<h3>2. Préparer Claude Code</h3>
+<p>Ce guide suppose que votre organisation dispose d’un accès Claude Code autorisé et compatible avec les conditions du fournisseur. Utilisez uniquement le compte habilité par votre organisation ; consultez la documentation officielle pour les instructions adaptées à votre système.</p>
+<p>Une fois le logiciel disponible, vérifiez sa version dans le terminal avant de démarrer un projet. Vous pouvez aussi travailler depuis un IDE comme VS Code.</p>
+<p><strong>TERMINAL</strong></p>
+<pre tabindex="0"><code>claude --version</code></pre>
+<h3>3. Créer le projet Expo</h3>
+<p><strong>TERMINAL</strong></p>
+<pre tabindex="0"><code>npx create-expo-app@latest rendez-vous-pro
+cd rendez-vous-pro
+npx expo start</code></pre>
+<p>Ouvrez l’aperçu sur un simulateur ou un appareil de test compatible. Lorsque l’outil affiche les instructions, suivez-les ; certaines fonctions natives nécessitent un build de développement.</p>
+<p><strong>POINT DE CONTRÔLE</strong></p>
+<p>Avant d’ajouter du code, vérifiez que l’application d’exemple s’ouvre et que le terminal n’affiche aucune erreur bloquante.</p></section>
+<section class="page" id="page-6"><div class="page-label">Page 6 / 21</div><p class="eyebrow">ÉTAPE 04 · CLAUDE CODE</p>
+<h2>Travailler avec l’IA</h2>
+<p>Claude Code peut lire le projet, proposer des modifications et exécuter certains tests. Vous restez responsable de la validation.</p>
+<h3>Démarrer dans le bon dossier</h3>
+<p><strong>TERMINAL</strong></p>
+<pre tabindex="0"><code>cd rendez-vous-pro
+claude</code></pre>
+<p>Dans la session, décrivez le besoin, demandez une analyse du projet et faites valider un plan avant les modifications. Le mode de planification est utile pour examiner la structure et établir les étapes sans modifier les fichiers.</p>
+<p><strong>Décrire</strong></p>
+<p><strong>Planifier</strong></p>
+<p><strong>Développer</strong></p>
+<p><strong>Valider</strong></p>
+<p>But et contraintes</p>
+<p>Fichiers et étapes</p>
+<p>Une fonction à la fois</p>
+<p>Tests et code relu</p>
+<p><strong>PROMPT 02 — PREMIÈRE SESSION</strong></p>
+<p>Analyse le projet Expo existant sans modifier de fichier. Explique l’arborescence, le routeur, les dépendances et les conventions. Propose un plan en 5 étapes pour notre MVP Rendez-vous Pro, avec les fichiers à modifier, les risques et les tests. Attends ma validation.</p>
+<h3>Règles de travail</h3>
+<p><strong>Autorisez seulement les actions nécessaires.</strong> — Lisez la commande avant de l’approuver, notamment pour l’installation et les écritures.</p>
+<p><strong>Demandez des preuves.</strong> — Fichiers changés, commandes réellement exécutées, tests réussis et limites.</p>
+<p><strong>Ne collez jamais de secrets.</strong> — Clés privées, tokens de production et données de clients restent hors des prompts.</p></section>
+<section class="page" id="page-7"><div class="page-label">Page 7 / 21</div><p class="eyebrow">ÉTAPE 05 · CONTEXTE PROJET</p>
+<h2>Créer un CLAUDE.md</h2>
+<p>Ce fichier à la racine du dépôt donne des instructions durables à Claude Code. Adaptez-le à votre équipe.</p>
+<p><strong>EXEMPLE — CLAUDE.md</strong></p>
+<pre tabindex="0"><code># Rendez-vous Pro
+## Objectif
+Application mobile Expo / TypeScript pour prendre RDV.
+## Règles techniques
+- Conserver la structure du routeur existant.
+- Préférer des composants simples, typés, réutilisables.
+- Installer les dépendances compatibles via Expo.
+- Pas de secrets ni de données clients dans le dépôt.
+- Demander avant migrations, déploiements et suppressions.
+## Design
+- Mobile-first, contraste lisible, grands boutons.
+- Utiliser les couleurs et espacements du thème.
+- Prévoir chargement, erreur, et état vide.
+## Validation
+- Vérifier TypeScript et le lint si configuré.
+- Tester chaque parcours sur Android et iOS.
+- Résumer modifications, tests et limites.</code></pre>
+<h3>Ce que Claude doit connaître</h3>
+<p>Le fichier contient les conventions, les limites et les critères de qualité. Décrivez les choix déjà validés plutôt que des objectifs contradictoires.</p>
+<p><strong>PROMPT 03 — MAÎTRISE DU CODE</strong></p>
+<p>Crée un CLAUDE.md court à partir de ce cahier des charges. Ne modifie aucun autre fichier. Respecte les conventions déjà présentes, puis propose une liste des vérifications à effectuer après chaque étape.</p></section>
+<section class="page" id="page-8"><div class="page-label">Page 8 / 21</div><p class="eyebrow">ÉTAPE 06 · DESIGN</p>
+<h2>Créer une identité visuelle</h2>
+<p>Une application cohérente est reconnaissable, lisible et facile à utiliser. Chaque projet mérite sa propre charte.</p>
+<h3>Exemple de palette inspirée de Webify</h3>
+<p><strong>Primaire</strong></p>
+<p><strong>Accent</strong></p>
+<p><strong>Secondaire</strong></p>
+<p><strong>Texte</strong></p>
+<p><strong>Fond</strong></p>
+<pre tabindex="0"><code>#7C3AED
+#A855F7
+#EC4899
+#140F26
+#F6F4FF</code></pre>
+<p><strong>Typographie</strong> Une ou deux familles au maximum. Hiérarchie nette : titres, texte, labels.</p>
+<p><strong>Composants</strong> Boutons, champs, cartes, navigation, messages d’erreur et états de chargement.</p>
+<p><strong>Logo et icône</strong> Créer un logo original, préparer une version carrée lisible, éviter les textes minuscules.</p>
+<p><strong>Accessibilité</strong> Contraste, taille de texte adaptable, zones tactiles confortables et libellés explicites.</p>
+<p><strong>PROMPT 04 — SYSTÈME DE DESIGN</strong></p>
+<p>Crée un thème TypeScript centralisé (couleurs, typographie, espacements et rayons) pour une application [secteur]. Utilise [couleurs] et [style]. Crée Button, Card et Input réutilisables, avec états désactivé, erreur et chargement. Propose aussi un logo original et une icône carrée simple, en expliquant les déclinaisons nécessaires. Vérifie les contrastes et la lisibilité.</p></section>
+<section class="page" id="page-9"><div class="page-label">Page 9 / 21</div><p class="eyebrow">ÉTAPE 07 · ÉCRANS</p>
+<h2>Concevoir les parcours</h2>
+<p>D’abord des maquettes. Puis le code. Voici trois écrans simplifiés de notre application de rendez-vous.</p>
+<p><strong>9:41</strong></p>
+<p><strong>9:41</strong></p>
+<p><strong>9:41</strong></p>
+<p><strong>Accueil</strong></p>
+<p><strong>Créneaux</strong></p>
+<p><strong>Confirmation</strong></p>
+<p>Choisissez un service.</p>
+<p>Décembre 2026</p>
+<p><strong>L</strong></p>
+<p><strong>M</strong></p>
+<p><strong>M</strong></p>
+<p><strong>J</strong></p>
+<p><strong>V</strong></p>
+<p><strong>S</strong></p>
+<p><strong>D</strong></p>
+<p><strong>Consultation</strong></p>
+<p>30 min</p>
+<p><strong>21</strong></p>
+<p><strong>22</strong></p>
+<p><strong>23</strong></p>
+<p><strong>24</strong></p>
+<p><strong>25</strong></p>
+<p><strong>26</strong></p>
+<p><strong>27</strong></p>
+<p><strong>Diagnostic</strong></p>
+<p><strong>09:00</strong></p>
+<p><strong>Rendez-vous confirmé</strong></p>
+<p>45 min</p>
+<p><strong>10:30</strong></p>
+<p><strong>Accompagnement</strong></p>
+<p>60 min</p>
+<p><strong>14:00</strong></p>
+<p>Consultation Mercredi 23 décembre 10:30</p>
+<p><strong>Choisir un service</strong></p>
+<p><strong>Confirmer</strong></p>
+<p><strong>Mes rendez-vous</strong></p>
+<p><strong>Services</strong></p>
+<p><strong>Créneaux</strong></p>
+<p><strong>Confirmation</strong></p>
+<p>Choisir une prestation</p>
+<p>Sélectionner une date</p>
+<p>Afficher le récapitulatif</p>
+<p><strong>PROMPT 05 — NAVIGATION</strong></p>
+<p>Implémente les écrans du parcours ci-dessus avec Expo Router, sans backend pour le moment. Utilise des données fictives. Gère navigation retour, validation du créneau, états vides et erreurs. Lance les vérifications configurées et indique ce qui reste à tester.</p></section>
+<section class="page" id="page-10"><div class="page-label">Page 10 / 21</div><p class="eyebrow">ÉTAPE 08 · FONCTIONNALITÉS</p>
+<h2>Construire un MVP local</h2>
+<p>Livrer d’abord une expérience utilisable sans serveur facilite les tests. Connectez la base distante seulement quand le parcours est validé.</p>
+<h3>Organisation recommandée</h3>
+<p><strong>ARBORESCENCE INDICATIVE</strong></p>
+<pre tabindex="0"><code>app/                     # routes Expo Router
+  _layout.tsx
+  index.tsx              # services
+  booking.tsx            # choix et confirmation
+  appointments.tsx      # mes rendez-vous
+components/              # UI réutilisable
+constants/theme.ts       # couleurs et styles
+lib/                     # accès données
+types/                   # modèles TypeScript
+assets/images/           # logo, icône
+CLAUDE.md</code></pre>
+<h3>Exemple de modèle</h3>
+<p><strong>types/appointment.ts</strong></p>
+<pre tabindex="0"><code>export type Appointment = {
+  id: string;
+  serviceId: string;
+  startsAt: string;
+  status: &#x27;pending&#x27; | &#x27;confirmed&#x27; | &#x27;cancelled&#x27;;
+};</code></pre>
+<p>Adaptez l’arborescence à celle du projet généré (certains modèles utilisent src/app). La première version peut enregistrer des données fictives sur l’appareil. Une réservation locale ne constitue pas une réservation réelle.</p>
+<p><strong>PROMPT 06 — V1 LOCALE</strong></p>
+<p>Construis le parcours avec des données fictives et un modèle TypeScript. Ajoute un état local persistant si nécessaire. Évite les bibliothèques inutiles et n’implémente pas encore l’authentification.</p></section>
+<section class="page" id="page-11"><div class="page-label">Page 11 / 21</div><p class="eyebrow">ÉTAPE 09 · DONNÉES</p>
+<h2>Connecter une base de données</h2>
+<p>Si les utilisateurs doivent synchroniser des informations ou accéder à leur compte, ajoutez un backend. Supabase est un exemple de solution.</p>
+<p><strong>App mobile</strong></p>
+<p><strong>Authentification</strong></p>
+<p><strong>API + RLS</strong></p>
+<p><strong>PostgreSQL</strong></p>
+<p>Affichage et saisie</p>
+<p>Identité de l’utilisateur</p>
+<p>Contrôle d’accès</p>
+<p>Données persistantes</p>
+<h3>Exemple de modèle relationnel</h3>
+<p><strong>profiles</strong> id (utilisateur), nom affiché, date de création.</p>
+<p><strong>services</strong> id, nom, durée, statut actif.</p>
+<p><strong>slots</strong> id, service_id, début, fin, disponibilité.</p>
+<p><strong>appointments</strong> id, user_id, slot_id, statut, created_at.</p>
+<h3>Connexion (après configuration du projet)</h3>
+<p><strong>TERMINAL</strong></p>
+<pre tabindex="0"><code>npx expo install @supabase/supabase-js react-native-url-polyfill</code></pre>
+<p><strong>.env.local — VALEURS PUBLIQUES</strong></p>
+<pre tabindex="0"><code>EXPO_PUBLIC_SUPABASE_URL=https://[projet].supabase.co
+EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=[clé publique]</code></pre>
+<p>Les variables EXPO_PUBLIC sont incluses dans le code de l’application. Seule une clé publique à droits limités y a sa place ; la sécurité dépend aussi des règles RLS. Suivez le guide Supabase Expo pour le stockage de session adapté et les configurations de connexion.</p>
+<p><strong>PROMPT — CONNEXION DES DONNÉES</strong></p>
+<p>Prépare une migration SQL avec RLS et accès minimaux, une connexion avec gestion de session Expo et une réservation atomique côté serveur. Attends la validation avant le déploiement.</p></section>
+<section class="page" id="page-12"><div class="page-label">Page 12 / 21</div><p class="eyebrow">ÉTAPE 10 · SÉCURITÉ</p>
+<h2>Sécuriser avant de lancer</h2>
+<p>L’IA peut proposer du code fonctionnel mais incomplet. Une validation humaine et des vérifications sur les accès sont indispensables.</p>
+<h3>Ce qu’il faut protéger</h3>
+<p><strong>Données clients</strong> — Authentifier les utilisateurs ; vérifier les autorisations côté serveur, pas uniquement dans l’interface.</p>
+<p><strong>Réservations</strong> — Créer une réservation dans une transaction serveur avec contrainte d’unicité ou mécanisme équivalent pour empêcher les doubles réservations.</p>
+<p><strong>Secrets</strong> — Conserver les clés privées côté serveur. N’enregistrer ni clés API privées ni service_role dans l’application, la documentation ou Git.</p>
+<p><strong>Accès à la base</strong> — Activer RLS et définir des politiques minimales pour chaque table et opération ; tester deux comptes distincts et un utilisateur non connecté.</p>
+<p><strong>Vie privée</strong> — Collecter uniquement les données utiles, expliquer leur usage, gérer l’accès, la suppression et la conservation selon le contexte applicable.</p>
+<p><strong>PROMPT 07 — AUDIT DE SÉCURITÉ</strong></p>
+<p>Analyse les accès aux données, les permissions, le stockage des sessions, les validations serveur et les journaux. Vérifie que chaque client ne peut voir que ses réservations, et qu’aucun secret n’est fourni au mobile. Liste les risques par priorité et propose des tests avec des données non réelles. N’exécute aucune migration sans validation.</p>
+<p><strong>POINT DE CONTRÔLE</strong></p>
+<p>Tester explicitement la lecture et la modification inter-comptes, et deux requêtes concurrentes sur le même créneau. Une interface qui cache un bouton ne sécurise pas une API.</p></section>
+<section class="page" id="page-13"><div class="page-label">Page 13 / 21</div><p class="eyebrow">ÉTAPE 11 · QUALITÉ</p>
+<h2>Tester sur des appareils réels</h2>
+<p>Une application qui compile n’est pas automatiquement prête. Vérifiez les parcours et les échecs possibles.</p>
+<p><strong>Navigation</strong> Accueil → service → créneau → confirmation, puis retour et historique.</p>
+<p><strong>Cas limites</strong> Aucune disponibilité, données manquantes, perte de réseau, bouton pressé plusieurs fois.</p>
+<p><strong>Auth &amp; accès</strong> Connexion, déconnexion, session expirée et refus des accès d’un autre compte.</p>
+<p><strong>Écrans</strong> Petits et grands appareils, clavier affiché, rotation si prise en charge, lecteurs d’écran.</p>
+<p><strong>Performance</strong> Temps d’ouverture, listes, images lourdes, latence API, stabilité et consommation réseau.</p>
+<h3>Vérifications techniques</h3>
+<p><strong>TERMINAL</strong></p>
+<pre tabindex="0"><code>npx expo-doctor
+npx tsc --noEmit
+npm run lint</code></pre>
+<p>Exécutez le lint seulement s’il est configuré. Ajoutez des tests unitaires et d’intégration adaptés au projet, ainsi que des scénarios de bout en bout pour les flux critiques.</p>
+<p><strong>PROMPT 08 — RECETTE</strong></p>
+<p>Rédige un plan de tests pour toutes les fonctionnalités du MVP. Ajoute les cas limites, les tests d’accès et la vérification du comportement hors ligne. Exécute les tests configurés, distingue ceux passés de ceux non exécutés, et signale les régressions.</p></section>
+<section class="page" id="page-14"><div class="page-label">Page 14 / 21</div><p class="eyebrow">ÉTAPE 12 · DÉBOGAGE</p>
+<h2>Corriger sans tout casser</h2>
+<p>Les modifications doivent rester réversibles. Demandez une correction ciblée, puis contrôlez le résultat.</p>
+<p><strong>Reproduire</strong></p>
+<p><strong>Diagnostiquer</strong></p>
+<p><strong>Corriger</strong></p>
+<p><strong>Vérifier</strong></p>
+<p>Changement minimal</p>
+<p>Étapes et erreur exacte</p>
+<p>Cause et fichier probable</p>
+<p>Même scénario + régression</p>
+<p><strong>TERMINAL — CONTRÔLER GIT</strong></p>
+<pre tabindex="0"><code>git status
+git diff
+git add .
+git commit -m &quot;MVP : valider le parcours de réservation&quot;</code></pre>
+<p>Inspectez les fichiers avant git add. Assurez-vous que .env.local et les autres secrets sont ignorés par Git. Si aucun dépôt n’existe, initialisez-en un dans le dossier du projet avant les commits.</p>
+<h3>Les erreurs courantes</h3>
+<p><strong>L’app ne démarre pas</strong> Lire le premier message d’erreur, vérifier le dossier et les versions Node/Expo.</p>
+<p><strong>QR / connexion</strong> Vérifier le réseau local et les instructions Expo ; essayer le mode adapté à l’environnement.</p>
+<p><strong>Module natif absent</strong> Vérifier la compatibilité SDK et utiliser un dev build si Expo Go ne le prend pas en charge.</p>
+<p><strong>Écran blanc</strong> Examiner les logs, les routes, les imports et les exceptions au démarrage.</p>
+<p><strong>PROMPT 09 — CORRECTION CIBLÉE</strong></p>
+<p>Voici l’erreur : [message] ; étapes : [reproduction]. Identifie la cause avant de modifier. Préserve les fonctions existantes. Propose un changement minimal et un test, puis explique comment vérifier la correction.</p></section>
+<section class="page" id="page-15"><div class="page-label">Page 15 / 21</div><p class="eyebrow">ÉTAPE 13 · IDENTITÉ NATIVE</p>
+<h2>Configurer le nom et l’icône</h2>
+<p>Les paramètres natifs définissent l’identité de l’application sur le téléphone et dans les stores.</p>
+<p><strong>app.json — FRAGMENT À ADAPTER</strong></p>
+<pre tabindex="0"><code>{
+  &quot;expo&quot;: {
+    &quot;name&quot;: &quot;Rendez-vous Pro&quot;,
+    &quot;slug&quot;: &quot;rendez-vous-pro&quot;,
+    &quot;version&quot;: &quot;1.0.0&quot;,
+    &quot;icon&quot;: &quot;./assets/images/icon.png&quot;,
+    &quot;ios&quot;: {
+      &quot;bundleIdentifier&quot;: &quot;com.exemple.rendezvous&quot;
+    },
+    &quot;android&quot;: {
+      &quot;package&quot;: &quot;com.exemple.rendezvous&quot;
+    }
+  }
+}</code></pre>
+<p>Ne remplacez pas tout le fichier : fusionnez ces propriétés avec la configuration existante. Choisissez un identifiant unique et stable dont vous contrôlez le nom. Configurez l’icône adaptative Android et le plugin de splash screen selon les recommandations Expo du SDK utilisé.</p>
+<h3>Vérifications visuelles</h3>
+<p>Icône carrée originale, testée en petit format et selon les règles Android/iOS.</p>
+<p>Logo et écran de lancement cohérents ; pas de texte coupé.</p>
+<p>Nom lisible, permissions utiles seulement, version correctement identifiée.</p>
+<p><strong>PROMPT 10 — CONFIGURATION</strong></p>
+<p>Configure le nom, la version, les identifiants, les icônes et le splash screen à partir de mes assets. Conserve les plugins existants et vérifie les configurations selon la version Expo du projet.</p></section>
+<section class="page" id="page-16"><div class="page-label">Page 16 / 21</div><p class="eyebrow">ÉTAPE 14 · COMPILATION</p>
+<h2>Créer un build Android / iOS</h2>
+<p>Une compilation produit un binaire installable ou destiné au store. Les builds cloud peuvent faciliter le processus sur ordinateur.</p>
+<p>À ce stade, utilisez les services Expo autorisés par votre organisation. Configurez le projet et les identifiants de signature sous contrôle du propriétaire de l’application.</p>
+<p><strong>EXPO BUILD — PRÉPARATION</strong></p>
+<pre tabindex="0"><code>npx eas-cli@latest build:configure</code></pre>
+<p>Si le projet nécessite des modules natifs non inclus dans Expo Go, installez expo-dev-client avec npx expo install expo-dev-client, puis construisez un profil development pour les tests.</p>
+<h3>Deux profils utiles</h3>
+<p><strong>preview</strong> Distribution de test interne. Android peut produire un APK installable. iOS nécessite une distribution adaptée aux appareils autorisés.</p>
+<p><strong>production</strong> Build pour distribution via les stores. Android utilise généralement le format AAB ; iOS un binaire signé approprié.</p>
+<p><strong>BUILD DE PRODUCTION</strong></p>
+<pre tabindex="0"><code>npx eas-cli@latest build --platform android --profile production
+npx eas-cli@latest build --platform ios --profile production</code></pre>
+<p>Le premier build peut demander des informations sur le projet et la signature. Les comptes développeur et les droits appropriés sont requis pour la distribution. Ne partagez pas les certificats, clés ni codes d’accès.</p>
+<p><strong>POINT DE CONTRÔLE</strong></p>
+<p>Testez le build final distribué par une voie de test avant de soumettre une version publique. Expo Go ne simule pas toutes les conditions d’une application signée.</p></section>
+<section class="page" id="page-17"><div class="page-label">Page 17 / 21</div><p class="eyebrow">ÉTAPE 15 · PUBLICATION</p>
+<h2>Préparer les stores</h2>
+<p>Google Play et l’App Store disposent chacun de leurs propres règles, formulaires et processus d’examen. Les exigences évoluent.</p>
+<h3>Google Play</h3>
+<p>Fiche application : titre, description, catégorie et captures authentiques.</p>
+<p>Fichier AAB signé et code de version cohérent.</p>
+<p>Déclarations de sécurité des données, confidentialité et contenu.</p>
+<p>Tests requis selon le type et la date de création du compte ; accès production validé.</p>
+<h3>App Store</h3>
+<p>Fiche App Store Connect : nom, catégorie, captures et description.</p>
+<p>Build validé en test, par exemple via TestFlight.</p>
+<p>Déclarations de confidentialité, permissions expliquées et politique de confidentialité.</p>
+<p>Instructions de revue et accès de test si l’application exige un compte.</p>
+<p><strong>ENVOI VIA EXPO SUBMIT (OPTION)</strong></p>
+<pre tabindex="0"><code>npx eas-cli@latest submit --platform android
+npx eas-cli@latest submit --platform ios</code></pre>
+<p>L’envoi du binaire n’est pas sa publication : finalisez les formulaires et étapes de revue dans les consoles des stores. La première livraison Android peut nécessiter une opération manuelle. Le propriétaire valide les conditions, frais et décisions de publication.</p>
+<p><strong>IMPORTANT</strong></p>
+<p>Une soumission peut être refusée. Corrigez le motif remonté, testez et renvoyez une version conforme. Ne promettez pas de délai garanti d’acceptation.</p></section>
+<section class="page" id="page-18"><div class="page-label">Page 18 / 21</div><p class="eyebrow">ÉTAPE 16 · EXPLOITATION</p>
+<h2>Maintenir et améliorer</h2>
+<p>Le lancement est le début de la vie du produit. Organisez les retours, la surveillance et les mises à jour.</p>
+<h3>Plan de suivi</h3>
+<p><strong>Chaque semaine</strong> Consulter les erreurs et retours, reproduire les incidents et prioriser les corrections.</p>
+<p><strong>Chaque mois</strong> Vérifier les dépendances et les sauvegardes, surveiller les coûts, revoir les accès et la qualité.</p>
+<p><strong>À chaque version</strong> Tester les flux critiques, mettre à jour la version, documenter les changements et prévoir le retour arrière.</p>
+<p><strong>Avant une mise à jour OTA</strong> Valider la compatibilité avec le runtime natif ; certaines modifications nécessitent une nouvelle compilation.</p>
+<p><strong>PROMPT 11 — NOUVELLE VERSION</strong></p>
+<p>Analyse les retours ci-dessous : [retours]. Classe par impact et effort. Prépare une version corrective sans modifier les fonctionnalités hors périmètre. Propose les tests, la note de version et les risques avant de déployer.</p>
+<h3>Préparer les coûts</h3>
+<p>Distinguez l’assistance IA, les services cloud de build, l’hébergement et la base de données, les comptes stores, les emails/SMS et la maintenance. Validez les tarifs et limites auprès des fournisseurs au moment du projet. Les besoins réels dépendent du trafic et des fonctionnalités.</p></section>
+<section class="page" id="page-19"><div class="page-label">Page 19 / 21</div><p class="eyebrow">BOÎTE À OUTILS</p>
+<h2>Prompts à copier et adapter</h2>
+<p>Utilisez ces consignes pour des étapes récurrentes ; remplacez les crochets par les détails de votre projet.</p>
+<p><strong>UNE FONCTIONNALITÉ</strong></p>
+<p>Implémente [fonction] dans [écran]. Critères : [comportements attendus]. Conserve les conventions du projet. Propose d’abord un plan, puis un changement minimal et les tests.</p>
+<p><strong>UNE REVUE DE CODE</strong></p>
+<p>Examine uniquement le diff Git. Signale les bugs, risques de sécurité, erreurs d’accès, régressions, problèmes de performance et cas limites. Classe par priorité. Ne modifie rien sans accord.</p>
+<p><strong>UN DESIGN PLUS PROFESSIONNEL</strong></p>
+<p>Améliore [écran] en respectant [charte]. Privilégie la hiérarchie, l’espacement, les états de chargement et l’accessibilité. Ne change ni les fonctionnalités ni les données. Montre les points vérifiés.</p>
+<p><strong>UNE INTÉGRATION API</strong></p>
+<p>Intègre [service] via une interface typée. Utilise le serveur pour les secrets, prévois timeout, gestion d’erreur et validation. N’effectue pas de requêtes sur les données réelles sans accord.</p>
+<p><strong>UNE DOCUMENTATION DE LIVRAISON</strong></p>
+<p>Rédige un README pour installer, configurer, tester et compiler. Ajoute les variables sans valeurs réelles, l’architecture, les limites connues et les étapes de déploiement. Indique les tests effectivement exécutés.</p></section>
+<section class="page" id="page-20"><div class="page-label">Page 20 / 21</div><p class="eyebrow">LIVRAISON · CHECKLIST</p>
+<h2>Le contrôle final</h2>
+<p>Avant de considérer le projet terminé, validez chaque élément avec le propriétaire de l’application.</p>
+<h3>Produit et expérience</h3>
+<p>Le MVP respecte le cahier des charges et les parcours sont validés.</p>
+<p>Le design, le logo, les textes et les écrans sont cohérents.</p>
+<p>Les états d’erreur, hors connexion et de chargement sont traités.</p>
+<h3>Technique et données</h3>
+<p>Le code est versionné et le README est complet.</p>
+<p>Les comptes, clés de signature et domaines sont sous contrôle du propriétaire.</p>
+<p>Les secrets sont hors du code mobile ; les droits et règles d’accès sont testés.</p>
+<p>Les sauvegardes, la restauration et la maintenance sont documentées.</p>
+<h3>Publication et conformité</h3>
+<p>Les builds de test ont été validés sur Android et iOS visés.</p>
+<p>La politique de confidentialité, les déclarations et les permissions sont cohérentes.</p>
+<p>La fiche store, les captures et les exigences de revue sont prêtes.</p>
+<p>Le propriétaire a validé la publication et les conditions applicables.</p>
+<p><strong>LIVRABLES RECOMMANDÉS</strong></p>
+<p>Dépôt Git, fichier README, charte et assets, schéma de données, résultats de tests, versions des builds, documentation des comptes et plan de maintenance. Les secrets sont transmis via un canal sécurisé, jamais dans ce PDF.</p></section>
+<section class="page" id="page-21"><div class="page-label">Page 21 / 21</div><p class="eyebrow">RESSOURCES · CONTACT</p>
+<h2>Allez plus loin avec Webify</h2>
+<p>Références officielles consultées le 20 décembre 2026. Les outils et leurs conditions peuvent évoluer : vérifiez les versions avant chaque projet.</p>
+<h3>Documentation de référence</h3>
+<p><strong>Claude Code : démarrage et fonctionnement</strong> <strong><a href="https://code.claude.com/docs/en/quickstart">https://code.claude.com/docs/en/quickstart</a></strong></p>
+<p><strong>Claude Code : contexte du projet et permissions</strong> <strong><a href="https://code.claude.com/docs/en/memory">https://code.claude.com/docs/en/memory</a></strong></p>
+<p><strong>Claude Code : sécurité des permissions</strong> <strong><a href="https://code.claude.com/docs/en/permissions">https://code.claude.com/docs/en/permissions</a></strong></p>
+<p><strong>Expo : création d’un projet</strong> <strong><a href="https://docs.expo.dev/get-started/create-a-project/">https://docs.expo.dev/get-started/create-a-project/</a></strong></p>
+<p><strong>Expo : lancement sur téléphone</strong> <strong><a href="https://docs.expo.dev/get-started/start-developing/">https://docs.expo.dev/get-started/start-developing/</a></strong></p>
+<p><strong>Expo : icône et écran de démarrage</strong> <strong><a href="https://docs.expo.dev/develop/user-interface/splash-screen-and-app-icon/">https://docs.expo.dev/develop/user-interface/splash-screen-and-app-icon/</a></strong></p>
+<p><strong>Expo : compilation</strong> <strong><a href="https://docs.expo.dev/build/setup/">https://docs.expo.dev/build/setup/</a></strong></p>
+<p><strong>Expo : soumission</strong> <strong><a href="https://docs.expo.dev/deploy/submit-to-app-stores/">https://docs.expo.dev/deploy/submit-to-app-stores/</a></strong></p>
+<p><strong>Supabase : React Native / Expo</strong> <strong><a href="https://supabase.com/docs/guides/getting-started/quickstarts/expo-react-native">https://supabase.com/docs/guides/getting-started/quickstarts/expo-react-native</a></strong></p>
+<p><strong>Google Play : exigences de test</strong> <strong><a href="https://support.google.com/googleplay/android-developer/answer/14151465">https://support.google.com/googleplay/android-developer/answer/14151465</a></strong></p>
+<p><strong>Apple : App Store Connect</strong> <strong><a href="https://developer.apple.com/app-store-connect/">https://developer.apple.com/app-store-connect/</a></strong></p>
+<p><strong>Webify : coordonnées publiques</strong> <strong><a href="https://webify-app.com/mentions-legales">https://webify-app.com/mentions-legales</a></strong></p>
+<h3>Webify</h3>
+<p><strong>Un projet d’application ? Parlons-en.</strong></p>
+<p>Webify — Evolvia 5 rue Frantz Fanon, 93100 Montreuil, France Tél. +33 7 59 70 37 78 • WhatsApp +33 7 49 07 22 81</p>
+<p><strong>webify-app.com  •  Demander un audit ou un devis</strong></p></section><p><a href="/guide-application-web-chatgpt">Découvrir l’autre guide Webify</a></p><script src="/js/track.js" defer></script><script>(function(){function copyText(text,button){var done=function(){button.textContent='Copié !';setTimeout(function(){button.textContent='Copier'},2000)};var manual=function(){window.prompt('Copiez ce texte :',text)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,manual)}else{manual()}}document.querySelectorAll('pre').forEach(function(pre){var row=document.createElement('div');row.className='copyrow';var button=document.createElement('button');button.type='button';button.textContent='Copier';button.addEventListener('click',function(){copyText(pre.textContent,button)});row.appendChild(button);pre.parentNode.insertBefore(row,pre)});var link=document.getElementById('copy-link');if(link)link.addEventListener('click',function(){copyText(location.origin+location.pathname,link)});})();</script></main><footer class="wrap">© 2026 Webify — Evolvia · <a href="/">webify-app.com</a></footer></body></html>

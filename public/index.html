@@ -86,7 +86,7 @@
   <a href="#realisations">Réalisations</a>
   <a href="#faq">FAQ</a>
   <a href="/blog">Blog</a>
-  <a href="/guide-application-mobile-claude-code">Guide application mobile</a>
+  <a href="/guide-application-web-chatgpt">Guide site web ChatGPT</a> <a href="/guide-application-mobile-claude-code">Guide application mobile</a>
   <a class="btn btn-ghost" href="tel:+33759703778"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Appeler maintenant</a>
   <a class="btn btn-primary" href="/contact.html?service=audit-ia">Réserver mon audit IA gratuit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
 </nav>
@@ -459,7 +459,7 @@
         <li><a href="https://wa.me/33749072281" target="_blank" rel="noopener">WhatsApp</a></li>
         <li><a href="/contact.html?service=audit-ia">Audit IA gratuit</a></li>
         <li><a href="/blog">Blog</a></li>
-        <li><a href="/guide-application-mobile-claude-code">Guide application mobile</a></li>
+        <li><a href="/guide-application-web-chatgpt">Guide site web ChatGPT</a></li><li><a href="/guide-application-mobile-claude-code">Guide application mobile</a></li>
       </ul></div>
     </div>
     <div class="ftr-bottom"><span>© 2026 Webify — Evolvia — Tous droits réservés</span><a href="/mentions-legales">Mentions légales</a></div>
@@ -549,15 +549,16 @@
     <button class="guide-popup-close" type="button" aria-label="Fermer le guide" autofocus>
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
     </button>
-    <img class="guide-popup-cover" src="/images/guide-application-mobile-claude-code.jpg" alt="Couverture du guide Webify" width="425" height="600" loading="lazy" />
+    <img class="guide-popup-cover" src="/images/guide-application-web-chatgpt.jpg" alt="Couverture du guide Webify ChatGPT" width="425" height="601" loading="lazy" />
     <div class="guide-popup-copy">
-      <p class="guide-popup-kicker">Guide PDF gratuit · 21 pages</p>
-      <h2 id="guide-popup-title">Créez votre application mobile <span>avec Claude Code.</span></h2>
-      <p class="guide-popup-desc" id="guide-popup-desc">Du design au lancement sur Android et iOS : découvrez les étapes, les outils et les prompts à adapter à votre projet.</p>
-      <a class="guide-popup-action" href="/guides/webify-guide-application-mobile-claude-code.pdf" download>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Télécharger le guide gratuit
+      <p class="guide-popup-kicker">Guide gratuit · 24 pages</p>
+      <h2 id="guide-popup-title">Créez votre site web <span>avec ChatGPT.</span></h2>
+      <p class="guide-popup-desc" id="guide-popup-desc">Suivez le tutoriel étape par étape avec GitHub, Supabase et Vercel. Lisible directement sur votre téléphone, sans télécharger de fichier.</p>
+      <a class="guide-popup-action" href="/guide-application-web-chatgpt">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h6a2 2 0 0 1 2 2v13a4 4 0 0 0-4-4H4zM20 6h-6a2 2 0 0 0-2 2v13a4 4 0 0 1 4-4h4z"/></svg>Lire le guide gratuit
       </a>
-      <a class="guide-popup-details" href="/guide-application-mobile-claude-code">Découvrir le guide</a>
+      <a class="guide-popup-details" href="/telecharger/guide-chatgpt">Télécharger le PDF</a>
+      <a class="guide-popup-details" href="/guide-application-mobile-claude-code">Guide mobile avec Claude Code</a>
     </div>
   </div>
 </dialog>
@@ -565,7 +566,7 @@
 (function () {
   var popup = document.getElementById('guide-popup');
   if (!popup || typeof popup.showModal !== 'function') return;
-  var key = 'webify-guide-mobile-popup-2026-v1';
+  var key = 'webify-guide-chatgpt-popup-2026-v2';
   try { if (sessionStorage.getItem(key)) return; } catch (error) { /* Navigation privée : ne pas bloquer le site */ }
   var tries = 0;
   function showGuide() {

@@ -1,0 +1,593 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Créer une application web gratuite avec ChatGPT | Webify</title><meta name="description" content="Étape par étape : concevez et publiez un prototype personnel avec ChatGPT, GitHub, Supabase et Vercel."><link rel="canonical" href="https://webify-app.com/guide-application-web-chatgpt"><link rel="icon" href="/images/favicon.svg"><meta property="og:title" content="Créer une application web gratuite avec ChatGPT"><meta property="og:description" content="Étape par étape : concevez et publiez un prototype personnel avec ChatGPT, GitHub, Supabase et Vercel."><meta property="og:image" content="https://webify-app.com/images/guide-application-web-chatgpt.jpg"><style>*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;background:#f7f5fb;color:#181226;font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,sans-serif}a{color:#6d28d9;overflow-wrap:anywhere}header{background:#100b1c;color:white;padding:12px 0}header a{color:white;text-decoration:none;font-weight:700}.wrap{width:min(100% - 32px,840px);margin:auto}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:8px}.brand img{width:30px;height:30px}main{padding:28px 0 55px}.hero{background:#140e25;color:white;padding:24px;border-radius:20px;margin-bottom:18px}.eyebrow{color:#7c3aed;font-size:.78rem;font-weight:800;letter-spacing:.04em}.hero .eyebrow{color:#e1c3ff}.hero h1{font-size:clamp(1.75rem,5vw,2.8rem);line-height:1.12;letter-spacing:-.035em;margin:8px 0 12px}.hero p{margin:12px 0;color:#ded5eb}.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;text-align:center;border-radius:11px;background:#7c3aed;color:white;text-decoration:none;font-weight:750;border:0;font:inherit;font-weight:700;cursor:pointer}.btn.alt{background:#fff;color:#5b21b6;border:1px solid #ded0f4}.sticky{position:sticky;top:0;z-index:2;background:#f7f5fb;padding:8px 0;display:flex;justify-content:space-between;align-items:center;gap:12px}.sticky a{font-weight:650;min-height:44px;display:flex;align-items:center}.note{font-size:.9rem;color:#514764;margin:12px 0 18px}.toc,.page{border:1px solid #e4deed;background:white;border-radius:16px;padding:22px;margin:0 0 18px}.toc summary{font-weight:750;cursor:pointer;color:#351965}.toc ol{margin:14px 0 0;padding-left:20px;list-style:none}.toc li{margin:8px 0}.page{scroll-margin-top:70px}.page-label{font-size:.8rem;color:#625b70;font-weight:650}.page h2{font-size:clamp(1.5rem,5vw,2.15rem);line-height:1.2;letter-spacing:-.025em;margin:6px 0 20px}.page h3{font-size:1.15rem;margin:22px 0 8px}.page p{margin:10px 0}.page pre{background:#171125;color:#f5edff;border-radius:10px;padding:15px;overflow:auto;max-width:100%;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}.page code{font:inherit;white-space:pre}.cover{display:block;max-width:min(100%,425px);height:auto;margin:12px auto 18px}.cover-text{white-space:pre-wrap}.copyrow{display:flex;justify-content:flex-end;margin-top:8px}.copyrow button{background:#f2eafd;color:#5424a2;border:0;border-radius:8px;font-size:.85rem;padding:7px 13px;cursor:pointer}footer{color:#625b70;padding:15px 0 30px;font-size:.9rem}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #e6a622;outline-offset:3px}@media(max-width:520px){.wrap{width:calc(100% - 24px)}main{padding:14px 0 32px}.hero,.toc,.page{padding:17px}.actions>.btn{width:100%}.sticky{gap:8px}.sticky a{font-size:.85rem}.page pre{margin-left:0;margin-right:0;font-size:12px}}</style></head><body><header><div class="wrap"><a class="brand" href="/"><img src="/images/logo.svg" alt="">Webify</a><a href="/blog">Tous les guides</a></div></header><main class="wrap"><section class="hero"><p class="eyebrow">Guide gratuit · 24 pages</p><h1>Créer une application web gratuite avec ChatGPT</h1><p>Étape par étape : concevez et publiez un prototype personnel avec ChatGPT, GitHub, Supabase et Vercel.</p><div class="actions"><a class="btn" href="#page-2">Lire maintenant</a><a class="btn alt" href="/telecharger/guide-chatgpt">Télécharger le PDF</a></div></section><p class="note">Le guide complet est lisible ici, même si votre navigateur intégré ne permet pas le téléchargement. Pour enregistrer le PDF, vous pouvez ouvrir cette page dans votre navigateur habituel ou copier son adresse.</p><div class="actions"><button class="btn alt" id="copy-link" type="button">Copier le lien</button><a class="btn alt" href="/guides/webify-guide-application-web-chatgpt.pdf">Ouvrir le PDF</a></div><nav class="sticky" aria-label="Navigation du guide"><a href="#sommaire">Sommaire</a><a href="/telecharger/guide-chatgpt">Télécharger le PDF</a></nav><details class="toc" id="sommaire"><summary>Sommaire — 24 pages</summary><ol><li><a href="#page-1">1. Couverture</a></li><li><a href="#page-2">2. De l’idée à la mise en ligne</a></li><li><a href="#page-3">3. Peut-on vraiment démarrer à 0 € ?</a></li><li><a href="#page-4">4. Construire « Mes tâches »</a></li><li><a href="#page-5">5. Installer les outils</a></li><li><a href="#page-6">6. Créer le projet Vite</a></li><li><a href="#page-7">7. Créer la table Supabase</a></li><li><a href="#page-8">8. Relier l’app à Supabase</a></li><li><a href="#page-9">9. Configurer les URL de connexion</a></li><li><a href="#page-10">10. Créer l’écran HTML</a></li><li><a href="#page-11">11. Styliser l’application</a></li><li><a href="#page-12">12. Gérer l’état de connexion</a></li><li><a href="#page-13">13. Inscription et connexion</a></li><li><a href="#page-14">14. Afficher et gérer les tâches</a></li><li><a href="#page-15">15. Enregistrer les modifications</a></li><li><a href="#page-16">16. Tester avant de publier</a></li><li><a href="#page-17">17. Bien travailler avec ChatGPT</a></li><li><a href="#page-18">18. Versionner et envoyer le code</a></li><li><a href="#page-19">19. Déployer le prototype</a></li><li><a href="#page-20">20. Finaliser Supabase Auth</a></li><li><a href="#page-21">21. Modifier l’app sans tout casser</a></li><li><a href="#page-22">22. Résoudre les erreurs fréquentes</a></li><li><a href="#page-23">23. Votre application est-elle prête ?</a></li><li><a href="#page-24">24. Documentation &amp; accompagnement</a></li></ol></details><section class="page" id="page-1"><div class="page-label">Page 1 / 24</div><img class="cover" src="/images/guide-application-web-chatgpt.jpg" alt="Créer une application web gratuite avec ChatGPT" width="425" height="600"><details><summary>Texte de la couverture</summary><p class="cover-text">   Webify
+
+
+
+GUIDE PRATIQUE / 2026
+Créer une
+application web
+gratuite avec
+ChatGPT.
+
+
+
+De la première idée à une application accessible depuis un navigateur,
+sur ordinateur ou téléphone.
+
+
+ ChatGPT                     GitHub
+   Assistant de code                                  Versionner
+
+
+ Supabase                      Vercel
+  Base et connexion                                  Mettre en ligne
+
+
+
+Prototype personnel et non commercial : gratuit dans les limites des offres. Les services de production
+peuvent être payants.
+
+
+
+WEBIFY — EVOLVIA
+
+5 rue Frantz Fanon, 93100 Montreuil, France
+Tél. +33 7 59 70 37 78 • WhatsApp +33 7 49 07 22 81
+RCS Bobigny • SIREN 131 872 616
+
+https://webify-app.com</p></details></section>
+<section class="page" id="page-2"><div class="page-label">Page 2 / 24</div><p class="eyebrow">VOTRE PARCOURS</p>
+<h2>De l’idée à la mise en ligne</h2>
+<p>Un tutoriel complet : suivez les pages dans l’ordre. Le code de l’exemple est inclus.</p>
+<p><strong>ChatGPT</strong></p>
+<p><strong>Vite</strong></p>
+<p><strong>Supabase</strong></p>
+<p><strong>GitHub / Vercel</strong></p>
+<p>Concevoir et coder</p>
+<p>Tester en local</p>
+<p>Données et accès</p>
+<p>Publier et maintenir</p>
+<h3>Sommaire</h3>
+<p><strong>03–04</strong> Comprendre les offres gratuites et définir le projet.</p>
+<p><strong>05–06</strong> Préparer les outils et créer le projet Vite.</p>
+<p><strong>07–09</strong> Créer la base de données, connecter Supabase, régler l’authentification.</p>
+<p><strong>10–15</strong> Copier l’interface, le style et le JavaScript complet.</p>
+<p><strong>16–17</strong> Tester le prototype et dialoguer efficacement avec ChatGPT.</p>
+<p><strong>18–20</strong> Envoyer le code sur GitHub, déployer sur Vercel et finaliser Auth.</p>
+<p><strong>21–23</strong> Maintenir, corriger et vérifier avant diffusion.</p>
+<p><strong>24</strong> Documentation officielle et coordonnées Webify.</p>
+<p><strong>RÉSULTAT ATTENDU</strong></p>
+<p>Une application web responsive « Mes tâches » : connexion, liste personnelle, ajout, validation et suppression de tâches. Pas de publication sur les stores.</p></section>
+<section class="page" id="page-3"><div class="page-label">Page 3 / 24</div><p class="eyebrow">01 / BUDGET</p>
+<h2>Peut-on vraiment démarrer à 0 € ?</h2>
+<p>Oui, pour apprendre et expérimenter, à condition de rester dans les quotas et conditions de chaque service.</p>
+<p><strong>ChatGPT Free</strong> Assistant de développement dans la conversation. Limites d’utilisation variables. Aucune API OpenAI nécessaire pour l’exemple.</p>
+<p><strong>GitHub Free</strong> Dépôts publics ou privés et suivi des versions. Quotas spécifiques à certaines fonctions.</p>
+<p><strong>Supabase Free</strong> 2 projets actifs, 500 Mo de base par projet et 1 Go de stockage de fichiers selon l’offre consultée. Les projets peu actifs peuvent être mis en pause.</p>
+<p><strong>Vercel Hobby</strong> Hébergement gratuit réservé à un usage personnel non commercial. Subdomaine vercel.app inclus ; quotas de ressources.</p>
+<p><strong>Node / Git / Vite</strong> Outils locaux et open source. Aucun abonnement requis.</p>
+<p><strong>ATTENTION : APPLICATION CLIENT</strong></p>
+<p>Ne pas utiliser Vercel Hobby pour un site ou service commercial. Vérifier les conditions de l’hébergeur et le coût du plan adapté. Un domaine personnalisé, les e-mails transactionnels et une montée en charge peuvent entraîner des frais.</p>
+<p>Les plans évoluent. Consultez les pages officielles en fin de guide avant toute décision de production.</p></section>
+<section class="page" id="page-4"><div class="page-label">Page 4 / 24</div><p class="eyebrow">02 / CONCEPTION</p>
+<h2>Construire « Mes tâches »</h2>
+<p>Commencez modestement : une app utile, une base relationnelle et un seul parcours utilisateur.</p>
+<h3>Fonctions du MVP</h3>
+<p><strong>Connexion</strong> — E-mail et mot de passe, puis session conservée.</p>
+<p><strong>Créer</strong> — Ajouter une tâche personnelle de 1 à 120 caractères.</p>
+<p><strong>Suivre</strong> — Afficher la liste, cocher ou décocher une tâche.</p>
+<p><strong>Supprimer</strong> — Retirer une tâche de sa propre liste.</p>
+<h3>Mes tâches Déconnexion</h3>
+<p>Préparer mon projet <strong>Ajouter</strong></p>
+<p>Définir mon idée <strong>Supprimer</strong></p>
+<p>Créer la base de données <strong>Supprimer</strong></p>
+<p><strong>PROMPT CHATGPT</strong></p>
+<p>Je débute. Aide-moi à créer une application de gestion de tâches responsive avec Vite vanilla JS, Supabase Auth, PostgreSQL, GitHub et Vercel. Donne-moi un plan en étapes et explique le rôle de chaque service. Propose un design simple violet et blanc.</p></section>
+<section class="page" id="page-5"><div class="page-label">Page 5 / 24</div><p class="eyebrow">03 / PRÉPARER</p>
+<h2>Installer les outils</h2>
+<p>Un ordinateur, un navigateur et un éditeur de code suffisent. Utilisez des comptes et accès autorisés.</p>
+<h3>Sur votre ordinateur</h3>
+<p><strong>Node.js</strong> — Installer une version LTS compatible avec la version actuelle de Vite (voir sa documentation). npm est fourni avec Node.</p>
+<p><strong>Git</strong> — Installer Git pour garder un historique des modifications.</p>
+<p><strong>Éditeur</strong> — VS Code ou un autre éditeur de texte pour modifier vos fichiers.</p>
+<p><strong>Accès web</strong> — ChatGPT, GitHub, Supabase et Vercel, selon leurs conditions et avec les autorisations requises.</p>
+<h3>Vérifier dans le terminal</h3>
+<p><strong>TERMINAL</strong></p>
+<pre tabindex="0"><code>node --version
+npm --version
+git --version</code></pre>
+<p>Si une commande est introuvable, vérifiez l’installation puis rouvrez votre terminal. Le terminal peut être intégré à l’éditeur.</p>
+<p><strong>PROMPT CHATGPT</strong></p>
+<p>Je suis sur [Windows / macOS / Linux]. Explique-moi comment ouvrir un terminal et vérifier mes versions Node.js, npm et Git. Si je te donne une erreur, explique-la simplement, sans modifier mes fichiers.</p>
+<p><strong>CONSEIL</strong></p>
+<p>Créez un dossier de travail dédié, et évitez d’y conserver des documents confidentiels.</p></section>
+<section class="page" id="page-6"><div class="page-label">Page 6 / 24</div><p class="eyebrow">04 / INITIALISATION</p>
+<h2>Créer le projet Vite</h2>
+<p>Vite prépare un serveur local rapide et produit les fichiers statiques à héberger.</p>
+<p><strong>TERMINAL — DANS VOTRE DOSSIER DE TRAVAIL</strong></p>
+<pre tabindex="0"><code>npm create vite@latest mes-taches -- --template vanilla
+cd mes-taches
+npm install
+npm install @supabase/supabase-js
+npm run dev</code></pre>
+<p>Ouvrez l’adresse affichée dans le terminal (souvent <a href="http://localhost:5173).">http://localhost:5173).</a> Laissez le serveur actif. Ctrl+C permet de l’arrêter.</p>
+<h3>Votre structure cible</h3>
+<p><strong>DOSSIER mes-taches</strong></p>
+<pre tabindex="0"><code>mes-taches/
+  index.html
+  package.json
+  package-lock.json
+  .gitignore
+  .env.local       # configuration locale, non publiée
+  src/
+    main.js
+    style.css
+    supabase.js</code></pre>
+<p>Ouvrez le dossier mes-taches dans l’éditeur. Les fichiers Vite d’exemple peuvent être remplacés par ceux du guide. Les fichiers sources inutilisés peuvent rester sans être importés.</p>
+<p><strong>VÉRIFICATION</strong></p>
+<p>L’écran Vite initial apparaît dans le navigateur. Si le serveur propose un autre port, utilisez celui indiqué et configurez ensuite les URL Auth en conséquence.</p></section>
+<section class="page" id="page-7"><div class="page-label">Page 7 / 24</div><p class="eyebrow">05 / BASE DE DONNÉES</p>
+<h2>Créer la table Supabase</h2>
+<p>Dans votre projet Supabase de test, ouvrez SQL Editor, créez une requête et exécutez ce script une seule fois.</p>
+<p><strong>SQL EDITOR — schema.sql</strong></p>
+<pre tabindex="0"><code>create table public.tasks (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null default auth.uid()
+    references auth.users(id) on delete cascade,
+  title text not null
+    check (char_length(trim(title)) between 1 and 120),
+  done boolean not null default false,
+  created_at timestamptz not null default now()
+);
+
+alter table public.tasks enable row level security;
+revoke all on public.tasks from anon, authenticated;
+grant select, insert, update, delete on public.tasks to authenticated;
+
+create policy &quot;read own&quot; on public.tasks for select
+  to authenticated using ((select auth.uid()) = user_id);
+create policy &quot;insert own&quot; on public.tasks for insert
+  to authenticated with check ((select auth.uid()) = user_id);
+create policy &quot;update own&quot; on public.tasks for update
+  to authenticated using ((select auth.uid()) = user_id)
+  with check ((select auth.uid()) = user_id);
+create policy &quot;delete own&quot; on public.tasks for delete
+  to authenticated using ((select auth.uid()) = user_id);
+
+create index tasks_user_created_idx
+  on public.tasks (user_id, created_at desc);</code></pre>
+<p>Le champ user_id est rempli par auth.uid(). Les quatre politiques RLS limitent la lecture et l’écriture à l’utilisateur connecté. La base, et non l’interface, impose cette séparation.</p></section>
+<section class="page" id="page-8"><div class="page-label">Page 8 / 24</div><p class="eyebrow">06 / CONFIGURATION</p>
+<h2>Relier l’app à Supabase</h2>
+<p>Dans le tableau de bord du projet, ouvrez Connect ou les réglages API pour récupérer Project URL et Publishable key.</p>
+<p><strong>.env.local — À LA RACINE</strong></p>
+<pre tabindex="0"><code>VITE_SUPABASE_URL=https://VOTRE-PROJET.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=VOTRE_CLE_PUBLIABLE</code></pre>
+<p><strong>src/supabase.js</strong></p>
+<pre tabindex="0"><code>import { createClient } from &#x27;@supabase/supabase-js&#x27;
+
+const url = import.meta.env.VITE_SUPABASE_URL
+const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
+
+if (!url || !key) {
+  throw new Error(&#x27;Configuration Supabase manquante&#x27;)
+}
+
+export const supabase = createClient(url, key)</code></pre>
+<h3>Protéger les fichiers locaux</h3>
+<p><strong>.gitignore — AJOUTER SI ABSENT</strong></p>
+<pre tabindex="0"><code>.env
+.env.*
+!.env.example
+node_modules/
+dist/</code></pre>
+<p><strong>RÈGLE DE SÉCURITÉ</strong></p>
+<p>Les variables VITE_ sont intégrées au code envoyé au navigateur. N’y mettez jamais de clé secrète, de service_role, de mot de passe de base ou de clé privée. Une clé publiable est prévue pour le navigateur ; la RLS reste indispensable.</p>
+<p>Après avoir créé ou modifié .env.local, redémarrez npm run dev.</p></section>
+<section class="page" id="page-9"><div class="page-label">Page 9 / 24</div><p class="eyebrow">07 / AUTHENTIFICATION</p>
+<h2>Configurer les URL de connexion</h2>
+<p>Les liens d’authentification doivent revenir sur l’application autorisée.</p>
+<h3>Dans Supabase : Authentication → URL Configuration</h3>
+<p><strong>Site URL (local)</strong> <a href="http://localhost:5173">http://localhost:5173</a> — adapter au port affiché par Vite.</p>
+<p><strong>Redirect URLs</strong> Ajouter la même URL locale. Plus tard, ajouter l’adresse Vercel exacte.</p>
+<p><strong>E-mail / Password</strong> Vérifier que la méthode e-mail est activée. Conserver la confirmation d’e-mail pour une application ouverte.</p>
+<h3>Tester sans diffuser publiquement</h3>
+<p>Le bouton Créer un compte utilise Supabase Auth. Avec le service SMTP par défaut de Supabase, les envois sont limités notamment aux adresses autorisées de l’équipe du projet. Pour les tests, utilisez des comptes de test autorisés et vérifiez la réception.</p>
+<p><strong>POUR UN VRAI SERVICE PUBLIC</strong></p>
+<p>Configurer un fournisseur SMTP adapté et vérifier les limites, la délivrabilité, les liens de confirmation et la réinitialisation de mot de passe. Ce guide n’inclut pas de service e-mail commercial. Ne désactivez pas les contrôles pour contourner les restrictions.</p>
+<p><strong>PROMPT CHATGPT</strong></p>
+<p>Explique-moi, avec des valeurs fictives, la différence entre Project URL, clé publiable, Site URL et Redirect URLs. Aide-moi à vérifier mes réglages sans te communiquer de secrets.</p></section>
+<section class="page" id="page-10"><div class="page-label">Page 10 / 24</div><p class="eyebrow">08 / INTERFACE</p>
+<h2>Créer l’écran HTML</h2>
+<p>Remplacez tout le contenu de index.html à la racine du projet par ce code.</p>
+<p><strong>index.html</strong></p>
+<pre tabindex="0"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;fr&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot; /&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
+  &lt;title&gt;Mes tâches&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main id=&quot;app&quot;&gt;
+    &lt;header&gt;
+      &lt;h1&gt;Mes tâches&lt;/h1&gt;
+      &lt;button id=&quot;logout&quot; hidden&gt;Déconnexion&lt;/button&gt;
+    &lt;/header&gt;
+    &lt;p id=&quot;message&quot; role=&quot;status&quot;&gt;Chargement...&lt;/p&gt;
+    &lt;form id=&quot;auth&quot; hidden&gt;
+      &lt;label&gt;E-mail&lt;input id=&quot;email&quot; type=&quot;email&quot; required
+        autocomplete=&quot;email&quot; /&gt;&lt;/label&gt;
+      &lt;label&gt;Mot de passe&lt;input id=&quot;password&quot;
+        type=&quot;password&quot; required minlength=&quot;8&quot;
+        autocomplete=&quot;current-password&quot; /&gt;&lt;/label&gt;
+      &lt;button type=&quot;submit&quot;&gt;Se connecter&lt;/button&gt;
+      &lt;button id=&quot;signup&quot; type=&quot;button&quot;&gt;Créer un compte&lt;/button&gt;
+    &lt;/form&gt;
+    &lt;section id=&quot;dashboard&quot; hidden&gt;
+      &lt;form id=&quot;add-task&quot;&gt;
+        &lt;label&gt;Nouvelle tâche&lt;input id=&quot;title&quot; required
+          maxlength=&quot;120&quot; placeholder=&quot;Préparer mon projet&quot; /&gt;&lt;/label&gt;
+        &lt;button type=&quot;submit&quot;&gt;Ajouter&lt;/button&gt;
+      &lt;/form&gt;
+      &lt;ul id=&quot;tasks&quot; aria-label=&quot;Mes tâches&quot;&gt;&lt;/ul&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+  &lt;script type=&quot;module&quot; src=&quot;/src/main.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>Les sections sont affichées ou masquées par le JavaScript selon la session Supabase.</p></section>
+<section class="page" id="page-11"><div class="page-label">Page 11 / 24</div><p class="eyebrow">09 / DESIGN</p>
+<h2>Styliser l’application</h2>
+<p>Remplacez tout le contenu de src/style.css. Le rendu s’adapte à la largeur du téléphone.</p>
+<p><strong>src/style.css</strong></p>
+<pre tabindex="0"><code>* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; background: #f7f4ff; color: #140f26;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+main {
+  max-width: 640px; margin: 40px auto; padding: 24px;
+  background: white; border-radius: 18px;
+  box-shadow: 0 8px 30px #140f2610;
+}
+header { display: flex; align-items: center;
+  justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+h1 { margin: 0; font-size: 28px; }
+form, label { display: grid; gap: 10px; }
+form { margin: 16px 0; }
+input, button {
+  font: inherit; border-radius: 10px; padding: 12px;
+}
+input:not([type=&quot;checkbox&quot;]) { border: 1px solid #d8d3e2; width: 100%; }
+button {
+  border: 0; background: #7c3aed; color: white; cursor: pointer;
+}
+button:focus-visible, input:focus-visible {
+  outline: 3px solid #a855f7; outline-offset: 2px;
+}
+ul { padding: 0; list-style: none; display: grid; gap: 10px; }
+li { display: flex; align-items: center; gap: 10px;
+  padding: 12px; background: #f5f0ff; border-radius: 10px; }
+li span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+li .done { text-decoration: line-through; }
+#message { min-height: 24px; overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  main { margin: 16px; padding: 18px; }
+  header, li { flex-wrap: wrap; }
+}</code></pre>
+<p>Pour votre marque, modifiez la couleur #7c3aed, les fonds, les arrondis et le titre.</p></section>
+<section class="page" id="page-12"><div class="page-label">Page 12 / 24</div><p class="eyebrow">10 / JAVASCRIPT</p>
+<h2>Gérer l’état de connexion</h2>
+<p>Remplacez entièrement src/main.js par cette première partie. Vous ajouterez les trois parties suivantes dans ce même fichier.</p>
+<p><strong>src/main.js — PARTIE 1/4</strong></p>
+<pre tabindex="0"><code>import &#x27;./style.css&#x27;
+import { supabase } from &#x27;./supabase.js&#x27;
+
+const q = id =&gt; document.getElementById(id)
+const note = text =&gt; { q(&#x27;message&#x27;).textContent = text }
+let userId = null
+let initialized = false
+let busy = false
+let authBusy = false
+let generation = 0
+
+async function applySession(session) {
+  const next = session?.user?.id ?? null
+  if (initialized &amp;&amp; next === userId) return
+  initialized = true
+  userId = next
+  generation++
+  q(&#x27;tasks&#x27;).replaceChildren()
+  q(&#x27;auth&#x27;).hidden = Boolean(userId)
+  q(&#x27;dashboard&#x27;).hidden = !userId
+  q(&#x27;logout&#x27;).hidden = !userId
+  note(&#x27;&#x27;)
+  if (userId) await loadTasks()
+}
+
+supabase.auth.onAuthStateChange((_event, session) =&gt; {
+  setTimeout(() =&gt; applySession(session), 0)
+})</code></pre>
+<p>La fonction applySession affiche soit le formulaire, soit le tableau de bord. L’écouteur Auth synchronise l’interface dès que la session change.</p>
+<p><strong>CONSEIL</strong></p>
+<p>Ne lancez pas le test complet avant d’avoir ajouté les quatre parties. Ne recopiez pas les titres des blocs de code.</p></section>
+<section class="page" id="page-13"><div class="page-label">Page 13 / 24</div><p class="eyebrow">10 / JAVASCRIPT</p>
+<h2>Inscription et connexion</h2>
+<p>Ajoutez cette deuxième partie à la fin de src/main.js, après la partie 1. Ne supprimez pas la partie précédente.</p>
+<p><strong>src/main.js — PARTIE 2/4</strong></p>
+<pre tabindex="0"><code>async function authenticate(signup) {
+  if (authBusy || !q(&#x27;auth&#x27;).reportValidity()) return
+  authBusy = true
+  const credentials = {
+    email: q(&#x27;email&#x27;).value.trim(),
+    password: q(&#x27;password&#x27;).value
+  }
+  try {
+    const result = signup
+      ? await supabase.auth.signUp({
+          ...credentials,
+          options: { emailRedirectTo: window.location.origin }
+        })
+      : await supabase.auth.signInWithPassword(credentials)
+    if (result.error) throw result.error
+    q(&#x27;password&#x27;).value = &#x27;&#x27;
+    if (signup &amp;&amp; !result.data.session) {
+      note(&#x27;Vérifiez votre boîte e-mail pour confirmer le compte.&#x27;)
+    }
+  } catch (error) {
+    note(error.message || &#x27;Connexion impossible.&#x27;)
+  } finally { authBusy = false }
+}
+
+q(&#x27;auth&#x27;).addEventListener(&#x27;submit&#x27;, event =&gt; {
+  event.preventDefault()
+  authenticate(false)
+})
+q(&#x27;signup&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; authenticate(true))
+q(&#x27;logout&#x27;).addEventListener(&#x27;click&#x27;, async () =&gt; {
+  const { error } = await supabase.auth.signOut()
+  if (error) note(error.message)
+})</code></pre>
+<p>Une inscription peut nécessiter la validation de l’e-mail. Les erreurs sont affichées dans la zone de statut.</p></section>
+<section class="page" id="page-14"><div class="page-label">Page 14 / 24</div><p class="eyebrow">10 / JAVASCRIPT</p>
+<h2>Afficher et gérer les tâches</h2>
+<p>Ajoutez cette troisième partie à la suite de src/main.js.</p>
+<p><strong>src/main.js — PARTIE 3/4</strong></p>
+<pre tabindex="0"><code>async function loadTasks() {
+  const version = generation
+  const { data, error } = await supabase.from(&#x27;tasks&#x27;)
+    .select(&#x27;id,title,done&#x27;).order(&#x27;created_at&#x27;, { ascending: false })
+  if (version !== generation) return
+  if (error) { note(error.message); return }
+  q(&#x27;tasks&#x27;).replaceChildren()
+  if (!data.length) {
+    const empty = document.createElement(&#x27;li&#x27;)
+    empty.textContent = &#x27;Aucune tâche pour le moment.&#x27;
+    q(&#x27;tasks&#x27;).append(empty)
+  }
+  data.forEach(renderTask)
+}
+
+function renderTask(task) {
+  const item = document.createElement(&#x27;li&#x27;)
+  const title = document.createElement(&#x27;span&#x27;)
+  const check = document.createElement(&#x27;input&#x27;)
+  const remove = document.createElement(&#x27;button&#x27;)
+  check.type = &#x27;checkbox&#x27;
+  check.checked = task.done
+  check.setAttribute(&#x27;aria-label&#x27;, &#x27;Terminer : &#x27; + task.title)
+  title.textContent = task.title
+  if (task.done) title.classList.add(&#x27;done&#x27;)
+  remove.textContent = &#x27;Supprimer&#x27;
+  remove.type = &#x27;button&#x27;
+  check.addEventListener(&#x27;change&#x27;, () =&gt; {
+    const done = check.checked
+    check.checked = task.done
+    mutate(() =&gt; supabase.from(&#x27;tasks&#x27;)
+      .update({ done }).eq(&#x27;id&#x27;, task.id))
+  })
+  remove.addEventListener(&#x27;click&#x27;, () =&gt; {
+    mutate(() =&gt; supabase.from(&#x27;tasks&#x27;).delete().eq(&#x27;id&#x27;, task.id))
+  })
+  item.append(check, title, remove)
+  q(&#x27;tasks&#x27;).append(item)
+}</code></pre></section>
+<section class="page" id="page-15"><div class="page-label">Page 15 / 24</div><p class="eyebrow">10 / JAVASCRIPT</p>
+<h2>Enregistrer les modifications</h2>
+<p>Ajoutez cette quatrième et dernière partie à la fin de src/main.js. Enregistrez tous les fichiers.</p>
+<p><strong>src/main.js — PARTIE 4/4</strong></p>
+<pre tabindex="0"><code>async function mutate(action) {
+  if (!userId || busy) return
+  busy = true
+  const version = generation
+  note(&#x27;Enregistrement...&#x27;)
+  try {
+    const { error } = await action()
+    if (error) throw error
+    if (version !== generation) return
+    note(&#x27;&#x27;)
+    await loadTasks()
+  } catch (error) {
+    if (version === generation) note(error.message || &#x27;Erreur.&#x27;)
+  } finally { busy = false }
+}
+
+q(&#x27;add-task&#x27;).addEventListener(&#x27;submit&#x27;, event =&gt; {
+  event.preventDefault()
+  const input = q(&#x27;title&#x27;)
+  const title = input.value.trim()
+  if (!title) return
+  const version = generation
+  mutate(async () =&gt; {
+    const result = await supabase.from(&#x27;tasks&#x27;).insert({ title })
+    if (!result.error &amp;&amp; version === generation) input.value = &#x27;&#x27;
+    return result
+  })
+})</code></pre>
+<p>Les tâches sont enregistrées dans Supabase. Les mises à jour, suppressions et créations passent par les politiques RLS définies précédemment.</p>
+<p><strong>IMPORTANT</strong></p>
+<p>Le code constitue un prototype pédagogique. Avant une diffusion, prévoir des tests approfondis, une gestion des erreurs réseau et les parcours de récupération de compte.</p></section>
+<section class="page" id="page-16"><div class="page-label">Page 16 / 24</div><p class="eyebrow">11 / VALIDATION</p>
+<h2>Tester avant de publier</h2>
+<p>Ne confondez pas une page qui s’affiche avec une application prête à être utilisée.</p>
+<h3>Lancer en local</h3>
+<p><strong>TERMINAL</strong></p>
+<pre tabindex="0"><code>npm run dev</code></pre>
+<p>L’écran de connexion apparaît et les erreurs sont lisibles.</p>
+<p>Un compte de test autorisé peut confirmer son e-mail, se connecter et se déconnecter.</p>
+<p>Créer une tâche, actualiser la page : la tâche reste présente.</p>
+<p>Cocher/décocher puis supprimer une tâche : les actions persistent.</p>
+<p>Avec deux comptes de test autorisés, chaque compte ne voit et ne modifie que ses propres tâches.</p>
+<p>Vérifier le fonctionnement au clavier et sur écran étroit.</p>
+<h3>Tester le build de production</h3>
+<p><strong>TERMINAL</strong></p>
+<pre tabindex="0"><code>npm run build
+npm run preview</code></pre>
+<p>Ouvrez l’adresse de preview affichée. Si vous y testez Auth, ajoutez son URL exacte aux redirections autorisées. Le dossier dist/ contient le résultat de compilation.</p>
+<p><strong>EN CAS D’ERREUR</strong></p>
+<p>Copiez le message exact et le fichier concerné dans ChatGPT, après avoir supprimé les clés, les mots de passe et les informations personnelles. Demandez une correction ciblée.</p></section>
+<section class="page" id="page-17"><div class="page-label">Page 17 / 24</div><p class="eyebrow">12 / MÉTHODE</p>
+<h2>Bien travailler avec ChatGPT</h2>
+<p>Un bon résultat vient de demandes précises et de petites modifications vérifiables.</p>
+<h3>Formule d’un bon prompt</h3>
+<p><strong>Contexte</strong></p>
+<p><strong>Objectif</strong></p>
+<p><strong>Contraintes</strong></p>
+<p><strong>Validation</strong></p>
+<p>Le projet et la stack</p>
+<p>Une action précise</p>
+<p>Sécurité et design</p>
+<p>Tests à exécuter</p>
+<p><strong>PROMPT — AJOUTER UNE FONCTION</strong></p>
+<p>Voici mon projet Vite + Supabase. Je souhaite ajouter un filtre Toutes / À faire / Terminées, sans changer la base ni l’authentification. Indique les fichiers à modifier, donne le code complet concerné, explique ce qui change et propose trois tests.</p>
+<p><strong>PROMPT — CORRIGER UNE ERREUR</strong></p>
+<p>J’obtiens [message exact anonymisé] après [action]. Voici le fichier concerné. Recherche la cause, propose une correction minimale, puis explique comment vérifier qu’elle fonctionne. Ne change pas les politiques RLS sans justification.</p>
+<p><strong>PROMPT — AMÉLIORER LE DESIGN</strong></p>
+<p>Garde toutes les fonctions. Propose un style moderne responsive, couleurs violet #7c3aed et rose #ec4899, contraste lisible, états de focus et boutons accessibles. Fournis uniquement les modifications CSS nécessaires.</p>
+<p>ChatGPT génère des suggestions de code ; c’est vous qui relisez, exécutez et vérifiez chaque changement. Ne partagez jamais vos identifiants ou données clients.</p></section>
+<section class="page" id="page-18"><div class="page-label">Page 18 / 24</div><p class="eyebrow">13 / GITHUB</p>
+<h2>Versionner et envoyer le code</h2>
+<p>Créez un dépôt vide, de préférence privé, dans un espace GitHub autorisé. Ne créez pas de README initial si votre projet local existe déjà.</p>
+<p><strong>TERMINAL — CONTRÔLER AVANT LE COMMIT</strong></p>
+<pre tabindex="0"><code>git init
+git branch -M main
+git status --short
+git check-ignore .env.local</code></pre>
+<p>La dernière commande doit afficher .env.local. Sinon, vérifiez .gitignore avant de continuer. Contrôlez les fichiers qui seront envoyés.</p>
+<p><strong>TERMINAL — PREMIER COMMIT</strong></p>
+<pre tabindex="0"><code>git add .
+git diff --cached --name-only
+git commit -m &quot;Premiere version de Mes taches&quot;</code></pre>
+<p><strong>TERMINAL — CONNECTER LE DÉPÔT</strong></p>
+<pre tabindex="0"><code>git remote add origin https://github.com/COMPTE/MES-TACHES.git
+git push -u origin main</code></pre>
+<p>Remplacez COMPTE et MES-TACHES par les valeurs exactes de votre dépôt. Si origin existe, vérifiez git remote -v plutôt que de l’ajouter de nouveau. Si Git demande votre nom ou e-mail de commit, configurez ceux autorisés pour le projet.</p>
+<p><strong>SÉCURITÉ</strong></p>
+<p>Authentifiez Git via la méthode autorisée par GitHub et votre organisation. Ne collez jamais un jeton dans le code, une URL de dépôt ou un prompt.</p></section>
+<section class="page" id="page-19"><div class="page-label">Page 19 / 24</div><p class="eyebrow">14 / VERCEL</p>
+<h2>Déployer le prototype</h2>
+<p>Pour un projet personnel non commercial éligible à Hobby, importez votre dépôt GitHub dans Vercel.</p>
+<h3>Configurer le nouveau projet</h3>
+<p><strong>Import Git Repository</strong> Sélectionnez le dépôt mes-taches et la branche main.</p>
+<p><strong>Framework Preset</strong> Vite (détection automatique si disponible).</p>
+<p><strong>Root Directory</strong> Racine du dépôt contenant package.json.</p>
+<p><strong>Build Command</strong> npm run build</p>
+<p><strong>Output Directory</strong> dist</p>
+<p><strong>Install Command</strong> Laisser la valeur proposée, généralement npm install.</p>
+<h3>Environment Variables</h3>
+<p><strong>PARAMÈTRES VERCEL — VARIABLES DU PROJET</strong></p>
+<pre tabindex="0"><code>VITE_SUPABASE_URL
+VITE_SUPABASE_PUBLISHABLE_KEY</code></pre>
+<p>Saisissez exactement les deux valeurs de .env.local, sans fichier ni guillemets ajoutés. Sélectionnez Production, et Preview uniquement si vous souhaitez y tester. Cliquez sur Deploy.</p>
+<p><strong>RÉSULTAT</strong></p>
+<p>Vercel fournit une URL HTTPS en .vercel.app après un build réussi. Les variables VITE_ sont lues au build : redéployez après leur modification. Le nom exact est attribué par Vercel.</p></section>
+<section class="page" id="page-20"><div class="page-label">Page 20 / 24</div><p class="eyebrow">15 / MISE EN LIGNE</p>
+<h2>Finaliser Supabase Auth</h2>
+<p>Une fois l’URL générée par Vercel, revenez dans les paramètres d’authentification Supabase.</p>
+<h3>Régler la destination de production</h3>
+<p><strong>Site URL</strong> <a href="https://VOTRE-PROJET.vercel.app">https://VOTRE-PROJET.vercel.app</a> — adresse exacte affichée par Vercel.</p>
+<p><strong>Redirect URLs</strong> Autoriser l’adresse HTTPS exacte de l’application et conserver l’adresse locale si nécessaire.</p>
+<p><strong>Preview</strong> Autoriser uniquement les URL de test contrôlées dont vous avez besoin ; éviter les domaines génériques.</p>
+<h3>Vérifier depuis le site déployé</h3>
+<p>L’URL HTTPS ouvre l’application sans erreur.</p>
+<p>Une session de test utilise bien le projet Supabase prévu.</p>
+<p>Les tâches ajoutées depuis Vercel s’affichent après rafraîchissement.</p>
+<p>L’utilisateur ne peut lire ou modifier que ses tâches.</p>
+<p>La confirmation d’e-mail revient vers l’adresse correcte lorsque les e-mails sont disponibles.</p>
+<p><strong>AVANT DE PASSER EN PRODUCTION</strong></p>
+<p>Choisissez un hébergement autorisé pour l’usage commercial, configurez SMTP, testez récupération de compte, gestion de sessions, sécurité, sauvegardes, confidentialité et quotas.</p></section>
+<section class="page" id="page-21"><div class="page-label">Page 21 / 24</div><p class="eyebrow">16 / ÉVOLUTION</p>
+<h2>Modifier l’app sans tout casser</h2>
+<p>Conservez une version fonctionnelle et procédez à une amélioration par commit.</p>
+<p><strong>Modifier</strong></p>
+<p><strong>Vérifier</strong></p>
+<p><strong>GitHub</strong></p>
+<p><strong>Vercel</strong></p>
+<p>Un seul objectif</p>
+<p>Tests + build</p>
+<p>Commit et push</p>
+<p>Nouveau déploiement</p>
+<p><strong>TERMINAL — APRÈS MODIFICATION</strong></p>
+<pre tabindex="0"><code>git status
+git diff
+npm run build
+git add src/main.js src/style.css
+git diff --cached
+git commit -m &quot;Ajout du filtre de taches&quot;
+git push</code></pre>
+<p>Adaptez la liste des fichiers à votre modification réelle. Avec la connexion Git active, Vercel peut lancer un déploiement à chaque push sur la branche de production.</p>
+<h3>Revenir à une version stable</h3>
+<p><strong>Déploiements</strong> — Consultez l’historique Vercel ; choisissez une version fonctionnelle et utilisez la restauration disponible si vous y êtes autorisé.</p>
+<p><strong>Git</strong> — Identifiez le commit problématique et créez un commit de revert plutôt que de réécrire l’historique partagé.</p>
+<p><strong>PROMPT CHATGPT</strong></p>
+<p>Voici le diff de mon dernier changement, sans secrets. Analyse la régression et propose un correctif minimal, puis une stratégie pour revenir en arrière sans supprimer l’historique.</p></section>
+<section class="page" id="page-22"><div class="page-label">Page 22 / 24</div><p class="eyebrow">17 / DÉPANNAGE</p>
+<h2>Résoudre les erreurs fréquentes</h2>
+<p>Le message exact, le contexte et l’étape du problème sont souvent suffisants pour trouver la cause.</p>
+<p><strong>npm introuvable</strong> Vérifier Node.js, le terminal et les versions installées.</p>
+<p><strong>Écran blanc</strong> Ouvrir la console du navigateur. Vérifier les imports, les quatre parties de main.js et les variables VITE_.</p>
+<p><strong>Invalid API key</strong> Contrôler que l’URL et la clé publiable appartiennent au même projet ; redémarrer Vite ou redéployer Vercel.</p>
+<p><strong>Erreur RLS / 403</strong> Vérifier la session, les grants et les quatre politiques sur public.tasks. Ne pas désactiver RLS.</p>
+<p><strong>E-mail non reçu</strong> Contrôler la confirmation, l’adresse autorisée, les limites du service SMTP et les journaux Auth.</p>
+<p><strong>Redirection incorrecte</strong> Comparer Site URL et Redirect URLs avec l’URL exacte du navigateur.</p>
+<p><strong>Build Vercel échoué</strong> Lire le premier message d’erreur du journal ; vérifier package-lock.json, racine et npm run build en local.</p>
+<p><strong>Base inaccessible</strong> Vérifier l’état du projet Supabase et les quotas du plan.</p>
+<p><strong>RAPPEL</strong></p>
+<p>Ne partagez pas de jetons, cookies de session, mots de passe, journaux contenant des e-mails réels, ou informations de clients dans un prompt.</p></section>
+<section class="page" id="page-23"><div class="page-label">Page 23 / 24</div><p class="eyebrow">18 / CHECKLIST</p>
+<h2>Votre application est-elle prête ?</h2>
+<p>Utilisez cette liste à chaque étape. Un résultat de prototype n’est pas une certification de sécurité.</p>
+<h3>Prototype personnel</h3>
+<p>Scope du MVP validé : uniquement les fonctions nécessaires.</p>
+<p>Le projet Vite se lance et compile sans erreur.</p>
+<p>La base Supabase est configurée ; RLS testée avec deux comptes.</p>
+<p>Les clés secrètes et fichiers locaux sont absents du dépôt.</p>
+<p>Le dépôt GitHub contient le code et package-lock.json.</p>
+<p>L’URL Vercel autorisée fonctionne sur ordinateur et mobile.</p>
+<p>Les conditions et quotas des plans gratuits sont respectés.</p>
+<h3>Avant tout projet client</h3>
+<p>Hébergement adapté à l’usage commercial et budget confirmé.</p>
+<p>SMTP, validation et récupération de compte opérationnels.</p>
+<p>Accessibilité, tests de sécurité, suivi des erreurs et sauvegardes.</p>
+<p>Données personnelles : collecte minimale, durée de conservation, accès et suppression définis.</p>
+<p>Documentation et procédure de maintenance transmises.</p>
+<p><strong>PROCHAINE ÉTAPE</strong></p>
+<p>Après ce MVP : ajoutez filtres, catégories, dates ou recherche. Une amélioration à la fois, en testant chaque changement.</p></section>
+<section class="page" id="page-24"><div class="page-label">Page 24 / 24</div><p class="eyebrow">RESSOURCES</p>
+<h2>Documentation &amp; accompagnement</h2>
+<p>Liens officiels consultés le 20 décembre 2026. Les offres, interfaces et limites peuvent évoluer.</p>
+<p><strong>ChatGPT — Offre gratuite</strong> <strong><a href="https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq">https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq</a></strong></p>
+<p><strong>GitHub — Offres</strong> <strong><a href="https://github.com/pricing">https://github.com/pricing</a></strong></p>
+<p><strong>GitHub — Créer un dépôt</strong> <strong><a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository">https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository</a></strong></p>
+<p><strong>Vite — Guide</strong> <strong><a href="https://vite.dev/guide/">https://vite.dev/guide/</a></strong></p>
+<p><strong>Supabase — Offres</strong> <strong><a href="https://supabase.com/pricing">https://supabase.com/pricing</a></strong></p>
+<p><strong>Supabase — Row Level Security</strong> <strong><a href="https://supabase.com/docs/guides/database/postgres/row-level-security">https://supabase.com/docs/guides/database/postgres/row-level-security</a></strong></p>
+<p><strong>Supabase — Redirections Auth</strong> <strong><a href="https://supabase.com/docs/guides/auth/redirect-urls">https://supabase.com/docs/guides/auth/redirect-urls</a></strong></p>
+<p><strong>Supabase — SMTP personnalisé</strong> <strong><a href="https://supabase.com/docs/guides/auth/auth-smtp">https://supabase.com/docs/guides/auth/auth-smtp</a></strong></p>
+<p><strong>Vercel — Plan Hobby</strong> <strong><a href="https://vercel.com/docs/plans/hobby">https://vercel.com/docs/plans/hobby</a></strong></p>
+<p><strong>Vercel — Vite</strong> <strong><a href="https://vercel.com/docs/frameworks/frontend/vite">https://vercel.com/docs/frameworks/frontend/vite</a></strong></p>
+<p><strong>Vercel — Variables d’environnement</strong> <strong><a href="https://vercel.com/docs/environment-variables/managing-environment-variables">https://vercel.com/docs/environment-variables/managing-environment-variables</a></strong></p>
+<p><strong><a href="https://webify-app.com">https://webify-app.com</a></strong></p>
+<h3>Webify</h3>
+<p>Webify — Evolvia 5 rue Frantz Fanon, 93100 Montreuil +33 7 59 70 37 78 • WhatsApp +33 7 49 07 22 81</p></section><p><a href="/guide-application-mobile-claude-code">Découvrir l’autre guide Webify</a></p><script src="/js/track.js" defer></script><script>(function(){function copyText(text,button){var done=function(){button.textContent='Copié !';setTimeout(function(){button.textContent='Copier'},2000)};var manual=function(){window.prompt('Copiez ce texte :',text)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,manual)}else{manual()}}document.querySelectorAll('pre').forEach(function(pre){var row=document.createElement('div');row.className='copyrow';var button=document.createElement('button');button.type='button';button.textContent='Copier';button.addEventListener('click',function(){copyText(pre.textContent,button)});row.appendChild(button);pre.parentNode.insertBefore(row,pre)});var link=document.getElementById('copy-link');if(link)link.addEventListener('click',function(){copyText(location.origin+location.pathname,link)});})();</script></main><footer class="wrap">© 2026 Webify — Evolvia · <a href="/">webify-app.com</a></footer></body></html>

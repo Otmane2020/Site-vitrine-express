@@ -93,7 +93,8 @@ app.get('/sitemap.xml', async (req, res) => {
     { loc: `${SITE_URL}/contact.html`, changefreq: 'monthly', priority: '0.6' },
     { loc: `${SITE_URL}/mentions-legales`, changefreq: 'yearly', priority: '0.2' },
     { loc: `${SITE_URL}/blog`, changefreq: 'weekly', priority: '0.7' },
-    { loc: `${SITE_URL}/guide-application-mobile-claude-code`, changefreq: 'monthly', priority: '0.8' }
+    { loc: `${SITE_URL}/guide-application-mobile-claude-code`, changefreq: 'monthly', priority: '0.8' },
+    { loc: `${SITE_URL}/guide-application-web-chatgpt`, changefreq: 'monthly', priority: '0.8' }
   ];
   const articleUrls = slugs.map(slug => ({
     loc: `${SITE_URL}/blog/${slug}`,
@@ -135,7 +136,8 @@ app.get('/llms.txt', async (req, res) => {
 - ${SITE_URL}/mentions-legales — mentions légales (Evolvia)
 - ${SITE_URL}/contact.html — contact et devis
 - ${SITE_URL}/blog — articles et guides
-- ${SITE_URL}/guide-application-mobile-claude-code — guide PDF pour créer une application mobile avec Claude Code
+- ${SITE_URL}/guide-application-mobile-claude-code — guide pour créer une application mobile avec Claude Code
+- ${SITE_URL}/guide-application-web-chatgpt — guide pour créer une application web avec ChatGPT
 
 ## Articles de blog
 ${articleLines}
@@ -143,6 +145,21 @@ ${articleLines}
 });
 
 // extensions: ['html'] → adresses propres (/standard-telephonique-ia sert standard-telephonique-ia.html)
+// Téléchargements sans JavaScript et sans ouverture d'un nouvel onglet.
+const guideDownloads = {
+  'guide-chatgpt': 'webify-guide-application-web-chatgpt.pdf',
+  'guide-claude-code': 'webify-guide-application-mobile-claude-code.pdf'
+};
+app.get('/telecharger/:guide', (req, res, next) => {
+  const name = Object.hasOwn(guideDownloads, req.params.guide) ? guideDownloads[req.params.guide] : null;
+  if (!name) return next();
+  res.download(path.join(__dirname, 'public', 'guides', name), name, err => {
+    if (!err) return;
+    if (res.headersSent) return next(err);
+    // Les hébergeurs peuvent servir les fichiers publics en dehors du runtime.
+    return res.redirect('/guides/' + name);
+  });
+});
 app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'] }));
 
 // Config publique (pixel Meta, etc.)
