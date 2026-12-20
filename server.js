@@ -102,7 +102,11 @@ app.get('/llms.txt', async (req, res) => {
   res.send(
 `# Webify
 
-> Développeur de sites web, d'applications et de projets sur mesure intégrant l'intelligence artificielle (IA, LLM), en France. Devis gratuit, sans engagement.
+> Agence IA et automatisation en France : standard téléphonique IA (répond aux appels 24h/24, prend les rendez-vous, transfère les urgences), agents IA WhatsApp et chat, automatisation des tâches répétitives, prise de rendez-vous et relances automatiques, traitement des emails et documents par l'IA, applications IA sur mesure et sites internet livrés en 48h. Audit IA gratuit, proposition sous 24h, sans engagement.
+
+## Contact
+- Téléphone : 07 59 70 37 78
+- Audit IA gratuit : ${SITE_URL}/contact.html?service=audit-ia
 
 ## Pages principales
 - ${SITE_URL}/ — présentation, offres, FAQ

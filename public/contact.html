@@ -259,9 +259,11 @@ document.getElementById('contactForm').addEventListener('submit', async (e) => {
 <script>
 // Pré-remplit le message selon le service cliqué sur la page d'accueil (?service=...)
 (function () {
-  var labels = { 'site-vitrine': 'un site internet professionnel', 'e-commerce': 'une boutique e-commerce', 'application': 'une application web / SaaS',
-    'seo': 'du référencement (SEO) et de la visibilité IA', 'publicite': 'des campagnes Google Ads / Meta', 'reseaux-sociaux': 'la gestion de mes réseaux sociaux et des vidéos',
-    'automatisation-ia': 'de l\'automatisation / un agent IA', 'avis-google': 'la gestion de mes avis Google' };
+  var labels = { 'audit-ia': 'un audit IA gratuit de mon activité', 'standard-ia': 'un standard téléphonique IA', 'agent-ia': 'un agent IA WhatsApp / chat',
+    'automatisation': 'automatiser des tâches répétitives', 'rdv': 'la prise de rendez-vous et les rappels automatiques', 'relances': 'automatiser mes devis, relances et factures',
+    'documents': 'le traitement automatique de mes emails et documents', 'application': 'une application IA sur mesure', 'site-vitrine': 'un site internet professionnel',
+    'e-commerce': 'une boutique e-commerce', 'seo': 'du référencement (SEO) et de la visibilité IA', 'publicite': 'des campagnes Google Ads / Meta',
+    'reseaux-sociaux': 'la gestion de mes réseaux sociaux et des vidéos', 'automatisation-ia': 'de l\'automatisation / un agent IA', 'avis-google': 'la gestion de mes avis Google' };
   var svc = new URLSearchParams(location.search).get('service');
   var box = document.getElementById('message');
   if (svc && labels[svc] && box && !box.value) box.value = 'Bonjour, je suis intéressé(e) par ' + labels[svc] + '. ';
