@@ -196,6 +196,7 @@ app.get('/llms.txt', async (req, res) => {
 
 ## Contact
 - Téléphone : 07 59 70 37 78
+- Email : contact@webify-app.com
 - Audit IA gratuit : ${SITE_URL}/contact.html?service=audit-ia
 
 ## Pages principales
