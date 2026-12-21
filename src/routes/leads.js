@@ -2,17 +2,10 @@ const express = require('express');
 const router = express.Router();
 const { run } = require('../db');
 const { Resend } = require('resend');
+const { emailShell, escapeHtml } = require('../email-shell');
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 const ADMIN_NOTIFY_EMAIL = process.env.ADMIN_EMAIL || 'oben.rockman@gmail.com';
-
-function escapeHtml(s) {
-  return String(s || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-}
 
 // L'échec d'un email ne doit jamais faire échouer la capture du lead déjà enregistrée en base
 async function sendMailSafe(options) {
@@ -30,36 +23,6 @@ async function sendMailSafe(options) {
   } catch (err) {
     console.error('⚠️  Envoi email échoué (lead conservé quand même):', err.message);
   }
-}
-
-// Wrapper commun — bannière dégradée + carte blanche + pied de page, compatible clients email
-function emailShell({ preheader = '', bodyHtml }) {
-  return `
-  <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${escapeHtml(preheader)}</div>
-  <body style="margin:0;padding:0;background:#f1f5f9;font-family:Arial,Helvetica,sans-serif;">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f1f5f9;padding:32px 16px;">
-      <tr><td align="center">
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.06);">
-          <tr>
-            <td style="background:linear-gradient(135deg,#7c3aed,#ec4899);background-color:#7c3aed;padding:24px 28px;">
-              <table role="presentation" cellpadding="0" cellspacing="0"><tr>
-                <td style="width:34px;height:34px;background:#ffffff;border-radius:9px;text-align:center;vertical-align:middle;font-weight:bold;color:#7c3aed;font-size:16px;">W</td>
-                <td style="padding-left:10px;color:#ffffff;font-size:18px;font-weight:800;">Webify</td>
-              </tr></table>
-            </td>
-          </tr>
-          <tr><td style="padding:28px;">
-            ${bodyHtml}
-          </td></tr>
-          <tr>
-            <td style="padding:18px 28px;background:#f8fafc;border-top:1px solid #e2e8f0;">
-              <p style="margin:0;font-size:12px;color:#94a3b8;">© ${new Date().getFullYear()} Webify — Agence IA et automatisation</p>
-            </td>
-          </tr>
-        </table>
-      </td></tr>
-    </table>
-  </body>`;
 }
 
 function clientConfirmationEmail(name) {

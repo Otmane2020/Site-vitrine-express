@@ -4,6 +4,7 @@ const { v4: uuidv4 } = require('uuid');
 const { run, get, all } = require('../db');
 const { computeTotal } = require('../pricing');
 const { Resend } = require('resend');
+const { emailShell, escapeHtml } = require('../email-shell');
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -91,37 +92,41 @@ router.post('/', async (req, res) => {
       await sendMailSafe({
         to: client_email,
         subject: `Votre commande Webify reçue — Suivi: ${tracking_code}`,
-        html: `
-          <h2>Merci pour votre commande !</h2>
-          <p>Nous avons reçu votre demande pour <strong>${business_name}</strong>.</p>
-          <p><strong>Code de suivi:</strong> ${tracking_code}</p>
-          <p><strong>Livraison prévue:</strong> ${new Date(deadline).toLocaleString('fr-FR')}</p>
-          <p><a href="${trackingUrl}" style="background: #7c3aed; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block;">Suivre ma commande</a></p>
-          <p>Nous vous contacterons au <strong>${client_phone}</strong> pour valider les détails.</p>
-        `
+        html: emailShell({
+          preheader: `Commande reçue — code de suivi ${tracking_code}`,
+          bodyHtml: `
+          <h1 style="margin:0 0 12px;font-size:22px;color:#0a0a0f;">Merci pour votre commande !</h1>
+          <p style="margin:0 0 12px;font-size:15px;line-height:1.6;color:#334155;">Nous avons reçu votre demande pour <strong>${escapeHtml(business_name)}</strong>.</p>
+          <p style="margin:0 0 6px;font-size:15px;color:#334155;"><strong>Code de suivi :</strong> ${escapeHtml(tracking_code)}</p>
+          <p style="margin:0 0 18px;font-size:15px;color:#334155;"><strong>Livraison prévue :</strong> ${new Date(deadline).toLocaleString('fr-FR')}</p>
+          <p style="margin:0 0 18px;"><a href="${trackingUrl}" style="background:#7c3aed;color:#ffffff;padding:12px 22px;text-decoration:none;border-radius:10px;display:inline-block;font-weight:bold;">Suivre ma commande</a></p>
+          <p style="margin:0;font-size:14px;color:#64748b;">Nous vous contacterons au <strong>${escapeHtml(client_phone)}</strong> pour valider les détails.</p>
+        `})
       });
 
       // Email admin — notification nouvelle commande
       await sendMailSafe({
         to: process.env.ADMIN_EMAIL || 'oben.rockman@gmail.com',
         subject: `🆕 Nouvelle commande — ${business_name} (${tracking_code})`,
-        html: `
-          <h2>Nouvelle commande reçue</h2>
+        html: emailShell({
+          preheader: `Nouvelle commande — ${business_name}`,
+          bodyHtml: `
+          <h1 style="margin:0 0 16px;font-size:20px;color:#0a0a0f;">Nouvelle commande reçue</h1>
           <table style="border-collapse:collapse;width:100%;font-family:sans-serif;font-size:14px">
-            <tr><td style="padding:8px;font-weight:bold;background:#f3f4f6">Client</td><td style="padding:8px">${client_name}</td></tr>
-            <tr><td style="padding:8px;font-weight:bold;background:#f3f4f6">Email</td><td style="padding:8px"><a href="mailto:${client_email}">${client_email}</a></td></tr>
-            <tr><td style="padding:8px;font-weight:bold;background:#f3f4f6">Téléphone</td><td style="padding:8px"><a href="tel:${client_phone}">${client_phone}</a></td></tr>
-            <tr><td style="padding:8px;font-weight:bold;background:#f3f4f6">Entreprise</td><td style="padding:8px">${business_name}</td></tr>
-            <tr><td style="padding:8px;font-weight:bold;background:#f3f4f6">Secteur</td><td style="padding:8px">${business_type || '—'}</td></tr>
-            <tr><td style="padding:8px;font-weight:bold;background:#f3f4f6">Description</td><td style="padding:8px">${description}</td></tr>
+            <tr><td style="padding:8px;font-weight:bold;background:#f3f4f6">Client</td><td style="padding:8px">${escapeHtml(client_name)}</td></tr>
+            <tr><td style="padding:8px;font-weight:bold;background:#f3f4f6">Email</td><td style="padding:8px"><a href="mailto:${escapeHtml(client_email)}">${escapeHtml(client_email)}</a></td></tr>
+            <tr><td style="padding:8px;font-weight:bold;background:#f3f4f6">Téléphone</td><td style="padding:8px"><a href="tel:${escapeHtml(client_phone)}">${escapeHtml(client_phone)}</a></td></tr>
+            <tr><td style="padding:8px;font-weight:bold;background:#f3f4f6">Entreprise</td><td style="padding:8px">${escapeHtml(business_name)}</td></tr>
+            <tr><td style="padding:8px;font-weight:bold;background:#f3f4f6">Secteur</td><td style="padding:8px">${escapeHtml(business_type || '—')}</td></tr>
+            <tr><td style="padding:8px;font-weight:bold;background:#f3f4f6">Description</td><td style="padding:8px">${escapeHtml(description)}</td></tr>
             <tr><td style="padding:8px;font-weight:bold;background:#f3f4f6">Montant</td><td style="padding:8px"><strong>${total}€</strong></td></tr>
-            <tr><td style="padding:8px;font-weight:bold;background:#f3f4f6">Code suivi</td><td style="padding:8px">${tracking_code}</td></tr>
-            <tr><td style="padding:8px;font-weight:bold;background:#f3f4f6">Domaine</td><td style="padding:8px">${domain_choice || '—'}${domain_name ? ' — ' + domain_name : ''}</td></tr>
+            <tr><td style="padding:8px;font-weight:bold;background:#f3f4f6">Code suivi</td><td style="padding:8px">${escapeHtml(tracking_code)}</td></tr>
+            <tr><td style="padding:8px;font-weight:bold;background:#f3f4f6">Domaine</td><td style="padding:8px">${escapeHtml(domain_choice || '—')}${domain_name ? ' — ' + escapeHtml(domain_name) : ''}</td></tr>
             <tr><td style="padding:8px;font-weight:bold;background:#f3f4f6">Livraison</td><td style="padding:8px">${new Date(deadline).toLocaleString('fr-FR')}</td></tr>
           </table>
           <br>
           <a href="${adminUrl}" style="background:#7c3aed;color:white;padding:12px 24px;text-decoration:none;border-radius:6px;display:inline-block;font-weight:bold">Ouvrir l'admin</a>
-        `
+        `})
       });
     } catch (emailErr) {
       console.warn('Email non envoyé (non bloquant):', emailErr.message);
