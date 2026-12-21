@@ -3,6 +3,8 @@
 (function () {
   try {
     if (navigator.webdriver) return;
+    // Appareil de l'admin (posé par /admin) : ses visites ne comptent pas
+    try { if (localStorage.getItem('wf_internal')) return; } catch (e) {}
     var rand = function () { return Math.random().toString(36).slice(2) + Date.now().toString(36); };
     var store = function (s, k) { try { var v = s.getItem(k); if (!v) { v = rand(); s.setItem(k, v); } return v; } catch (e) { return null; } };
     var params = new URLSearchParams(location.search);
@@ -46,6 +48,7 @@
       var h = a.getAttribute('href');
       var kind = /^tel:/.test(h) ? 'appel' : /wa\.me|api\.whatsapp/.test(h) ? 'whatsapp' : /^mailto:/.test(h) ? 'email' : /\/contact(\.html)?([?#]|$)/.test(h) ? 'devis' : '';
       if (!kind || navigator.webdriver) return;
+      try { if (localStorage.getItem('wf_internal')) return; } catch (e) {}
       var body = JSON.stringify({ kind: kind, path: location.pathname, source: src });
       if (navigator.sendBeacon) navigator.sendBeacon('/api/click', new Blob([body], { type: 'application/json' }));
       else fetch('/api/click', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true });

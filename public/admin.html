@@ -195,7 +195,8 @@
           <div class="stat-card"><div class="stat-label"><i data-icon="trending-up" data-size="14"></i> Chiffre d'affaires</div><div class="stat-value" id="stat-revenue">—</div></div>
           <div class="stat-card" style="cursor:pointer" onclick="showSection('leads')"><div class="stat-label"><i data-icon="send" data-size="14"></i> Demandes de devis</div><div class="stat-value" id="stat-leads">—</div></div>
         </div>
-        <h2 style="font-size:1.05rem;font-weight:700;margin-bottom:14px">Visites du site</h2>
+        <h2 style="font-size:1.05rem;font-weight:700;margin-bottom:4px">Visites du site</h2>
+        <p id="visitsHidden" style="font-size:.8rem;color:var(--muted);margin-bottom:14px"></p>
         <div class="stats-grid" style="margin-bottom:16px">
           <div class="stat-card"><div class="stat-label">Aujourd'hui</div><div class="stat-value" id="v-today">—</div><div style="font-size:.78rem;color:var(--muted)" id="v-today-u"></div></div>
           <div class="stat-card"><div class="stat-label">7 derniers jours</div><div class="stat-value" id="v-week">—</div><div style="font-size:.78rem;color:var(--muted)" id="v-week-u"></div></div>
@@ -209,6 +210,7 @@
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:28px">
           <div class="table-wrap" style="padding:18px"><div style="font-size:.85rem;font-weight:600;margin-bottom:10px">Pages les plus vues (30 j)</div><div id="visitsPages"></div></div>
           <div class="table-wrap" style="padding:18px"><div style="font-size:.85rem;font-weight:600;margin-bottom:10px">D'où viennent les visiteurs (30 j)</div><div id="visitsSources"></div></div>
+          <div class="table-wrap" style="padding:18px"><div style="font-size:.85rem;font-weight:600;margin-bottom:10px">Pays des visiteurs (30 j)</div><div id="visitsCountries"></div></div>
           <div class="table-wrap" style="padding:18px"><div style="font-size:.85rem;font-weight:600;margin-bottom:10px">Clics de contact (30 j)</div><div id="contactClicks"></div></div>
         </div>
         <h2 style="font-size:1.05rem;font-weight:700;margin-bottom:14px">Derniers devis</h2>
@@ -395,6 +397,12 @@ async function loadOrders() {
 // VISITES
 async function loadVisits() {
   let v;
+  // Cet appareil est le tien : on ne compte plus ses visites, passées et futures
+  try {
+    localStorage.setItem('wf_internal', '1');
+    const vid = localStorage.getItem('wf_vid');
+    if (vid) await fetch('/api/admin/exclude-me', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ visitor_id: vid }) });
+  } catch {}
   try { v = await (await fetch('/api/admin/visits')).json(); } catch { return; }
   const s = v.summary;
   if (!s) { document.getElementById('visitsChart').innerHTML = '<span style="color:var(--muted);font-size:.85rem">Statistiques indisponibles</span>'; return; }
@@ -418,6 +426,11 @@ async function loadVisits() {
     : '<span style="color:var(--muted);font-size:.85rem">Pas encore de données</span>';
   document.getElementById('visitsPages').innerHTML = list(v.pages, 'path', 'views', 'vues');
   document.getElementById('visitsSources').innerHTML = list(v.sources, 'source', 'visitors', 'visiteurs');
+  let names; try { names = new Intl.DisplayNames(['fr'], { type: 'region' }); } catch {}
+  const country = c => { try { return c ? (names ? names.of(c) : c) : 'Inconnu'; } catch { return c; } };
+  document.getElementById('visitsCountries').innerHTML = list((v.countries || []).map(c => ({ ...c, country: country(c.country) })), 'country', 'visitors', 'visiteurs');
+  const h = v.hidden || {};
+  document.getElementById('visitsHidden').textContent = `Non comptés sur 30 jours : ${h.mine || 0} de tes appareils, ${h.bots || 0} robots probables. Ouvre cet admin sur ton téléphone pour l'exclure aussi.`;
   try {
     const labels = { appel: 'Appeler', whatsapp: 'WhatsApp', email: 'Email', devis: 'Bouton devis / audit' };
     const clicks = await (await fetch('/api/admin/clicks')).json();

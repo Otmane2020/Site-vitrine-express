@@ -180,11 +180,27 @@ router.get('/leads', requireAdmin, async (req, res) => {
   }
 });
 
+// Visites utiles : sans les appareils de l'admin ni les robots probables, avec la vraie source.
+// Robot probable = une seule page vue, sans provenance, depuis la Chine ou Singapour.
+// Rien n'est supprimé de page_views, le tri se fait ici.
+const VISITS_CTE = `WITH v AS (
+    SELECT visitor_id,
+      visitor_id IN (SELECT visitor_id FROM excluded_visitors) AS mine,
+      (COUNT(*) = 1 AND MAX(COALESCE(referrer, '')) = '' AND MAX(country) IN ('CN', 'SG')) AS bot
+    FROM page_views GROUP BY visitor_id
+  ), pv AS (
+    SELECT p.path, p.visitor_id, p.country, p.created_at,
+      CASE WHEN p.source ~* 'chatgpt|openai|perplexity|claude|gemini|tiktok' AND p.referrer ~* 'tiktok[.]' THEN 'tiktok'
+           WHEN p.source ~* 'chatgpt|openai|perplexity|claude|gemini' AND p.referrer ~* '(facebook|instagram)[.]' THEN 'facebook/instagram'
+           ELSE p.source END AS source
+    FROM page_views p JOIN v USING (visitor_id) WHERE NOT v.mine AND NOT v.bot
+  )`;
+
 // GET /api/admin/visits — statistiques de visites (balise public/js/track.js, Postgres/Neon)
 router.get('/visits', requireAdmin, async (req, res) => {
   try {
-    const [summary, daily, pages, sources] = await Promise.all([
-      get(`SELECT
+    const [summary, daily, pages, sources, countries, hidden] = await Promise.all([
+      get(`${VISITS_CTE} SELECT
         COUNT(*) FILTER (WHERE created_at >= date_trunc('day', now())) AS today,
         COUNT(DISTINCT visitor_id) FILTER (WHERE created_at >= date_trunc('day', now())) AS today_visitors,
         COUNT(*) FILTER (WHERE created_at >= now() - interval '7 days') AS week,
@@ -192,21 +208,35 @@ router.get('/visits', requireAdmin, async (req, res) => {
         COUNT(*) FILTER (WHERE created_at >= now() - interval '30 days') AS month,
         COUNT(DISTINCT visitor_id) FILTER (WHERE created_at >= now() - interval '30 days') AS month_visitors,
         COUNT(*) AS total
-        FROM page_views`),
-      all(`SELECT to_char(d, 'YYYY-MM-DD') AS day,
-          COALESCE((SELECT COUNT(*) FROM page_views p WHERE p.created_at >= d AND p.created_at < d + interval '1 day'), 0) AS views,
-          COALESCE((SELECT COUNT(DISTINCT visitor_id) FROM page_views p WHERE p.created_at >= d AND p.created_at < d + interval '1 day'), 0) AS visitors
+        FROM pv`),
+      all(`${VISITS_CTE} SELECT to_char(d, 'YYYY-MM-DD') AS day, COUNT(pv.visitor_id) AS views, COUNT(DISTINCT pv.visitor_id) AS visitors
         FROM generate_series(date_trunc('day', now()) - interval '13 days', date_trunc('day', now()), interval '1 day') AS d
-        ORDER BY d`),
-      all(`SELECT path, COUNT(*) AS views FROM page_views WHERE created_at >= now() - interval '30 days' GROUP BY path ORDER BY views DESC LIMIT 8`),
-      all(`SELECT source, COUNT(DISTINCT visitor_id) AS visitors FROM page_views WHERE created_at >= now() - interval '30 days' AND source <> 'interne' GROUP BY source ORDER BY visitors DESC LIMIT 8`)
+        LEFT JOIN pv ON pv.created_at >= d AND pv.created_at < d + interval '1 day'
+        GROUP BY d ORDER BY d`),
+      all(`${VISITS_CTE} SELECT path, COUNT(*) AS views FROM pv WHERE created_at >= now() - interval '30 days' GROUP BY path ORDER BY views DESC LIMIT 8`),
+      all(`${VISITS_CTE} SELECT source, COUNT(DISTINCT visitor_id) AS visitors FROM pv WHERE created_at >= now() - interval '30 days' AND source <> 'interne' GROUP BY source ORDER BY visitors DESC LIMIT 8`),
+      all(`${VISITS_CTE} SELECT COALESCE(country, '') AS country, COUNT(DISTINCT visitor_id) AS visitors FROM pv WHERE created_at >= now() - interval '30 days' GROUP BY 1 ORDER BY visitors DESC LIMIT 8`),
+      get(`${VISITS_CTE} SELECT COUNT(DISTINCT p.visitor_id) FILTER (WHERE v.mine) AS mine, COUNT(DISTINCT p.visitor_id) FILTER (WHERE v.bot AND NOT v.mine) AS bots
+        FROM page_views p JOIN v USING (visitor_id) WHERE p.created_at >= now() - interval '30 days'`)
     ]);
     // COUNT() renvoie des bigint (chaînes) : on convertit les nombres
     const num = o => Object.fromEntries(Object.entries(o || {}).map(([k, v]) => [k, typeof v === 'string' && /^\d+$/.test(v) ? Number(v) : v]));
-    res.json({ summary: num(summary), daily: daily.map(num), pages: pages.map(num), sources: sources.map(num) });
+    res.json({ summary: num(summary), daily: daily.map(num), pages: pages.map(num), sources: sources.map(num), countries: countries.map(num), hidden: num(hidden) });
   } catch (err) {
     console.error('❌ Admin visits:', err.message);
-    res.json({ summary: null, daily: [], pages: [], sources: [], error: 'Statistiques indisponibles' });
+    res.json({ summary: null, daily: [], pages: [], sources: [], countries: [], hidden: {}, error: 'Statistiques indisponibles' });
+  }
+});
+
+// POST /api/admin/exclude-me — cet appareil est celui de l'admin : ses visites ne comptent plus
+router.post('/exclude-me', requireAdmin, async (req, res) => {
+  const id = String((req.body && req.body.visitor_id) || '').slice(0, 64);
+  try {
+    if (id) await run('INSERT INTO excluded_visitors (visitor_id) VALUES (?) ON CONFLICT DO NOTHING', [id]);
+    res.json({ success: true });
+  } catch (err) {
+    console.error('❌ Exclude:', err.message);
+    res.status(500).json({ error: 'Erreur serveur' });
   }
 });
 

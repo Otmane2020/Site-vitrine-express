@@ -210,6 +210,7 @@ async function initNeon() {
     `CREATE TABLE IF NOT EXISTS order_events (id SERIAL PRIMARY KEY, order_id TEXT NOT NULL REFERENCES orders(id), status TEXT NOT NULL, message TEXT, created_at TIMESTAMPTZ DEFAULT now())`,
     `CREATE TABLE IF NOT EXISTS leads (id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL, phone TEXT, business TEXT NOT NULL, source TEXT DEFAULT 'direct', created_at TIMESTAMPTZ DEFAULT now())`,
     `CREATE TABLE IF NOT EXISTS page_views (id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY, path TEXT NOT NULL, referrer TEXT, source TEXT, visitor_id TEXT, session_id TEXT, country TEXT, device TEXT, created_at TIMESTAMPTZ DEFAULT now())`,
+    `CREATE TABLE IF NOT EXISTS excluded_visitors (visitor_id TEXT PRIMARY KEY, created_at TIMESTAMPTZ DEFAULT now())`,
     `CREATE TABLE IF NOT EXISTS contact_clicks (id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY, kind TEXT NOT NULL, path TEXT, source TEXT, created_at TIMESTAMPTZ DEFAULT now())`,
     `CREATE TABLE IF NOT EXISTS admins (id SERIAL PRIMARY KEY, email TEXT UNIQUE NOT NULL, password TEXT NOT NULL, created_at TIMESTAMPTZ DEFAULT now())`
   ];

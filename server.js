@@ -250,7 +250,14 @@ app.get('/api/config', (req, res) => {
 
 // Balise de suivi des visites (public/js/track.js) → table page_views
 const BOT_RE = /bot|crawl|spider|slurp|preview|monitor|headless|lighthouse|vercel|curl|wget|python|axios|node-fetch/i;
+const AI_RE = /chatgpt|openai|perplexity|claude|gemini/i;
 function sourceFrom(referrer, utm) {
+  // Un lien copié depuis ChatGPT garde utm_source=chatgpt.com : si le visiteur
+  // arrive en fait d'un réseau social, c'est le réseau qui compte.
+  if (utm && AI_RE.test(utm)) {
+    if (/tiktok\./i.test(referrer || '')) return 'tiktok';
+    if (/facebook\.|instagram\./i.test(referrer || '')) return 'facebook/instagram';
+  }
   if (utm) return String(utm).toLowerCase().slice(0, 60);
   if (!referrer) return 'direct';
   try {
@@ -258,6 +265,7 @@ function sourceFrom(referrer, utm) {
     if (host.endsWith('webify-app.com')) return 'interne';
     if (/google\./.test(host)) return 'google';
     if (/facebook|fb\.|instagram|l\.messenger/.test(host)) return 'facebook/instagram';
+    if (/tiktok\./.test(host)) return 'tiktok';
     if (/bing\./.test(host)) return 'bing';
     if (/linkedin/.test(host)) return 'linkedin';
     if (/chatgpt|openai|perplexity|claude|gemini/.test(host)) return 'IA (' + host + ')';
@@ -269,6 +277,7 @@ app.post('/api/track', express.text({ type: '*/*' }), async (req, res) => {
   try {
     const ua = req.get('user-agent') || '';
     if (BOT_RE.test(ua)) return;
+    if (req.session && req.session.admin) return; // visites de l'admin
     const b = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
     const path = String(b.path || '/').slice(0, 300);
     if (path.startsWith('/admin')) return;
@@ -289,7 +298,7 @@ const CLICK_KINDS = ['appel', 'whatsapp', 'email', 'devis'];
 app.post('/api/click', async (req, res) => {
   try {
     const b = req.body || {};
-    if (!BOT_RE.test(req.get('user-agent') || '') && CLICK_KINDS.includes(b.kind)) {
+    if (!(req.session && req.session.admin) && !BOT_RE.test(req.get('user-agent') || '') && CLICK_KINDS.includes(b.kind)) {
       const { run } = require('./src/db');
       await run('INSERT INTO contact_clicks (kind, path, source) VALUES (?, ?, ?)',
         [b.kind, String(b.path || '/').slice(0, 300), String(b.source || 'direct').slice(0, 60)]);
