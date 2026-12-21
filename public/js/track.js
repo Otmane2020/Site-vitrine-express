@@ -46,7 +46,7 @@
       var a = e.target.closest && e.target.closest('a[href]');
       if (!a) return;
       var h = a.getAttribute('href');
-      var kind = /^tel:/.test(h) ? 'appel' : /wa\.me|api\.whatsapp/.test(h) ? 'whatsapp' : /^mailto:/.test(h) ? 'email' : /\/contact(\.html)?([?#]|$)/.test(h) ? 'devis' : '';
+      var kind = /^tel:/.test(h) ? 'appel' : /wa\.me|api\.whatsapp/.test(h) ? 'whatsapp' : /^mailto:/.test(h) ? 'email' : /\/contact(\.html)?([?#]|$)|^#audit$/.test(h) ? 'devis' : '';
       if (!kind || navigator.webdriver) return;
       try { if (localStorage.getItem('wf_internal')) return; } catch (e) {}
       var body = JSON.stringify({ kind: kind, path: location.pathname, source: src });
