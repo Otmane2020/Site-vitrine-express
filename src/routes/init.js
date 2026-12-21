@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 
 // GET /api/init?token=secret - Initialiser les tables (Supabase SQL Editor)
-router.get('/', async (req, res) => {
+router.get('/', require('../requireAdmin'), async (req, res) => {
   const token = req.query.token;
   if (token !== 'init-webify-2024') {
     return res.status(403).json({ error: 'Invalid token' });

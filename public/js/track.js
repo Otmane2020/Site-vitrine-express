@@ -22,3 +22,33 @@
     }
   } catch (e) {}
 })();
+
+// Clics de contact (appel, WhatsApp, email, bouton devis) → /api/click
+(function () {
+  var src = '';
+  try {
+    var p = new URLSearchParams(location.search);
+    var ref = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : '';
+    var found = p.get('utm_source') || (p.get('gclid') ? 'google-ads' : p.get('fbclid') ? 'facebook' : '') ||
+      (ref && ref !== location.hostname.replace(/^www\./, '') ? ref : '');
+    // Première source de la session, pour savoir d'où vient chaque devis
+    src = sessionStorage.getItem('wf_src') || found || 'direct';
+    sessionStorage.setItem('wf_src', src);
+  } catch (e) { src = src || 'direct'; }
+  window.wfLeadSource = function () {
+    return ('contact · ' + src).slice(0, 100);
+  };
+
+  document.addEventListener('click', function (e) {
+    try {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var h = a.getAttribute('href');
+      var kind = /^tel:/.test(h) ? 'appel' : /wa\.me|api\.whatsapp/.test(h) ? 'whatsapp' : /^mailto:/.test(h) ? 'email' : /\/contact(\.html)?([?#]|$)/.test(h) ? 'devis' : '';
+      if (!kind || navigator.webdriver) return;
+      var body = JSON.stringify({ kind: kind, path: location.pathname, source: src });
+      if (navigator.sendBeacon) navigator.sendBeacon('/api/click', new Blob([body], { type: 'application/json' }));
+      else fetch('/api/click', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true });
+    } catch (err) {}
+  }, true);
+})();

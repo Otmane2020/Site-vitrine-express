@@ -1,7 +1,16 @@
 const express = require('express');
 const router = express.Router();
 const axios = require('axios');
+const crypto = require('crypto');
 const { supabase } = require('../supabaseClient');
+const requireAdmin = require('../requireAdmin');
+
+// Toutes ces routes pilotent le compte Google Ads : admin connecté obligatoire.
+// Pour les pages ouvertes dans le navigateur, on renvoie vers la connexion.
+router.use((req, res, next) => {
+  if (!(req.session && req.session.admin) && ['/auth', '/callback'].includes(req.path)) return res.redirect('/admin');
+  requireAdmin(req, res, next);
+});
 
 const GOOGLE_OAUTH_URL = 'https://oauth2.googleapis.com/token';
 const ADS_API_VERSION = 'v25';
@@ -70,23 +79,32 @@ router.get('/auth', (req, res) => {
     return res.status(500).json({ error: 'Google OAuth non configuré. Vérifie les variables d\'environnement.' });
   }
 
+  const state = crypto.randomBytes(16).toString('hex');
+  req.session.oauthState = state;
+
   const authUrl = `https://accounts.google.com/o/oauth2/v2/auth?` +
     `client_id=${clientId}&` +
     `redirect_uri=${encodeURIComponent(redirectUri)}&` +
     `response_type=code&` +
     `scope=${encodeURIComponent(scope)}&` +
     `access_type=offline&` +
-    `prompt=consent`;
+    `prompt=consent&` +
+    `state=${state}`;
 
   res.redirect(authUrl);
 });
 
 // ── STEP 2: Récupérer le token après redirection — stocké côté serveur uniquement ──
 router.get('/callback', async (req, res) => {
-  const { code, error } = req.query;
+  const { code, error, state } = req.query;
+  const expected = req.session.oauthState;
+  req.session.oauthState = null;
 
   if (error) {
     return res.redirect(`/connect?error=${encodeURIComponent(error)}`);
+  }
+  if (!expected || state !== expected) {
+    return res.redirect(`/connect?error=${encodeURIComponent('Session expirée, relancez la connexion')}`);
   }
   if (!code) {
     return res.redirect(`/connect?error=${encodeURIComponent('Code d\'autorisation manquant')}`);

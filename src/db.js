@@ -210,6 +210,7 @@ async function initNeon() {
     `CREATE TABLE IF NOT EXISTS order_events (id SERIAL PRIMARY KEY, order_id TEXT NOT NULL REFERENCES orders(id), status TEXT NOT NULL, message TEXT, created_at TIMESTAMPTZ DEFAULT now())`,
     `CREATE TABLE IF NOT EXISTS leads (id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL, phone TEXT, business TEXT NOT NULL, source TEXT DEFAULT 'direct', created_at TIMESTAMPTZ DEFAULT now())`,
     `CREATE TABLE IF NOT EXISTS page_views (id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY, path TEXT NOT NULL, referrer TEXT, source TEXT, visitor_id TEXT, session_id TEXT, country TEXT, device TEXT, created_at TIMESTAMPTZ DEFAULT now())`,
+    `CREATE TABLE IF NOT EXISTS contact_clicks (id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY, kind TEXT NOT NULL, path TEXT, source TEXT, created_at TIMESTAMPTZ DEFAULT now())`,
     `CREATE TABLE IF NOT EXISTS admins (id SERIAL PRIMARY KEY, email TEXT UNIQUE NOT NULL, password TEXT NOT NULL, created_at TIMESTAMPTZ DEFAULT now())`
   ];
   for (const q of stmts) await neonSql.query(q);
@@ -254,6 +255,11 @@ async function initDb() {
     source TEXT DEFAULT 'direct', created_at TEXT DEFAULT (datetime('now'))
   )`);
 
+  await run(`CREATE TABLE IF NOT EXISTS contact_clicks (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL,
+    path TEXT, source TEXT, created_at TEXT DEFAULT (datetime('now'))
+  )`);
+
   await run(`CREATE TABLE IF NOT EXISTS admins (
     id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT UNIQUE NOT NULL,
     password TEXT NOT NULL, created_at TEXT DEFAULT (datetime('now'))
@@ -262,10 +268,10 @@ async function initDb() {
   const adminRow = await get('SELECT COUNT(*) as c FROM admins', []);
   if (!adminRow || adminRow.c === 0) {
     const email = process.env.ADMIN_EMAIL || 'admin@example.com';
-    const password = process.env.ADMIN_PASSWORD || 'admin123';
+    const password = process.env.ADMIN_PASSWORD || require('crypto').randomBytes(12).toString('hex');
     const hash = bcrypt.hashSync(password, 10);
     await run('INSERT INTO admins (email, password) VALUES (?, ?)', [email, hash]);
-    console.log(`👤 Admin créé: ${email}`);
+    console.log(`👤 Admin créé: ${email}${process.env.ADMIN_PASSWORD ? '' : ' (mot de passe local : ' + password + ')'}`);
   }
 
   console.log('🗄️  Base de données SQLite initialisée');

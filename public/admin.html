@@ -209,6 +209,7 @@
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:28px">
           <div class="table-wrap" style="padding:18px"><div style="font-size:.85rem;font-weight:600;margin-bottom:10px">Pages les plus vues (30 j)</div><div id="visitsPages"></div></div>
           <div class="table-wrap" style="padding:18px"><div style="font-size:.85rem;font-weight:600;margin-bottom:10px">D'où viennent les visiteurs (30 j)</div><div id="visitsSources"></div></div>
+          <div class="table-wrap" style="padding:18px"><div style="font-size:.85rem;font-weight:600;margin-bottom:10px">Clics de contact (30 j)</div><div id="contactClicks"></div></div>
         </div>
         <h2 style="font-size:1.05rem;font-weight:700;margin-bottom:14px">Derniers devis</h2>
         <div class="table-wrap" id="recentLeadsTable" style="margin-bottom:28px"></div>
@@ -417,6 +418,11 @@ async function loadVisits() {
     : '<span style="color:var(--muted);font-size:.85rem">Pas encore de données</span>';
   document.getElementById('visitsPages').innerHTML = list(v.pages, 'path', 'views', 'vues');
   document.getElementById('visitsSources').innerHTML = list(v.sources, 'source', 'visitors', 'visiteurs');
+  try {
+    const labels = { appel: 'Appeler', whatsapp: 'WhatsApp', email: 'Email', devis: 'Bouton devis / audit' };
+    const clicks = await (await fetch('/api/admin/clicks')).json();
+    document.getElementById('contactClicks').innerHTML = list(clicks.map(c => ({ ...c, kind: labels[c.kind] || c.kind })), 'kind', 'clicks', 'clics');
+  } catch {}
 }
 
 // DEVIS (LEADS)
@@ -429,21 +435,21 @@ function renderLeads(leads, containerId) {
   el.innerHTML = `
     <div class="table-scroll">
     <table>
-      <thead><tr><th>Reçu le</th><th>Nom</th><th>Contact</th><th>Secteur</th><th>Source</th><th></th></tr></thead>
+      <thead><tr><th>Reçu le</th><th>Nom</th><th>Contact</th><th>Demande</th><th>Source</th><th></th></tr></thead>
       <tbody>
         ${leads.map(l => `
           <tr>
             <td style="font-size:.82rem;white-space:nowrap">${fmt(l.created_at)}</td>
             <td style="font-weight:600">${esc(l.name)}</td>
             <td>
-              <div><a href="mailto:${esc(l.email)}" style="color:var(--purple)">${esc(l.email)}</a></div>
+              ${l.email ? `<div><a href="mailto:${esc(l.email)}" style="color:var(--purple)">${esc(l.email)}</a></div>` : ''}
               <div style="font-size:.8rem">${l.phone ? `<a href="tel:${esc(l.phone)}" style="color:var(--muted)">${esc(l.phone)}</a>` : '<span style="color:var(--muted)">—</span>'}</div>
             </td>
             <td>${esc(l.business)}</td>
             <td><span class="status-badge status-review">${esc(l.source || 'direct')}</span></td>
             <td style="white-space:nowrap">
               ${l.phone ? `<a class="btn btn-outline btn-sm" href="tel:${esc(l.phone)}">Appeler</a>` : ''}
-              <a class="btn btn-outline btn-sm" href="mailto:${esc(l.email)}?subject=${encodeURIComponent('Votre devis Webify')}">Email</a>
+              ${l.email ? `<a class="btn btn-outline btn-sm" href="mailto:${esc(l.email)}?subject=${encodeURIComponent('Votre devis Webify')}">Email</a>` : ''}
             </td>
           </tr>`).join('')}
       </tbody>

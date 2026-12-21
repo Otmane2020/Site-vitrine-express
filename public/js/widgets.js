@@ -1,7 +1,11 @@
 /* Bouton flottant WhatsApp — partagé sur toutes les pages qui incluent ce script */
 (function () {
   const WHATSAPP_NUMBER = '33749072281';
-  const WHATSAPP_MSG = encodeURIComponent("Bonjour, j'ai une question sur la création de mon site vitrine.");
+  const WHATSAPP_MSG = encodeURIComponent(
+    /landing-ads|commander/.test(location.pathname)
+      ? "Bonjour, je souhaite un devis pour mon site internet."
+      : "Bonjour, je souhaite un audit IA gratuit pour mon entreprise."
+  );
 
   const style = document.createElement('style');
   style.textContent = `

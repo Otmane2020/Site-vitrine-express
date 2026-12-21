@@ -284,6 +284,22 @@ app.post('/api/track', express.text({ type: '*/*' }), async (req, res) => {
   }
 });
 
+// Clics de contact (public/js/track.js) → table contact_clicks
+const CLICK_KINDS = ['appel', 'whatsapp', 'email', 'devis'];
+app.post('/api/click', async (req, res) => {
+  try {
+    const b = req.body || {};
+    if (!BOT_RE.test(req.get('user-agent') || '') && CLICK_KINDS.includes(b.kind)) {
+      const { run } = require('./src/db');
+      await run('INSERT INTO contact_clicks (kind, path, source) VALUES (?, ?, ?)',
+        [b.kind, String(b.path || '/').slice(0, 300), String(b.source || 'direct').slice(0, 60)]);
+    }
+  } catch (err) {
+    console.error('⚠️  Click:', err.message);
+  }
+  res.status(204).end();
+});
+
 // Ping de santé : appelé toutes les 5 min par un cron Neon (fonction "webifyping")
 // pour que la base Supabase ne se mette pas en veille.
 app.get('/api/health', async (req, res) => {

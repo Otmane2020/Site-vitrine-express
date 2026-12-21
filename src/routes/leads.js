@@ -53,7 +53,7 @@ function emailShell({ preheader = '', bodyHtml }) {
           </td></tr>
           <tr>
             <td style="padding:18px 28px;background:#f8fafc;border-top:1px solid #e2e8f0;">
-              <p style="margin:0;font-size:12px;color:#94a3b8;">© ${new Date().getFullYear()} Webify — Sites vitrine pro en 48h, payez quand c'est prêt.</p>
+              <p style="margin:0;font-size:12px;color:#94a3b8;">© ${new Date().getFullYear()} Webify — Agence IA et automatisation</p>
             </td>
           </tr>
         </table>
@@ -68,7 +68,7 @@ function clientConfirmationEmail(name) {
     bodyHtml: `
       <div style="display:inline-flex;align-items:center;gap:6px;background:#f5f3ff;color:#7c3aed;font-size:13px;font-weight:700;padding:6px 14px;border-radius:100px;margin-bottom:16px;">✓ Demande reçue</div>
       <h1 style="margin:0 0 12px;font-size:22px;color:#0a0a0f;">Merci ${escapeHtml(name)} !</h1>
-      <p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#334155;">Votre demande de devis pour un site vitrine a bien été enregistrée.</p>
+      <p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#334155;">Votre demande a bien été enregistrée.</p>
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f5f3ff;border-radius:12px;margin-bottom:20px;">
         <tr><td style="padding:16px 18px;">
           <p style="margin:0;font-size:14px;color:#5b21b6;font-weight:700;">Prochaine étape</p>
@@ -93,9 +93,9 @@ function adminNotificationEmail({ name, email, phone, business, source }) {
       <h1 style="margin:0 0 16px;font-size:20px;color:#0a0a0f;">${escapeHtml(name)} — ${escapeHtml(business)}</h1>
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:20px;">
         ${row('Nom', escapeHtml(name))}
-        ${row('Email', `<a href="mailto:${escapeHtml(email)}" style="color:#7c3aed;">${escapeHtml(email)}</a>`)}
+        ${row('Email', email ? `<a href="mailto:${escapeHtml(email)}" style="color:#7c3aed;">${escapeHtml(email)}</a>` : 'Non renseigné')}
         ${row('Téléphone', phone ? `<a href="tel:${escapeHtml(phone)}" style="color:#7c3aed;">${escapeHtml(phone)}</a>` : 'Non renseigné')}
-        ${row('Secteur', escapeHtml(business))}
+        ${row('Demande', escapeHtml(business))}
         ${row('Source', escapeHtml(source))}
         ${row('Reçu le', new Date().toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short' }))}
       </table>
@@ -107,13 +107,24 @@ function adminNotificationEmail({ name, email, phone, business, source }) {
 // POST /api/leads — Capture lead depuis annonces
 router.post('/', async (req, res) => {
   try {
-    const { name, email, phone, business, source } = req.body;
+    const clean = (v, max) => String(v == null ? '' : v).trim().slice(0, max);
+    const b = req.body || {};
+    const name = clean(b.name, 120);
+    // Colonne email NOT NULL en base : chaîne vide quand le client ne laisse que son téléphone
+    const email = clean(b.email, 200);
+    const phone = clean(b.phone, 40);
+    const business = clean(b.business, 2000);
+    const source = clean(b.source, 100) || 'direct';
 
-    if (!name || !email || !business) {
+    if (!name || !business || (!email && !phone)) {
       return res.status(400).json({ error: 'Champs requis manquants' });
     }
 
-    if (!email.includes('@')) {
+    if (phone && !email && phone.replace(/\D/g, '').length < 8) {
+      return res.status(400).json({ error: 'Téléphone invalide' });
+    }
+
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return res.status(400).json({ error: 'Email invalide' });
     }
 
@@ -123,13 +134,13 @@ router.post('/', async (req, res) => {
     await run(
       `INSERT INTO leads (name, email, phone, business, source)
        VALUES (?, ?, ?, ?, ?)`,
-      [name, email, phone, business, source || 'direct']
+      [name, email, phone, business, source]
     );
 
     // Sur Vercel la fonction s'arrête dès que la réponse est envoyée :
     // on envoie donc les emails AVANT de répondre (en parallèle, best-effort).
     await Promise.all([
-      sendMailSafe({
+      email && sendMailSafe({
         to: email,
         subject: '✓ Votre demande de devis a été reçue — Webify',
         html: clientConfirmationEmail(name)
@@ -137,8 +148,8 @@ router.post('/', async (req, res) => {
       // Toujours notifié, quel que soit le formulaire (leads, commandes, contact)
       sendMailSafe({
         to: ADMIN_NOTIFY_EMAIL,
-        subject: `🎉 Nouveau devis: ${name} (${business})`,
-        html: adminNotificationEmail({ name, email, phone, business, source: source || 'direct' })
+        subject: `🎉 Nouveau devis: ${name} (${business.replace(/\s+/g, ' ').slice(0, 80)})`,
+        html: adminNotificationEmail({ name, email, phone, business, source })
       })
     ]);
 

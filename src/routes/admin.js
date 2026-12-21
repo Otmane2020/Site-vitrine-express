@@ -4,10 +4,7 @@ const bcrypt = require('bcryptjs');
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 const { run, get, all } = require('../db');
 
-function requireAdmin(req, res, next) {
-  if (req.session && req.session.admin) return next();
-  res.status(401).json({ error: 'Non autorisé' });
-}
+const requireAdmin = require('../requireAdmin');
 
 router.post('/login', async (req, res) => {
   const { email, password } = req.body;
@@ -210,6 +207,16 @@ router.get('/visits', requireAdmin, async (req, res) => {
   } catch (err) {
     console.error('❌ Admin visits:', err.message);
     res.json({ summary: null, daily: [], pages: [], sources: [], error: 'Statistiques indisponibles' });
+  }
+});
+
+router.get('/clicks', requireAdmin, async (req, res) => {
+  try {
+    const rows = await all(`SELECT kind, COUNT(*) AS clicks FROM contact_clicks WHERE created_at >= now() - interval '30 days' GROUP BY kind ORDER BY clicks DESC`);
+    res.json(rows.map(r => ({ kind: r.kind, clicks: Number(r.clicks) })));
+  } catch (err) {
+    console.error('❌ Admin clicks:', err.message);
+    res.json([]);
   }
 });
 

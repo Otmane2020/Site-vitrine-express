@@ -186,6 +186,6 @@ document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click
   (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copié ✓';setTimeout(function(){b.textContent='Copier'},1600)}).catch(function(){b.textContent='Sélectionne le texte'});
 })});
 </script>
-<script src="/js/track.js" defer></script>
+<script src="/js/widgets.js" defer></script><script src="/js/track.js" defer></script>
 </body>
 </html>
