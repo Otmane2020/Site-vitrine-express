@@ -9,7 +9,7 @@ module.exports = [
   {
     slug: 'chatbot-ia-sur-mesure-remplace-service-client-pme',
     title: 'Chatbot IA sur mesure : comment il peut soulager votre service client',
-    description: "Un chatbot IA sur mesure, connecté à vos vraies données, peut répondre à 70% des questions clients sans intervention humaine. Voici comment ça marche et pour qui c'est pertinent.",
+    description: "Un chatbot IA sur mesure, connecté à vos vraies données, peut répondre seul à une grande partie des questions clients. Voici comment ça marche et pour qui c'est pertinent.",
     image: '/images/article-4.svg',
     date: '2026-02-03',
     readTime: '7 min',

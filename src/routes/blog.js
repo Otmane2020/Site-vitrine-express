@@ -16,14 +16,14 @@ const articles = [
 <article class="blog-article">
   <h1>Créer un site vitrine en 48h pour auto-entrepreneur : le guide complet</h1>
 
-  <p class="intro">En tant qu'auto-entrepreneur, avoir un site vitrine professionnel n'est plus une option — c'est une nécessité. Mais comment créer rapidement un site sans compétences techniques ni budget énorme ? Voici comment Webify a aidé plus de 500 auto-entrepreneurs à lancer leur présence en ligne en 48h.</p>
+  <p class="intro">En tant qu'auto-entrepreneur, avoir un site vitrine professionnel n'est plus une option — c'est une nécessité. Mais comment créer rapidement un site sans compétences techniques ni budget énorme ? Voici comment lancer votre présence en ligne en 48h.</p>
 
   <h2>Pourquoi un site vitrine est essentiel pour un auto-entrepreneur</h2>
-  <p>Selon une étude récente, 85% des professionnels indépendants perdent des clients faute de présence en ligne. Un site vitrine, une application ou un projet IA sur mesure suffisent à transformer cette statistique.</p>
+  <p>Sans présence en ligne, un indépendant passe à côté des clients qui le cherchent sur Google. Un site vitrine, une application ou un projet IA sur mesure suffisent à transformer cette statistique.</p>
   <ul>
     <li><strong>Crédibilité :</strong> Un site renforce votre professionnalisme</li>
     <li><strong>Visibilité :</strong> Vous apparaissez sur Google et attirez des clients</li>
-    <li><strong>Conversion :</strong> Un site convertit 5x plus que les réseaux seuls</li>
+    <li><strong>Conversion :</strong> Un site présente vos offres et vos coordonnées mieux qu'un simple profil sur les réseaux</li>
     <li><strong>ROI :</strong> Un investissement minimal pour un impact réel</li>
   </ul>
 
@@ -35,7 +35,7 @@ const articles = [
     <li><strong>Utiliser Wix/Weebly</strong> → Lent, cher à long terme, pas professionnel</li>
   </ol>
 
-  <h2>La solution Webify : site en 48h, payable à la livraison</h2>
+  <h2>La solution Webify : site en 48h, sur devis</h2>
   <p>Voici comment ça marche :</p>
   <ol>
     <li><strong>Décrire votre activité</strong> (5 min) : Vous nous envoyez vos infos</li>
@@ -78,7 +78,7 @@ const articles = [
   </ul>
 
   <h2>Prêt à lancer votre site en 48h ?</h2>
-  <p>Plus de 500 auto-entrepreneurs, artisans et petits professionnels font confiance à Webify. Votre tour.</p>
+  <p>Auto-entrepreneurs, artisans, petits professionnels : parlons de votre projet.</p>
   <p><a href="/commander.html" class="cta-link">Créer mon site maintenant — devis gratuit</a></p>
 </article>
     `
@@ -121,7 +121,7 @@ const articles = [
   <ul>
     <li>Un site trop complexe (clients ne veulent pas cliquer 10 fois)</li>
     <li>Un site lent (Google pénalise, clients partent)</li>
-    <li>Pas de mobile (60% des recherches se font sur téléphone)</li>
+    <li>Pas de version mobile (la majorité des recherches se font sur téléphone)</li>
     <li>Pas de contact facile (les clients doivent vous trouver en 3 secondes)</li>
   </ul>
 
@@ -170,32 +170,32 @@ const articles = [
   },
   {
     slug: 'pourquoi-site-vitrine-2024-entrepreneur-independant',
-    title: 'Pourquoi avoir un site vitrine, une application ou un projet IA aujourd\'hui : chiffres et tendances',
-    description: 'Les chiffres récents qui prouvent qu\'un site vitrine, une application ou l\'IA sont indispensables pour auto-entrepreneurs et petits professionnels en France.',
+    title: 'Pourquoi avoir un site vitrine, une application ou un projet IA aujourd\'hui : ce qui change pour les indépendants',
+    description: 'Pourquoi un site vitrine, une application ou l\'IA comptent pour les auto-entrepreneurs et petits professionnels en France.',
     image: '/images/article-3.svg',
     date: '2026-01-05',
     readTime: '4 min',
     category: 'Tendances',
     content: `
 <article class="blog-article">
-  <h1>Pourquoi avoir un site vitrine, une application ou un projet IA aujourd'hui : chiffres et tendances</h1>
+  <h1>Pourquoi avoir un site vitrine, une application ou un projet IA aujourd'hui : ce qui change pour les indépendants</h1>
 
-  <p class="intro">Vous pensez que les réseaux sociaux suffisent ? Les chiffres récents disent le contraire. Voici pourquoi un site vitrine, une application ou un projet IA sur mesure sont plus importants que jamais pour les indépendants.</p>
+  <p class="intro">Vous pensez que les réseaux sociaux suffisent ? Pas vraiment. Voici pourquoi un site vitrine, une application ou un projet IA sur mesure sont plus importants que jamais pour les indépendants.</p>
 
-  <h2>Les chiffres qui changent tout</h2>
+  <h2>Ce que vos clients font avant de vous contacter</h2>
   <ul>
-    <li><strong>92%</strong> des Français consultent Google avant de contacter une entreprise</li>
-    <li><strong>78%</strong> des clients potentiels veulent vérifier les horaires avant d'appeler</li>
-    <li><strong>68%</strong> abandonnent un achat si le site n'est pas mobile-friendly</li>
-    <li><strong>85%</strong> font confiance davantage aux entreprises avec site qu'aux autres</li>
-    <li><strong>60%</strong> des recherches se font maintenant sur mobile (vs 40% il y a 2 ans)</li>
+    <li>Ils cherchent votre nom ou votre métier sur Google</li>
+    <li>Ils vérifient vos horaires et votre numéro avant d'appeler</li>
+    <li>Ils quittent un site qui s'affiche mal sur téléphone</li>
+    <li>Ils font davantage confiance à une entreprise qui a un vrai site</li>
+    <li>Ils cherchent le plus souvent depuis leur téléphone</li>
   </ul>
 
   <h2>Le mythe : "Instagram/Facebook suffisent"</h2>
   <p>Non. Voici pourquoi :</p>
   <ul>
     <li>Les réseaux disparaissent : Twitter, Tiktok changent constamment</li>
-    <li>L'algo change : vos posts ne sont vus que par 10% de vos followers</li>
+    <li>L'algo change : vos posts ne sont vus que par une petite partie de vos abonnés</li>
     <li>Vous ne contrôlez rien : Meta peut fermer votre compte demain</li>
     <li>Les clients cherchent sur Google, pas sur Insta</li>
     <li>Un site = vôtre pour toujours (les réseaux = location)</li>
@@ -204,9 +204,9 @@ const articles = [
   <h2>Le coût réel d'être invisible en ligne</h2>
   <p>Si vous n'avez pas de site aujourd'hui :</p>
   <ul>
-    <li>Vous perdez ~30% de vos clients potentiels (ils trouvent le concurrent)</li>
+    <li>Vous perdez des clients potentiels (ils trouvent le concurrent)</li>
     <li>Vous sembler moins professionnel (pas de site = sketchy)</li>
-    <li>Vous dépendez 100% du bouche-à-oreille (pas scalable)</li>
+    <li>Vous dépendez entièrement du bouche-à-oreille (pas scalable)</li>
     <li>Vous payez plus en pub (besoin de plus de visibility)</li>
   </ul>
 
@@ -240,7 +240,7 @@ const articles = [
   <ul>
     <li>Moins de concurrence locale qu'au niveau national</li>
     <li>Vos clients recherchent "profession + ville" (pas "profession" tout court)</li>
-    <li>Un site + Google My Business = visible sur 90% des recherches locales</li>
+    <li>Un site + une fiche Google Business Profile = bien plus visible dans les recherches locales</li>
   </ul>
 
   <h2>Le bon moment : c'est maintenant</h2>
