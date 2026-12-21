@@ -167,6 +167,7 @@ app.get('/sitemap.xml', async (req, res) => {
     { loc: `${SITE_URL}/blog`, changefreq: 'weekly', priority: '0.7' },
     { loc: `${SITE_URL}/guide-application-mobile-claude-code`, changefreq: 'monthly', priority: '0.8' },
     { loc: `${SITE_URL}/guide-application-web-chatgpt`, changefreq: 'monthly', priority: '0.8' },
+    { loc: `${SITE_URL}/guide-studio-video-claude`, changefreq: 'monthly', priority: '0.8' },
     { loc: `${SITE_URL}/lire-guide-application-mobile-claude-code`, changefreq: 'monthly', priority: '0.7' }
   ];
   const articleUrls = summaries.map(a => ({

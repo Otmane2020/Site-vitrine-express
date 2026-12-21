@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Guide STUDIO : 5 outils gratuits pour faire des vidéos pro avec Claude | Webify</title>
+  <meta name="description" content="Le guide gratuit pour transformer Claude Code en studio vidéo : OpenMontage, Lemo-Opuscar, Remotion, Earshot et VideoLingo. Installation, prompts prêts à copier et méthode complète.">
+  <link rel="canonical" href="https://webify-app.com/guide-studio-video-claude">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Webify">
+  <meta property="og:title" content="Guide STUDIO : 5 outils gratuits pour que Claude monte tes vidéos">
+  <meta property="og:description" content="Script, visuels, animation, effets sonores, traduction : les 5 outils open source, comment les installer et les prompts à copier.">
+  <meta property="og:url" content="https://webify-app.com/guide-studio-video-claude">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#140f26;--muted:#625b70;--paper:#f8f7fb;--line:#e7e2ef;--dark:#0b0813;--violet:#7c3aed;--pink:#ec4899;--grad:linear-gradient(120deg,#7c3aed,#a855f7 55%,#ec4899)}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Inter Tight",system-ui,sans-serif;line-height:1.6}
+    a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid #fbbf24;outline-offset:4px}
+    .wrap{max-width:980px;width:calc(100% - 48px);margin:auto}
+    .top{background:var(--dark);color:#f6f4ff;border-bottom:1px solid #ffffff1a}
+    .top-inner{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .logo{text-decoration:none;display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.25rem}
+    .logo img{width:32px;height:32px}
+    nav{display:flex;gap:20px;font-weight:500}nav a{text-decoration:none;color:#d9d4e5}nav a:hover{color:#fff}
+    .hero{color:#f6f4ff;background:radial-gradient(ellipse at 85% 20%,#442064 0,transparent 52%),radial-gradient(ellipse at 10% 75%,#281844 0,transparent 50%),var(--dark);padding:56px 0 64px}
+    .eyebrow{display:inline-block;margin:0 0 18px;padding:6px 14px;border-radius:100px;background:#ffffff14;color:#e3c8ff;font-size:.85rem;font-weight:700;letter-spacing:.04em}
+    h1{font-size:clamp(2.3rem,5.6vw,4.3rem);font-weight:800;line-height:1.03;letter-spacing:-.045em;margin:0 0 22px}
+    .gradient{background:linear-gradient(100deg,#c4a6ff,#eda9e6,#f6c27d);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+    .lead{color:#d1ccde;max-width:660px;font-size:1.17rem;margin:0 0 26px}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+    .chips li{padding:7px 14px;border-radius:100px;border:1px solid #ffffff30;font-weight:600;font-size:.93rem}
+    .section{padding:56px 0}.section h2{letter-spacing:-.025em;font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.15;margin:0 0 14px}
+    .intro{color:var(--muted);margin:0 0 26px;max-width:720px}
+    .warn{background:#fff7e6;border:1px solid #f6d58b;border-radius:16px;padding:18px 22px;margin:24px 0}
+    .warn strong{color:#8a5a00}
+    .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .card{border:1px solid var(--line);background:#fff;border-radius:16px;padding:22px}
+    .card h3{margin:0 0 6px;font-size:1.08rem}.card p{margin:0;color:var(--muted);font-size:.97rem}
+    .prompt{position:relative;background:#150f24;color:#efe9ff;border-radius:14px;padding:18px 20px 18px 20px;margin:12px 0 4px;font:500 .98rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+    .prompt .lbl{display:block;font:700 .75rem "Inter Tight",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#c4a6ff;margin-bottom:8px}
+    .copy{position:absolute;top:12px;right:12px;border:0;border-radius:100px;padding:6px 13px;background:#ffffff1f;color:#fff;font:600 .8rem "Inter Tight",sans-serif;cursor:pointer}
+    .copy:hover{background:#ffffff33}
+    .tool{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;margin:0 0 20px}
+    .tool-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+    .num{flex:none;width:46px;height:46px;border-radius:14px;background:var(--grad);color:#fff;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+    .tool h3{margin:0;font-size:1.55rem;letter-spacing:-.02em}
+    .role{margin:0;color:var(--violet);font-weight:700}
+    .tool p{color:#3b3449}
+    .facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:14px 0 0;padding:0;list-style:none;font-size:.92rem;color:var(--muted)}
+    .facts a{color:var(--violet);font-weight:600}
+    .steps{margin:0;padding-left:1.4rem}.steps li{margin:0 0 10px;padding-left:6px}.steps li::marker{color:var(--violet);font-weight:800}
+    .dark{background:var(--dark);color:#f2eeff}.dark .intro{color:#c9c2d8}
+    .cta{padding:38px;background:radial-gradient(ellipse at 95% 40%,#4f246a 0,transparent 65%),var(--dark);border-radius:24px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .cta h2{margin:0 0 6px;font-size:clamp(1.55rem,3vw,2.1rem);letter-spacing:-.03em;line-height:1.15}.cta p{margin:0;color:#cbc4d8;max-width:520px}
+    .btn{display:inline-flex;justify-content:center;align-items:center;text-decoration:none;font-weight:700;min-height:50px;padding:12px 22px;border-radius:100px;background:var(--grad);color:#fff;box-shadow:0 9px 24px #7c3aed40;flex-shrink:0}
+    code{background:#efe9fb;border-radius:6px;padding:1px 6px;font-size:.92em}
+    footer{background:#efedf5;padding:28px 0;color:#625b70;font-size:.9rem}.footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.footer-inner a{color:#4f465d}
+    @media(max-width:760px){.wrap{width:calc(100% - 32px)}.hero{padding:34px 0 44px}.grid2{grid-template-columns:1fr}.section{padding:40px 0}.tool{padding:20px}.cta{display:block;padding:24px}.cta .btn{margin-top:18px;width:100%}nav .home{display:none}.prompt{font-size:.9rem;padding-top:44px}}
+  </style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Guide STUDIO : 5 outils gratuits pour faire des vidéos pro avec Claude","datePublished":"2026-12-21","dateModified":"2026-12-21","author":{"@type":"Organization","name":"Webify","url":"https://webify-app.com/"},"publisher":{"@type":"Organization","name":"Webify","logo":{"@type":"ImageObject","url":"https://webify-app.com/images/logo.svg"}},"mainEntityOfPage":"https://webify-app.com/guide-studio-video-claude","inLanguage":"fr"}</script>
+</head>
+<body>
+<header class="top"><div class="wrap top-inner">
+  <a class="logo" href="/" aria-label="Webify, accueil"><img src="/images/logo.svg" alt="" width="32" height="32">Webify</a>
+  <nav aria-label="Navigation principale"><a class="home" href="/">Accueil</a><a href="/blog">Guides</a><a href="/contact.html">Contact</a></nav>
+</div></header>
+<main>
+  <section class="hero"><div class="wrap">
+    <p class="eyebrow">🎬 Guide STUDIO · gratuit</p>
+    <h1>5 outils gratuits pour que <span class="gradient">Claude monte tes vidéos.</span></h1>
+    <p class="lead">Tu donnes une idée, Claude s'occupe du reste : le script, les visuels, l'animation, les bruitages et même la traduction. Pas de logiciel de montage, juste Claude Code et 5 outils open source.</p>
+    <ul class="chips"><li>OpenMontage</li><li>Lemo-Opuscar</li><li>Remotion</li><li>Earshot</li><li>VideoLingo</li></ul>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <h2>Avant de commencer</h2>
+    <p class="intro">Ces outils ne s'utilisent pas dans le chat Claude classique : ils tournent sur ton ordinateur, pilotés par <strong>Claude Code</strong>, l'agent de Claude qui écrit et lance du code pour toi.</p>
+    <div class="grid2">
+      <div class="card"><h3>1. Claude Code</h3><p>Il faut un abonnement Claude payant (Pro ou Max). Installe Claude Code depuis claude.ai et ouvre-le dans un dossier vide, par exemple « studio-video ».</p></div>
+      <div class="card"><h3>2. Les bases sur ton PC</h3><p>Python 3.10 ou plus, Node.js, Git et FFmpeg. Pas de panique : demande à Claude Code « vérifie ce qui me manque et installe-le ».</p></div>
+    </div>
+    <div class="warn"><strong>⚠️ Méthode qui marche :</strong> installe et teste <strong>un outil à la fois</strong>. Si une erreur apparaît, copie-la telle quelle dans Claude Code et écris « corrige ça ».</div>
+    <div class="prompt"><span class="lbl">Le prompt d'installation (à utiliser pour chaque outil)</span><button class="copy" type="button">Copier</button>Installe l'outil qui se trouve ici : [lien GitHub de l'outil]
+Commence par lire son README, liste-moi ce qu'il faut installer avant, puis installe-le étape par étape.
+Quand c'est fini, fais un petit test et montre-moi le résultat.</div>
+  </div></section>
+
+  <section class="section" style="padding-top:0"><div class="wrap">
+    <h2>Les 5 outils, un par un</h2>
+    <p class="intro">Chaque outil s'occupe d'une étape de la vidéo. Pour chacun : à quoi il sert, comment l'installer, et un prompt pour le tester tout de suite.</p>
+
+    <article class="tool">
+      <div class="tool-head"><span class="num">1</span><div><h3>OpenMontage</h3><p class="role">Le chef d'orchestre : de l'idée à la vidéo finie</p></div></div>
+      <p>Tu décris ta vidéo en une phrase. OpenMontage fait travailler Claude comme une équipe de production : recherche, script, images, voix off, musique, sous-titres et montage final. C'est l'outil qui relie tous les autres.</p>
+      <div class="prompt"><span class="lbl">Installation</span><button class="copy" type="button">Copier</button>git clone https://github.com/calesthio/OpenMontage.git
+cd OpenMontage
+make setup</div>
+      <div class="prompt"><span class="lbl">Prompt pour tester</span><button class="copy" type="button">Copier</button>Avec OpenMontage, crée une vidéo verticale de 30 secondes pour les Reels sur [ton sujet].
+Ton dynamique, en français, avec sous-titres. Montre-moi le plan des scènes avant de lancer le rendu.</div>
+      <ul class="facts"><li>🔗 <a href="https://github.com/calesthio/OpenMontage" rel="noopener" target="_blank">github.com/calesthio/OpenMontage</a></li><li>🖥️ Appli de bureau : <a href="https://openmontage.video" rel="noopener" target="_blank">openmontage.video</a></li><li>📄 Licence AGPL-3.0</li></ul>
+    </article>
+
+    <article class="tool">
+      <div class="tool-head"><span class="num">2</span><div><h3>Lemo-Opuscar</h3><p class="role">Le directeur artistique : 99 styles de film</p></div></div>
+      <p>Une bibliothèque de 99 styles visuels (tableau blanc, cartoon, journal TV, néon…) que Claude sait reproduire, entièrement en code. Tu choisis un style par son nom, Claude l'applique à toutes les scènes de ta vidéo.</p>
+      <div class="prompt"><span class="lbl">Installation (dans le terminal)</span><button class="copy" type="button">Copier</button>claude plugin marketplace add lemomo-ai/lemo-opuscar
+claude plugin install lemo-opuscar@lemolab</div>
+      <div class="prompt"><span class="lbl">Prompt pour tester</span><button class="copy" type="button">Copier</button>Montre-moi les styles disponibles dans Lemo-Opuscar et conseille-m'en 3 pour une vidéo sur [ton sujet].
+Ensuite, fais une scène de 10 secondes dans le style que je choisis.</div>
+      <ul class="facts"><li>🔗 <a href="https://github.com/lemomo-ai/lemo-opuscar" rel="noopener" target="_blank">github.com/lemomo-ai/lemo-opuscar</a></li><li>📄 Code MIT · styles et guides CC BY-NC 4.0 (tes films t'appartiennent, même commerciaux)</li></ul>
+    </article>
+
+    <article class="tool">
+      <div class="tool-head"><span class="num">3</span><div><h3>Remotion</h3><p class="role">L'animateur : le motion design en code</p></div></div>
+      <p>Claude écrit ta vidéo comme une page web en React, et Remotion la transforme en MP4 : textes qui apparaissent mot par mot, graphiques animés, transitions. Tu veux changer quelque chose ? Tu le dis en français, Claude modifie le code.</p>
+      <div class="prompt"><span class="lbl">Installation (projet + compétences pour Claude)</span><button class="copy" type="button">Copier</button>npx create-video@latest --skills</div>
+      <div class="prompt"><span class="lbl">Prompt pour tester</span><button class="copy" type="button">Copier</button>Avec Remotion, fais une vidéo verticale 1080x1920 de 8 secondes :
+la phrase « [ta phrase] » apparaît mot par mot, puis un graphique en barres qui monte,
+et une transition fluide vers un écran final avec mon logo.</div>
+      <ul class="facts"><li>🔗 <a href="https://github.com/remotion-dev/remotion" rel="noopener" target="_blank">github.com/remotion-dev/remotion</a></li><li>🌐 <a href="https://www.remotion.dev" rel="noopener" target="_blank">remotion.dev</a></li><li>📄 Gratuit pour les particuliers et les entreprises jusqu'à 3 personnes, licence payante au-delà</li></ul>
+    </article>
+
+    <article class="tool">
+      <div class="tool-head"><span class="num">4</span><div><h3>Earshot</h3><p class="role">L'ingé son : les bruitages au bon moment</p></div></div>
+      <p>Claude ne peut pas entendre… Earshot lui donne des oreilles. Il demande un son en mots (« whoosh rapide », « pop léger »), Earshot le fabrique à partir d'un catalogue de plus de 900 sons, et Claude le place pile sur la bonne coupe. Les sons générés sont à toi.</p>
+      <div class="prompt"><span class="lbl">Installation (Python)</span><button class="copy" type="button">Copier</button>pip install "earshot[mcp] @ git+https://github.com/Leonxlnx/earshot"</div>
+      <div class="prompt"><span class="lbl">Ou en plugin, dans Claude Code</span><button class="copy" type="button">Copier</button>/plugin marketplace add Leonxlnx/earshot
+/plugin install earshot@earshot</div>
+      <div class="prompt"><span class="lbl">Prompt pour tester</span><button class="copy" type="button">Copier</button>Avec Earshot, ajoute des bruitages à ma vidéo [nom du fichier] :
+un whoosh à chaque changement de scène et un petit pop à chaque texte qui apparaît.
+Garde-les discrets sous la voix.</div>
+      <ul class="facts"><li>🔗 <a href="https://github.com/Leonxlnx/earshot" rel="noopener" target="_blank">github.com/Leonxlnx/earshot</a></li><li>📄 Licence MIT</li></ul>
+    </article>
+
+    <article class="tool">
+      <div class="tool-head"><span class="num">5</span><div><h3>VideoLingo</h3><p class="role">Le traducteur : sous-titres et doublage</p></div></div>
+      <p>Tu as une vidéo en français ? VideoLingo la transcrit, traduit les sous-titres dans d'autres langues et peut même la doubler. Parfait pour toucher un public anglais, espagnol ou arabe avec la même vidéo.</p>
+      <div class="prompt"><span class="lbl">Installation</span><button class="copy" type="button">Copier</button>git clone https://github.com/Huanshere/VideoLingo.git && cd VideoLingo
+uv run start.py</div>
+      <p style="margin:10px 0 0;font-size:.93rem;color:var(--muted)">Sur Windows, tu peux aussi double-cliquer sur <code>OneKeyStart.bat</code> : il installe tout seul. Il faudra une clé d'API (pour l'IA de traduction) dans la barre latérale.</p>
+      <div class="prompt"><span class="lbl">Prompt pour tester</span><button class="copy" type="button">Copier</button>Lance VideoLingo et traduis ma vidéo [nom du fichier] en anglais :
+sous-titres incrustés, puis une deuxième version doublée en anglais.</div>
+      <ul class="facts"><li>🔗 <a href="https://github.com/Huanshere/VideoLingo" rel="noopener" target="_blank">github.com/Huanshere/VideoLingo</a></li><li>📄 Licence Apache-2.0</li></ul>
+    </article>
+  </div></section>
+
+  <section class="section dark"><div class="wrap">
+    <h2>Les 5 ensemble : une idée, une vidéo finie</h2>
+    <p class="intro">Une fois les 5 outils installés et testés, ce seul prompt les fait travailler dans l'ordre.</p>
+    <div class="prompt" style="background:#231a3a"><span class="lbl">Le prompt complet</span><button class="copy" type="button">Copier</button>Crée-moi une vidéo verticale de [durée] secondes sur [ton idée], niveau pro, en français.
+1. OpenMontage : écris le script et le découpage des scènes.
+2. Lemo-Opuscar : fais les visuels dans le style [nom du style].
+3. Remotion : anime les textes, les graphiques et les transitions.
+4. Earshot : ajoute les bruitages aux bons moments.
+5. VideoLingo : prépare aussi une version sous-titrée en [langue].
+Montre-moi le brouillon avant le rendu final.</div>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <h2>Le récap en 5 étapes</h2>
+    <ol class="steps">
+      <li><strong>Active Claude Code</strong> avec un abonnement Claude payant.</li>
+      <li><strong>Installe les outils un par un</strong>, avec le prompt d'installation.</li>
+      <li><strong>Teste chaque outil seul</strong>, avec son prompt de test.</li>
+      <li><strong>Assemble-les</strong> avec le prompt complet.</li>
+      <li><strong>Relis le brouillon</strong> et demande tes modifications en français, comme à un monteur.</li>
+    </ol>
+    <div class="warn">Ces outils sont gratuits et open source, mais certains appellent des services payants (génération d'images, voix, traduction) avec tes propres clés d'API. Vérifie les tarifs avant de lancer un gros projet.</div>
+  </div></section>
+
+  <section class="section" style="padding-top:0"><div class="wrap"><div class="cta">
+    <div><h2>Tu veux qu'on le fasse pour toi ?</h2><p>Webify crée des vidéos, des sites et des automatisations IA pour les entreprises. Envoie-nous ton projet, on te répond vite.</p></div>
+    <a class="btn" href="/contact.html?service=video">Parler de mon projet</a>
+  </div></div></section>
+</main>
+<footer><div class="wrap footer-inner"><span>© 2026 Webify — Evolvia · Suis-nous sur Instagram <a href="https://www.instagram.com/clipmotion.ai/" rel="noopener" target="_blank">@clipmotion.ai</a></span><div><a href="/blog">Guides</a> · <a href="/mentions-legales">Mentions légales</a> · <a href="/contact.html">Contact</a></div></div></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+  var box=b.parentNode.cloneNode(true);box.querySelectorAll('.copy,.lbl').forEach(function(n){n.remove()});
+  var t=box.textContent.trim();
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copié ✓';setTimeout(function(){b.textContent='Copier'},1600)}).catch(function(){b.textContent='Sélectionne le texte'});
+})});
+</script>
+<script src="/js/track.js" defer></script>
+</body>
+</html>
