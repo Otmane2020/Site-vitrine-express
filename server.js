@@ -37,39 +37,111 @@ function escapeHtml(str) {
 // page stays client-rendered — only single-article pages need per-URL
 // metadata for crawlers that don't execute JS).
 const BLOG_REDIRECTS = require('./src/blog-redirects');
+
+// Rendu côté serveur du blog : Google et les robots IA (qui n'exécutent pas
+// le JavaScript) reçoivent le vrai contenu (titre H1, texte, liens), pas un
+// gabarit vide rempli ensuite par le navigateur.
+function blogTemplate() {
+  return fs.readFileSync(path.join(__dirname, 'public', 'blog.html'), 'utf8');
+}
+function articleCardHtml(a) {
+  const img = a.coverUrl || a.image;
+  return `<a href="/blog/${escapeHtml(a.slug)}" class="article-card">
+          <div class="article-card-image">${img ? `<img src="${escapeHtml(img)}" alt="${escapeHtml(a.title)}" loading="lazy" />` : escapeHtml(String(a.title || '').substring(0, 3))}</div>
+          <div class="article-card-content">
+            <span class="article-category">${escapeHtml(a.category || '')}</span>
+            <h3>${escapeHtml(a.title)}</h3>
+            <p>${escapeHtml(a.description || '')}</p>
+            <div class="article-meta"><span>${escapeHtml(a.date || '')}</span><span>${escapeHtml(a.readTime || '')}</span></div>
+          </div>
+        </a>`;
+}
+
+app.get('/blog', async (req, res, next) => {
+  try {
+    const list = await blogRoutes.listArticleSummaries();
+    const html = blogTemplate().replace(
+      /(<div class="articles-grid" id="articles-list">)[\s\S]*?(<\/div>\s*<\/div>\s*<!-- Footer -->)/,
+      (m, open, close) => `${open}\n${list.map(articleCardHtml).join('\n')}\n  ${close}`
+    ).replace('</head>', '<script>window.__BLOG_SSR = true;</script>\n</head>');
+    res.set('Content-Type', 'text/html');
+    res.send(html);
+  } catch (err) {
+    console.error('⚠️  Blog SSR:', err.message);
+    next();
+  }
+});
+
 app.get('/blog/:slug', async (req, res, next) => {
   // Articles regroupés : redirection permanente vers l'article principal
   const target = BLOG_REDIRECTS[req.params.slug];
   if (target) return res.redirect(301, `/blog/${target}`);
   const article = await blogRoutes.findArticleBySlug(req.params.slug);
-  if (!article) return next(); // falls through to the /blog* SPA handler below (client shows "not found")
+  if (!article) {
+    // Vraie 404 (pas une page 200 « article non trouvé » que Google indexerait)
+    return res.status(404).set('Content-Type', 'text/html').send(
+      blogTemplate()
+        .replace('</head>', '<meta name="robots" content="noindex" />\n</head>')
+        .replace(/<div class="articles-grid" id="articles-list">[\s\S]*?<\/div>(\s*<\/div>\s*<!-- Footer -->)/,
+          '<div class="articles-grid" id="articles-list"><p style="grid-column:1/-1;text-align:center">Cet article n\'existe pas ou a été déplacé. <a href="/blog">Voir tous les articles</a></p></div>$1')
+        .replace('</head>', '<script>window.__BLOG_SSR = true;</script>\n</head>')
+    );
+  }
 
-  const template = fs.readFileSync(path.join(__dirname, 'public', 'blog.html'), 'utf8');
   const url = `${SITE_URL}/blog/${article.slug}`;
-  const title = `${escapeHtml(article.title)} — Webify Blog`;
+  const title = `${escapeHtml(article.title)} | Webify`;
   const description = escapeHtml(article.description || '');
+  const cover = article.coverUrl || article.image || '';
+  const coverAbs = cover ? (cover.startsWith('http') ? cover : SITE_URL + cover) : `${SITE_URL}/images/og-webify.jpg`;
 
-  const jsonLd = JSON.stringify({
+  const jsonLd = JSON.stringify([{
     '@context': 'https://schema.org',
-    '@type': 'Article',
+    '@type': 'BlogPosting',
     headline: article.title,
     description: article.description || undefined,
-    image: article.coverUrl || undefined,
+    image: coverAbs,
     datePublished: article.date || undefined,
     dateModified: article.date || undefined,
+    inLanguage: 'fr-FR',
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-    author: { '@type': 'Organization', name: 'Webify' },
-    publisher: { '@type': 'Organization', name: 'Webify', url: SITE_URL }
-  });
+    author: { '@type': 'Organization', name: 'Webify', url: SITE_URL },
+    publisher: { '@type': 'Organization', name: 'Webify', url: SITE_URL, logo: { '@type': 'ImageObject', url: `${SITE_URL}/images/logo.svg` } }
+  }, {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_URL}/blog` },
+      { '@type': 'ListItem', position: 3, name: article.title, item: url }
+    ]
+  }]).replace(/</g, '\\u003c');
 
-  const html = template
+  // Corps de l'article rendu dans la page (même balisage que le rendu navigateur)
+  const content = article.content || '';
+  const hasOwnWrapper = /<article[\s>]/i.test(content);
+  const hasH1 = /<h1[\s>]/i.test(content);
+  const coverHtml = cover ? `<img class="article-hero-image" src="${escapeHtml(cover)}" alt="${escapeHtml(article.title)}" />` : '';
+  const titleHtml = hasH1 ? '' : `<h1>${escapeHtml(article.title)}</h1>`;
+  const body = hasOwnWrapper
+    ? `<div class="blog-article">${coverHtml}${content}</div>`
+    : `<article class="blog-article">${coverHtml}${titleHtml}${content}</article>`;
+  const back = `<p style="max-width:800px;margin:2rem auto 0"><a href="/blog">← Tous les articles</a> · <a href="/contact.html?service=audit-ia">Audit IA gratuit</a></p>`;
+
+  const html = blogTemplate()
     .replace(/<title>.*?<\/title>/, `<title>${title}</title>`)
     .replace(/<meta name="description" content=".*?" \/>/, `<meta name="description" content="${description}" />`)
+    .replace(/<meta name="keywords" content=".*?" \/>\n?/, '')
     .replace(/<link rel="canonical" href=".*?" \/>/, `<link rel="canonical" href="${url}" />`)
+    .replace(/<meta property="og:type" content=".*?" \/>/, '<meta property="og:type" content="article" />')
     .replace(/<meta property="og:title" content=".*?" \/>/, `<meta property="og:title" content="${title}" />`)
     .replace(/<meta property="og:description" content=".*?" \/>/, `<meta property="og:description" content="${description}" />`)
     .replace(/<meta property="og:url" content=".*?" \/>/, `<meta property="og:url" content="${url}" />`)
-    .replace('</head>', `<script type="application/ld+json">${jsonLd}</script>\n</head>`);
+    .replace(/<meta property="og:image" content=".*?" \/>/, `<meta property="og:image" content="${escapeHtml(coverAbs)}" />`)
+    .replace(/<meta name="twitter:image" content=".*?" \/>/, `<meta name="twitter:image" content="${escapeHtml(coverAbs)}" />`)
+    // Le bandeau « Le Blog Webify » (2e H1) n'a pas sa place sur un article
+    .replace(/<!-- Header -->\s*<div class="blog-header">[\s\S]*?<\/div>\s*<\/div>/, '')
+    .replace(/(<div class="container" id="blog-container">)[\s\S]*?(<\/div>\s*<!-- Footer -->)/, (m, open, close) => `${open}\n${body}\n${back}\n${close}`)
+    .replace('</head>', `<script type="application/ld+json">${jsonLd}</script>\n<script>window.__BLOG_SSR = true;</script>\n</head>`);
 
   res.set('Content-Type', 'text/html');
   res.send(html);
@@ -79,7 +151,7 @@ app.get('/blog/:slug', async (req, res, next) => {
 // articles. Registered before express.static so it wins over any leftover
 // static sitemap.xml file in public/.
 app.get('/sitemap.xml', async (req, res) => {
-  const slugs = await blogRoutes.listAllArticleSlugs();
+  const summaries = await blogRoutes.listArticleSummaries();
   const staticUrls = [
     { loc: `${SITE_URL}/`, changefreq: 'weekly', priority: '1.0' },
     { loc: `${SITE_URL}/standard-telephonique-ia`, changefreq: 'monthly', priority: '0.9' },
@@ -94,15 +166,17 @@ app.get('/sitemap.xml', async (req, res) => {
     { loc: `${SITE_URL}/mentions-legales`, changefreq: 'yearly', priority: '0.2' },
     { loc: `${SITE_URL}/blog`, changefreq: 'weekly', priority: '0.7' },
     { loc: `${SITE_URL}/guide-application-mobile-claude-code`, changefreq: 'monthly', priority: '0.8' },
-    { loc: `${SITE_URL}/guide-application-web-chatgpt`, changefreq: 'monthly', priority: '0.8' }
+    { loc: `${SITE_URL}/guide-application-web-chatgpt`, changefreq: 'monthly', priority: '0.8' },
+    { loc: `${SITE_URL}/lire-guide-application-mobile-claude-code`, changefreq: 'monthly', priority: '0.7' }
   ];
-  const articleUrls = slugs.map(slug => ({
-    loc: `${SITE_URL}/blog/${slug}`,
+  const articleUrls = summaries.map(a => ({
+    loc: `${SITE_URL}/blog/${a.slug}`,
+    lastmod: /^\d{4}-\d{2}-\d{2}$/.test(a.date || '') ? a.date : null,
     changefreq: 'monthly',
     priority: '0.6'
   }));
   const urls = [...staticUrls, ...articleUrls]
-    .map(u => `  <url>\n    <loc>${u.loc}</loc>\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`)
+    .map(u => `  <url>\n    <loc>${u.loc}</loc>\n${u.lastmod ? `    <lastmod>${u.lastmod}</lastmod>\n` : ''}    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`)
     .join('\n');
 
   res.set('Content-Type', 'application/xml');
@@ -159,6 +233,11 @@ app.get('/telecharger/:guide', (req, res, next) => {
     // Les hébergeurs peuvent servir les fichiers publics en dehors du runtime.
     return res.redirect('/guides/' + name);
   });
+});
+// Ancienne adresse indexée par Google (/contact/) → adresse canonique
+app.get(['/contact', '/contact/'], (req, res) => {
+  const q = req.originalUrl.indexOf('?');
+  res.redirect(301, '/contact.html' + (q >= 0 ? req.originalUrl.slice(q) : ''));
 });
 app.use(express.static(path.join(__dirname, 'public'), { extensions: ['html'] }));
 

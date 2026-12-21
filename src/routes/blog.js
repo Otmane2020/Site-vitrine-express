@@ -274,7 +274,7 @@ const articles = [
 
 const BLOG_REDIRECTS = require('../blog-redirects');
 
-router.get('/', async (req, res) => {
+async function listArticleSummaries() {
   const rankiSummaries = await listRankiArticles();
   const staticSummaries = articles.map(a => ({
     slug: a.slug,
@@ -291,7 +291,11 @@ router.get('/', async (req, res) => {
   const merged = [...rankiSummaries, ...staticSummaries.filter(a => !rankiSlugs.has(a.slug))];
   merged.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
   // Les articles regroupés (doublons) ne sont plus listés
-  res.json(merged.filter(a => !BLOG_REDIRECTS[a.slug]));
+  return merged.filter(a => !BLOG_REDIRECTS[a.slug]);
+}
+
+router.get('/', async (req, res) => {
+  res.json(await listArticleSummaries());
 });
 
 router.get('/:slug', async (req, res) => {
@@ -317,6 +321,7 @@ async function findArticleBySlug(slug) {
     description: article.description,
     date: article.date,
     content: article.content,
+    image: article.image || null,
     keywords: []
   };
 }
@@ -331,3 +336,4 @@ async function listAllArticleSlugs() {
 module.exports = router;
 module.exports.findArticleBySlug = findArticleBySlug;
 module.exports.listAllArticleSlugs = listAllArticleSlugs;
+module.exports.listArticleSummaries = listArticleSummaries;

@@ -292,8 +292,11 @@
   }
 
   // Déterminer si on affiche la liste ou un article
+  // Page déjà rendue par le serveur (liste ou article) : rien à recharger
   const path = window.location.pathname;
-  if (path.includes('/blog/') && path !== '/blog') {
+  if (window.__BLOG_SSR) {
+    // contenu présent dans le HTML
+  } else if (path.includes('/blog/') && path !== '/blog') {
     const slug = path.split('/').pop();
     loadArticle(slug);
   } else {
