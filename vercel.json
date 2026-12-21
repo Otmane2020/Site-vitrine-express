@@ -5,5 +5,17 @@
   "env": {
     "EMAIL_FROM": "Webify <noreply@webify-app.com>",
     "BASE_URL": "https://webify-app.com"
-  }
+  },
+  "redirects": [
+    {
+      "source": "/contact/",
+      "destination": "/contact.html",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html",
+      "permanent": true
+    }
+  ]
 }
