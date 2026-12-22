@@ -294,7 +294,7 @@ app.post('/api/track', express.text({ type: '*/*' }), async (req, res) => {
 });
 
 // Clics de contact (public/js/track.js) → table contact_clicks
-const CLICK_KINDS = ['appel', 'whatsapp', 'email', 'devis'];
+const CLICK_KINDS = ['appel', 'whatsapp', 'email', 'devis', 'demo'];
 app.post('/api/click', async (req, res) => {
   try {
     const b = req.body || {};

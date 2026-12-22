@@ -123,6 +123,7 @@ header .btn{min-height:46px;padding:0 18px;font-size:15px}header .tel{width:46px
       <div class="done"><svg class="i"><use href="#ck"/></svg><div><b data-k="ok">Intervention calée</b><span data-k="oks">Demain 14:00, SMS envoyé</span></div></div></div></div>
     <div class="ph s2" aria-hidden="true"><div class="sc"><div class="st">9:41<i></i><b><u></u></b></div><div class="ti">Mardi<small>4 rendez-vous</small></div><div class="ch"><div class="ro"><span class="sq"><svg class="i"><use href="#ca"/></svg></span><div><b data-k="g1">Chauffe-eau</b><span data-k="g1s">M. Leroy, Villeurbanne</span></div></div><div class="ro"><span class="sq"><svg class="i"><use href="#ca"/></svg></span><div><b data-k="g2">Entretien chaudière</b><span data-k="g2s">Mme Petit, Lyon 6e</span></div></div><div class="ro"><span class="sq"><svg class="i"><use href="#ca"/></svg></span><div><b data-k="g3">Fuite évier</b><span data-k="g3s">Mme Durand, Lyon 3e</span></div></div><div class="ro"><span class="sq"><svg class="i"><use href="#ca"/></svg></span><div><b data-k="g4">Visite chantier</b><span data-k="g4s">M. Bernard, Bron</span></div></div></div></div></div>
   </div>
+  <button class="btn dh" type="button" data-demo-ia hidden><svg><use href="#tel"/></svg>Essayez : parlez à l’IA</button>
   <p class="note">Écrans d’exemple : les entreprises, les clients et les montants sont fictifs.</p>
   <div class="fo" id="metiers">
     <a href="/ia-artisans-btp"><h3>Pour les artisans</h3><p>L’IA décroche pendant que vous êtes en chantier.</p></a>
@@ -139,7 +140,7 @@ header .btn{min-height:46px;padding:0 18px;font-size:15px}header .tel{width:46px
 .crop{display:flex;justify-content:center;height:520px;overflow:hidden;padding:10px 0 0}.crop .ph{--pw:300px}
 .pair .ph{--pw:min(196px,50vw)}.pair{height:430px}.pair .ph+.ph{margin-left:-46px;margin-top:56px}
 @media(min-width:900px){.f .w{grid-template-columns:1fr 1fr;align-items:center;gap:70px}.f>.w>div:first-child{padding-bottom:clamp(64px,8vw,112px)}.f .crop{align-self:end;height:600px}.f.rev .w>div:first-child{order:2}.crop .ph{--pw:330px}.pair .ph{--pw:278px}.pair .ph+.ph{margin-left:-46px}}
-.f.dark .btn{background:#fff;color:var(--deep)}
+.f.dark .btn{background:#fff;color:var(--deep)}.f.dark .btn.dm{background:transparent;color:#fff;border-color:#ffffff80}[data-demo-ia][hidden]{display:none!important}.dh{margin-top:16px;background:var(--ink)}@media(max-width:600px){.dh{width:100%}}
 .wh{background:#efe6dc}.wh .bu.me{background:#d6f5c6;color:var(--ink)}.whh{display:flex;gap:.6em;align-items:center;background:#fff;padding:.5em 1em .7em}.whh b{font-size:.95em;line-height:1.2}.whh span:last-child{display:block;font-size:.74em;color:var(--mut);font-weight:400}.wh .st{background:#fff}.wh .ch{padding-top:.8em}
 .bi{background:#fff;border-radius:1.1em;padding:.9em}.bi>span{font-size:.78em;color:var(--mut)}.bi p{font-size:.86em;margin-top:.2em;line-height:1.35}.bi p b{font-weight:600}
 .day{display:grid;grid-template-columns:repeat(5,1fr);gap:.3em;padding:0 .95em .7em}.day span{text-align:center;font-size:.76em;border-radius:.9em;padding:.4em 0;background:#fff;line-height:1.3}.day b{display:block;font-size:1.25em}.day .on{background:var(--vio);color:#fff}
@@ -152,7 +153,7 @@ header .btn{min-height:46px;padding:0 18px;font-size:15px}header .tel{width:46px
 <section class="f dark" id="appels"><div class="w">
   <div><h2>Plus aucun appel perdu</h2><p class="lead">L’IA décroche sur votre numéro actuel, avec une voix naturelle. Elle comprend la demande et vous envoie l’essentiel.</p>
     <ul class="li"><li><svg class="i"><use href="#ck"/></svg>Elle répond le soir, le week-end et en pleine intervention</li><li><svg class="i"><use href="#ck"/></svg>Elle vous transfère les urgences</li><li><svg class="i"><use href="#ck"/></svg>Vous recevez un résumé après chaque appel</li></ul>
-    <a class="btn" href="#audit">Je veux mon standard IA</a></div>
+    <a class="btn" href="#audit">Je veux mon standard IA</a> <button class="btn dm" type="button" data-demo-ia hidden><svg><use href="#tel"/></svg>Parler à l’IA</button></div>
   <div class="crop"><div class="ph"><div class="sc"><div class="st">18:32<i></i><b><u></u></b></div><div class="ti">Résumé de l’appel<small data-k="who">Mme Durand, Lyon 3e</small></div><div class="ch">
     <div class="bi"><span>Demande</span><p><b data-k="r1">Fuite sous l’évier</b></p></div><div class="bi"><span>Détails</span><p data-k="r2">Eau coupée. Appartement au 2e étage, code reçu par SMS.</p></div><div class="bi"><span>Ce que l’IA a fait</span><p data-k="r3">Rendez-vous demain à 14 h, confirmé par SMS.</p></div>
     <div class="ro"><span class="sq"><svg class="i"><use href="#tel"/></svg></span><div><b>Rappeler le client</b><span>06 •• •• •• 42</span></div></div><div class="ro"><span class="sq"><svg class="i"><use href="#ms"/></svg></span><div><b>Écouter l’appel</b><span>1 min 12</span></div></div></div></div></div></div>
@@ -302,6 +303,7 @@ $('#lead').addEventListener('submit',async e=>{e.preventDefault();const f=e.targ
 <style>@media(max-width:899px){.wf-whatsapp-btn{display:none!important}}</style>
 <script src="/js/widgets.js"></script>
 <script src="/js/track.js" defer></script>
+<script src="/js/demo-ia.js?v=1" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script src="/js/pixel.js" defer></script>
 </body>

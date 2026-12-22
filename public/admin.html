@@ -432,7 +432,7 @@ async function loadVisits() {
   const h = v.hidden || {};
   document.getElementById('visitsHidden').textContent = `Non comptés sur 30 jours : ${h.mine || 0} de tes appareils, ${h.bots || 0} robots probables. Ouvre cet admin sur ton téléphone pour l'exclure aussi.`;
   try {
-    const labels = { appel: 'Appeler', whatsapp: 'WhatsApp', email: 'Email', devis: 'Bouton devis / audit' };
+    const labels = { appel: 'Appeler', whatsapp: 'WhatsApp', email: 'Email', devis: 'Bouton devis / audit', demo: 'Démo vocale lancée' };
     const clicks = await (await fetch('/api/admin/clicks')).json();
     document.getElementById('contactClicks').innerHTML = list(clicks.map(c => ({ ...c, kind: labels[c.kind] || c.kind })), 'kind', 'clicks', 'clics');
   } catch {}
