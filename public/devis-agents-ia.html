@@ -10,8 +10,8 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Agents IA pour PME — Devis et audit gratuits | Webify</title>
-  <meta name="description" content="Standard téléphonique IA, assistant WhatsApp, prise de rendez-vous et relances automatisées pour les PME. Audit gratuit de 30 minutes, devis sous 24 h, sans engagement." />
+  <title>Agents IA pour PME — Votre audit gratuit en 4 questions | Webify</title>
+  <meta name="description" content="Répondez à 4 questions et recevez un audit gratuit : standard téléphonique IA, assistant WhatsApp, prise de rendez-vous et relances automatisées pour les PME." />
   <meta name="robots" content="noindex, follow" />
   <link rel="canonical" href="https://webify-app.com/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -20,230 +20,196 @@
   <!-- Vercel Web Analytics -->
   <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
   <style>
-    :root {
-      --purple: #7c3aed;
-      --pink: #ec4899;
-      --purple-bg: #f5f3ff;
-      --text: #0a0a0f;
-      --text-muted: #64748b;
-      --border: #e2e8f0;
-      --green: #10b981;
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { overflow-x: hidden; }
-    body {
-      font-family: 'Poppins', sans-serif;
-      background: linear-gradient(160deg, #1a1a2e 0%, #16213e 55%, #0f1424 100%);
-      color: var(--text);
-      min-height: 100vh;
-      line-height: 1.5;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .page { display: flex; justify-content: center; padding: 24px 16px 48px; }
-    .container { max-width: 480px; width: 100%; }
-
-    .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; font-weight: 800; font-size: 1.05rem; color: #fff; }
-    .brand img { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 4px 16px rgba(124,58,237,.4); }
-
-    /* ── Trust strip above the card ── */
-    .trust-strip { display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,.75); font-size: .8rem; margin-bottom: 18px; }
-    .trust-strip .stars { display: flex; gap: 2px; color: #fbbf24; }
-    .trust-strip .stars svg { width: 13px; height: 13px; }
-
-    .card { background: #fff; border-radius: 22px; padding: 28px 22px; box-shadow: 0 24px 70px rgba(0,0,0,0.35); }
-
-    .badge { display: inline-flex; align-items: center; gap: 6px; background: var(--purple-bg); color: var(--purple); padding: 7px 14px; border-radius: 100px; font-size: .8rem; font-weight: 700; margin-bottom: 16px; }
-    .badge svg { width: 14px; height: 14px; flex-shrink: 0; }
-
-    h1 { font-size: 1.7rem; font-weight: 800; margin-bottom: 10px; line-height: 1.18; color: var(--text); letter-spacing: -.01em; }
-    .accent { background: linear-gradient(135deg, var(--purple), var(--pink)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-
-    .sub { font-size: .92rem; color: var(--text-muted); margin-bottom: 22px; line-height: 1.6; }
-
-    .features { list-style: none; margin-bottom: 22px; display: flex; flex-direction: column; gap: 10px; }
-    .features li { display: flex; align-items: center; gap: 10px; color: #334155; font-size: .87rem; font-weight: 500; }
-    .feat-icon { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 7px; background: rgba(16,185,129,.12); color: var(--green); flex-shrink: 0; }
-    .feat-icon svg { width: 14px; height: 14px; }
-
-    .social-proof { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; padding: 12px 14px; background: #f8fafc; border-radius: 12px; font-size: .82rem; color: #475569; }
-    .avatars { display: flex; flex-shrink: 0; }
-    .avatars span { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fff; margin-left: -8px; display: flex; align-items: center; justify-content: center; font-size: .58rem; font-weight: 700; color: #fff; }
-    .avatars span:first-child { margin-left: 0; }
-    .social-proof strong { color: var(--purple); }
-
-    .success-msg, .error-msg { display: none; align-items: center; gap: 10px; padding: 14px 16px; border-radius: 12px; margin-bottom: 18px; font-size: .88rem; }
-    .success-msg { background: #d1fae5; color: #065f46; }
-    .error-msg { background: #fee2e2; color: #991b1b; }
-    .success-msg svg, .error-msg svg { flex-shrink: 0; }
-
-    .form-group { margin-bottom: 14px; }
-    label { display: flex; align-items: center; gap: 6px; font-weight: 600; margin-bottom: 6px; font-size: .85rem; color: #334155; }
-    label svg { width: 14px; height: 14px; color: var(--text-muted); flex-shrink: 0; }
-    input, select {
-      width: 100%; padding: 13px 14px; border: 1.5px solid var(--border); border-radius: 10px;
-      font-family: inherit; font-size: 1rem; color: var(--text); background: #fff; transition: border-color .2s;
-    }
-    input:focus, select:focus { outline: none; border-color: var(--purple); box-shadow: 0 0 0 3px rgba(124,58,237,.12); }
-
-    .btn-submit {
-      width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;
-      background: linear-gradient(135deg, var(--purple), var(--pink)); color: #fff; border: none;
-      padding: 15px; border-radius: 12px; font-weight: 700; font-size: 1rem; cursor: pointer;
-      transition: transform .2s, box-shadow .2s; font-family: inherit; margin-top: 4px; min-height: 52px;
-    }
-    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(124,58,237,.4); }
-    .btn-submit:active { transform: translateY(0); }
-    .btn-submit svg { width: 18px; height: 18px; flex-shrink: 0; }
-
-    .spinner { width: 18px; height: 18px; border: 2px solid rgba(255,255,255,.35); border-top-color: #fff; border-radius: 50%; animation: spin .7s linear infinite; display: none; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    .guarantee { display: flex; align-items: center; justify-content: center; gap: 8px; text-align: center; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--border); font-size: .8rem; color: var(--text-muted); }
-    .guarantee svg { width: 15px; height: 15px; color: var(--green); flex-shrink: 0; }
-    .guarantee strong { color: var(--green); }
-
-    /* ── Tablet / desktop ── */
-    @media (min-width: 640px) {
-      .page { padding: 56px 24px; }
-      .card { padding: 40px 36px; }
-      h1 { font-size: 2.1rem; }
-      .sub { font-size: 1rem; }
-    }
+    :root { --purple:#7c3aed; --pink:#ec4899; --purple-bg:#f5f3ff; --text:#0a0a0f; --muted:#64748b; --border:#e2e8f0; --green:#10b981; }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { overflow-x:hidden; }
+    body { font-family:'Poppins',sans-serif; background:linear-gradient(160deg,#1a1a2e 0%,#16213e 55%,#0f1424 100%); color:var(--text); min-height:100vh; line-height:1.5; -webkit-tap-highlight-color:transparent; }
+    .page { display:flex; justify-content:center; padding:24px 16px 48px; }
+    .container { max-width:520px; width:100%; }
+    .brand { display:flex; align-items:center; gap:10px; margin-bottom:18px; font-weight:800; font-size:1.05rem; color:#fff; }
+    .brand img { width:34px; height:34px; border-radius:9px; }
+    .brand a { margin-left:auto; color:#fff; font-weight:600; font-size:.85rem; text-decoration:none; opacity:.9; }
+    .card { background:#fff; border-radius:22px; padding:26px 22px; box-shadow:0 24px 70px rgba(0,0,0,.35); }
+    .badge { display:inline-block; background:var(--purple-bg); color:var(--purple); padding:6px 14px; border-radius:100px; font-size:.78rem; font-weight:700; margin-bottom:14px; }
+    h1 { font-size:1.55rem; font-weight:800; line-height:1.2; margin-bottom:8px; letter-spacing:-.01em; }
+    .accent { background:linear-gradient(135deg,var(--purple),var(--pink)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+    .sub { font-size:.92rem; color:var(--muted); margin-bottom:18px; }
+    .progress { height:6px; background:var(--border); border-radius:100px; overflow:hidden; margin-bottom:8px; }
+    .progress i { display:block; height:100%; width:25%; background:linear-gradient(135deg,var(--purple),var(--pink)); transition:width .3s; }
+    .stepno { font-size:.76rem; color:var(--muted); font-weight:600; margin-bottom:16px; }
+    .step { display:none; }
+    .step.on { display:block; }
+    h2 { font-size:1.12rem; font-weight:700; margin-bottom:14px; line-height:1.3; }
+    .opts { display:flex; flex-direction:column; gap:10px; }
+    .opt { width:100%; text-align:left; font-family:inherit; font-size:.95rem; font-weight:600; color:#1e293b; background:#fff; border:1.5px solid var(--border); border-radius:12px; padding:14px 16px; cursor:pointer; min-height:52px; transition:border-color .15s, background .15s; }
+    .opt:hover, .opt:focus-visible { border-color:var(--purple); background:var(--purple-bg); outline:none; }
+    .back { margin-top:16px; background:none; border:none; color:var(--muted); font-family:inherit; font-size:.85rem; font-weight:600; cursor:pointer; padding:6px 0; }
+    .result { background:var(--purple-bg); border-radius:14px; padding:16px 18px; margin-bottom:18px; }
+    .result h3 { font-size:.8rem; text-transform:uppercase; letter-spacing:.8px; color:var(--purple); margin-bottom:8px; }
+    .result p { font-size:.92rem; color:#334155; }
+    .result ul { list-style:none; margin-top:10px; }
+    .result li { font-size:.88rem; color:#334155; padding:3px 0 3px 22px; position:relative; }
+    .result li::before { content:"✓"; position:absolute; left:0; color:var(--green); font-weight:800; }
+    label { display:block; font-weight:600; font-size:.85rem; color:#334155; margin-bottom:6px; }
+    input { width:100%; padding:13px 14px; border:1.5px solid var(--border); border-radius:10px; font-family:inherit; font-size:1rem; margin-bottom:12px; }
+    input:focus { outline:none; border-color:var(--purple); box-shadow:0 0 0 3px rgba(124,58,237,.12); }
+    .btn { width:100%; background:linear-gradient(135deg,var(--purple),var(--pink)); color:#fff; border:none; padding:15px; border-radius:12px; font-weight:700; font-size:1rem; cursor:pointer; font-family:inherit; min-height:52px; }
+    .btn[disabled] { opacity:.6; cursor:wait; }
+    .err { display:none; background:#fee2e2; color:#991b1b; padding:12px 14px; border-radius:10px; font-size:.86rem; margin-bottom:12px; }
+    .fine { text-align:center; font-size:.78rem; color:var(--muted); margin-top:14px; }
+    .alt { display:flex; gap:10px; margin-top:16px; }
+    .alt a { flex:1; text-align:center; padding:12px; border:1.5px solid var(--border); border-radius:12px; font-weight:700; font-size:.88rem; color:var(--purple); text-decoration:none; }
+    @media (min-width:640px) { .page { padding:48px 24px; } .card { padding:36px 34px; } h1 { font-size:1.9rem; } }
   </style>
 </head>
 <body>
-
 <div class="page">
   <div class="container">
-    <div class="brand"><img src="/images/logo-webify-1200.png" alt="Webify" width="34" height="34" /> Webify</div>
-
-    <div class="card">
-      <span class="badge">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-        Devis gratuit — sans engagement
-      </span>
-
-      <h1>Une IA qui répond à vos clients, <span class="accent">24h/24</span></h1>
-
-      <p class="sub">Standard téléphonique, WhatsApp, rendez-vous et relances : nos agents IA s'en occupent pour votre entreprise. Audit gratuit de 30 minutes, proposition chiffrée sous 24 h.</p>
-
-      <ul class="features">
-        <li><span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Standard téléphonique IA, jour et nuit</li>
-        <li><span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Assistant WhatsApp qui répond à vos clients</li>
-        <li><span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Prise de rendez-vous et rappels automatiques</li>
-        <li><span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Devis et relances automatisés</li>
-        <li><span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Vous suivez tout depuis votre téléphone</li>
-      </ul>
-
-      <div class="success-msg" id="successMsg">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-        Merci ! Votre demande est bien reçue.
-      </div>
-
-      <div class="error-msg" id="errorMsg">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-        Une erreur est survenue. Veuillez réessayer.
-      </div>
-
-      <form id="leadForm">
-        <div class="form-group">
-          <label for="name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Votre nom *</label>
-          <input type="text" id="name" name="name" required placeholder="Jean Dupont" />
-        </div>
-
-        <div class="form-group">
-          <label for="email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> Votre email *</label>
-          <input type="email" id="email" name="email" required placeholder="jean@exemple.fr" />
-        </div>
-
-        <div class="form-group">
-          <label for="phone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Téléphone</label>
-          <input type="tel" id="phone" name="phone" placeholder="06 12 34 56 78" />
-        </div>
-
-        <div class="form-group">
-          <label for="business"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg> Secteur d'activité *</label>
-          <select id="business" name="business" required>
-            <option value="">Sélectionnez votre secteur</option>
-            <option>Restaurant / Café / Bar</option>
-            <option>Beauté / Bien-être</option>
-            <option>Artisan / BTP</option>
-            <option>Commerce / Boutique</option>
-            <option>Services</option>
-            <option>Immobilier</option>
-            <option>Coach / Consulting</option>
-            <option>Autre</option>
-          </select>
-        </div>
-
-        <button type="submit" class="btn-submit">
-          <span id="btnText">Recevoir mon devis gratuit</span>
-          <div class="spinner" id="loading"></div>
-        </button>
-      </form>
-
-      <div class="guarantee">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        <span><strong>100% gratuit</strong> et sans engagement — aucune donnée bancaire</span>
-      </div>
+    <div class="brand">
+      <img src="/images/logo-webify-1200.png" alt="Webify" width="34" height="34" /> Webify
+      <a href="tel:+33759703778">07 59 70 37 78</a>
     </div>
+
+    <main class="card">
+      <span class="badge">Audit gratuit · sans engagement</span>
+      <h1>Une IA qui répond à vos clients, <span class="accent">24h/24</span></h1>
+      <p class="sub">4 questions, 30 secondes. On vous dit ce qu'un agent IA peut faire dans votre entreprise.</p>
+
+      <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+      <p class="stepno" id="stepno">Question 1 sur 4</p>
+
+      <section class="step on" data-step="1">
+        <h2>Quelle est votre activité ?</h2>
+        <div class="opts" data-key="activite">
+          <button class="opt" type="button">Artisan / BTP</button>
+          <button class="opt" type="button">Restaurant / Hôtel</button>
+          <button class="opt" type="button">Santé / Bien-être</button>
+          <button class="opt" type="button">Immobilier</button>
+          <button class="opt" type="button">Autre activité</button>
+        </div>
+      </section>
+
+      <section class="step" data-step="2">
+        <h2>Qu'est-ce qui vous fait perdre le plus de clients ?</h2>
+        <div class="opts" data-key="probleme">
+          <button class="opt" type="button" data-v="appels">Les appels auxquels je ne peux pas répondre</button>
+          <button class="opt" type="button" data-v="whatsapp">Les messages WhatsApp qui restent sans réponse</button>
+          <button class="opt" type="button" data-v="rdv">La prise de rendez-vous et les oublis</button>
+          <button class="opt" type="button" data-v="devis">Les devis et les relances que je n'ai pas le temps de faire</button>
+        </div>
+        <button class="back" type="button">← Retour</button>
+      </section>
+
+      <section class="step" data-step="3">
+        <h2>Combien de demandes recevez-vous par jour ?</h2>
+        <div class="opts" data-key="volume">
+          <button class="opt" type="button">Moins de 5</button>
+          <button class="opt" type="button">Entre 5 et 20</button>
+          <button class="opt" type="button">Plus de 20</button>
+          <button class="opt" type="button">Je ne sais pas</button>
+        </div>
+        <button class="back" type="button">← Retour</button>
+      </section>
+
+      <section class="step" data-step="4">
+        <div class="result">
+          <h3>Ce que nous pouvons mettre en place</h3>
+          <p id="resText"></p>
+          <ul>
+            <li>Audit gratuit de 30 minutes</li>
+            <li>Proposition chiffrée sous 24 h</li>
+            <li>Vos clients sont informés qu'ils parlent à une IA</li>
+          </ul>
+        </div>
+        <h2>Où peut-on vous envoyer votre audit ?</h2>
+        <div class="err" id="err">Indiquez votre nom et un téléphone ou un e-mail valide.</div>
+        <form id="leadForm" novalidate>
+          <label for="name">Votre nom *</label>
+          <input id="name" name="name" type="text" autocomplete="name" required />
+          <label for="phone">Téléphone *</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78" />
+          <label for="email">E-mail (facultatif)</label>
+          <input id="email" name="email" type="email" autocomplete="email" />
+          <button class="btn" id="send" type="submit">Recevoir mon audit gratuit</button>
+        </form>
+        <p class="fine">Rappel sous 2 h les jours ouvrés. Aucune donnée bancaire demandée.</p>
+        <button class="back" type="button">← Retour</button>
+      </section>
+
+      <div class="alt">
+        <a href="tel:+33759703778">Appeler</a>
+        <a href="https://wa.me/33749072281?text=Bonjour%2C%20je%20souhaite%20un%20audit%20IA%20gratuit%20pour%20mon%20entreprise." target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </main>
   </div>
 </div>
 
-<!-- Suivi Google Ads : coller ici la balise Google du nouveau compte (AW-XXXXXXXXX).
-     La conversion est mesurée par la visite de /merci-devis.html après un lead accepté. -->
 <script>
+(function () {
+  var answers = {};
+  var current = 1;
+  var results = {
+    appels: "Un standard téléphonique IA qui décroche à votre place, jour et nuit, prend le message et vous transmet chaque demande.",
+    whatsapp: "Un assistant WhatsApp qui répond tout de suite à vos clients, à toute heure, et vous passe la main quand il le faut.",
+    rdv: "Une prise de rendez-vous automatique reliée à votre agenda, avec un rappel envoyé au client la veille.",
+    devis: "Des devis préparés en quelques heures et des relances envoyées automatiquement, sans que vous ayez à y penser."
+  };
 
-document.getElementById('leadForm').addEventListener('submit', async (e) => {
-  e.preventDefault();
-
-  const name = document.getElementById('name').value.trim();
-  const email = document.getElementById('email').value.trim();
-  const phone = document.getElementById('phone').value.trim();
-  const business = document.getElementById('business').value.trim();
-
-  const errorMsg = document.getElementById('errorMsg');
-  const successMsg = document.getElementById('successMsg');
-  const btnText = document.getElementById('btnText');
-  const loading = document.getElementById('loading');
-
-  errorMsg.style.display = 'none';
-
-  if (!name || !email || !business) {
-    errorMsg.style.display = 'flex';
-    return;
+  function show(n) {
+    current = n;
+    var steps = document.querySelectorAll('.step');
+    for (var i = 0; i < steps.length; i++) steps[i].classList.toggle('on', Number(steps[i].dataset.step) === n);
+    document.getElementById('bar').style.width = (n * 25) + '%';
+    document.getElementById('stepno').textContent = n < 4 ? 'Question ' + n + ' sur 4' : 'Dernière étape';
+    if (n === 4) document.getElementById('resText').textContent = results[answers.problemeKey] || results.appels;
+    window.scrollTo(0, 0);
   }
 
-  btnText.style.display = 'none';
-  loading.style.display = 'block';
-
-  try {
-    const res = await fetch('/api/leads', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, email, phone, business, source: 'google_ads_agents_ia' })
+  document.querySelectorAll('.opts').forEach(function (group) {
+    group.addEventListener('click', function (e) {
+      var b = e.target.closest('.opt');
+      if (!b) return;
+      answers[group.dataset.key] = b.textContent.trim();
+      if (group.dataset.key === 'probleme') answers.problemeKey = b.dataset.v;
+      show(current + 1);
     });
+  });
+  document.querySelectorAll('.back').forEach(function (b) {
+    b.addEventListener('click', function () { show(current - 1); });
+  });
 
-    if (res.ok) {
+  document.getElementById('leadForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var err = document.getElementById('err');
+    var btn = document.getElementById('send');
+    var name = document.getElementById('name').value.trim();
+    var phone = document.getElementById('phone').value.trim();
+    var email = document.getElementById('email').value.trim();
+    var phoneOk = phone.replace(/\D/g, '').length >= 8;
+    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    err.style.display = 'none';
+    if (!name || (!phoneOk && !emailOk) || (email && !emailOk)) { err.style.display = 'block'; return; }
 
-      document.getElementById('leadForm').style.display = 'none';
-      successMsg.style.display = 'flex';
+    var business = 'Activité : ' + (answers.activite || '?') +
+      ' | Problème : ' + (answers.probleme || '?') +
+      ' | Demandes par jour : ' + (answers.volume || '?');
+    btn.disabled = true; btn.textContent = 'Envoi…';
+    try {
+      var res = await fetch('/api/leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: name, email: email, phone: phoneOk ? phone : '', business: business, source: 'google_ads_agents_ia_quiz' })
+      });
+      if (!res.ok) throw new Error('server');
+      // La conversion Google Ads est comptée au chargement de la page de confirmation
       window.location.href = '/merci-devis.html';
-    } else {
-      throw new Error('Erreur serveur');
+    } catch (ex) {
+      err.textContent = "Une erreur est survenue. Réessayez ou appelez-nous au 07 59 70 37 78.";
+      err.style.display = 'block';
+      btn.disabled = false; btn.textContent = 'Recevoir mon audit gratuit';
     }
-  } catch (err) {
-    console.error(err);
-    errorMsg.style.display = 'flex';
-    btnText.style.display = 'inline';
-    loading.style.display = 'none';
-  }
-});
+  });
+})();
 </script>
-
-<script src="/js/widgets.js"></script>
-<script src="/js/track.js" defer></script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script src="/js/pixel.js" defer></script>
 </body>
 </html>
